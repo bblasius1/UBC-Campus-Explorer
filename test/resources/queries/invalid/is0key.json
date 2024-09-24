@@ -1,0 +1,20 @@
+{
+	"title": "is0key",
+	"input": {
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_pass",
+				"sections_id",
+				"sections_title",
+				"sections_audit",
+				"sections_year"
+			],
+			"ORDER": "sections_pass"
+		},
+		"WHERE": {
+			"IS": {}
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

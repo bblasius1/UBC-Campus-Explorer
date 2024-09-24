@@ -1,0 +1,17 @@
+{
+	"title": "invalidLTkeytype",
+	"input": {
+		"WHERE": {
+			"LT": {
+				"sections_title": "p*p"
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_avg"
+			]
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

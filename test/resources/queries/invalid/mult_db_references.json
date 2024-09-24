@@ -1,0 +1,37 @@
+{
+	"title": "multiple references to db",
+	"input": {
+		"WHERE": {
+		  "OR": [
+			{
+			  "AND": [
+				{
+				  "GT": {
+					"zool_avg": 90
+				  }
+				},
+				{
+				  "IS": {
+					"sections_dept": "adhe"
+				  }
+				}
+			  ]
+			},
+			{
+			  "EQ": {
+				"sections_avg": 95
+			  }
+			}
+		  ]
+		},
+		"OPTIONS": {
+		  "COLUMNS": [
+			"sections_dept",
+			"zool_id"
+		  ],
+		  "ORDER": "sections_dept"
+		}
+	  },
+	"errorExpected": true,
+	"expected": "InsightError"
+}

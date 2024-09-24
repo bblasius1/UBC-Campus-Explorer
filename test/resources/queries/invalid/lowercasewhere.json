@@ -1,0 +1,26 @@
+{
+	"title": "lowercasewhere",
+	"input": {
+		"where": {
+			"AND": [
+				{
+					"Gt": {
+						"sections_Avg": 94
+					}
+				},
+				{
+					"iS": {
+						"sections_Dept": "cpsc"
+					}
+				}
+			]
+		},
+		"options": {
+			"columns": [
+				"sections_avg"
+			]
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

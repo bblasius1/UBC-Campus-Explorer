@@ -1,0 +1,15 @@
+{
+	"title": "andmustbearray",
+	"input": {
+		"WHERE": {
+			"AND": {}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_avg"
+			]
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

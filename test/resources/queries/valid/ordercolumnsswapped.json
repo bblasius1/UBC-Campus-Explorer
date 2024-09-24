@@ -1,0 +1,82 @@
+{
+	"title": "ordercolumnsswapped",
+	"input": {
+		"WHERE": {
+			"AND": [
+				{
+					"IS": {
+						"sections_title": "*cp"
+					}
+				},
+				{
+					"IS": {
+						"sections_title": "*cp"
+					}
+				}
+			]
+		},
+		"OPTIONS": {
+			"ORDER": "sections_uuid",
+			"COLUMNS": [
+				"sections_uuid"
+			]
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_uuid": "1884"
+		},
+		{
+			"sections_uuid": "1885"
+		},
+		{
+			"sections_uuid": "24227"
+		},
+		{
+			"sections_uuid": "24228"
+		},
+		{
+			"sections_uuid": "2631"
+		},
+		{
+			"sections_uuid": "2632"
+		},
+		{
+			"sections_uuid": "40083"
+		},
+		{
+			"sections_uuid": "40084"
+		},
+		{
+			"sections_uuid": "44908"
+		},
+		{
+			"sections_uuid": "44909"
+		},
+		{
+			"sections_uuid": "46177"
+		},
+		{
+			"sections_uuid": "46178"
+		},
+		{
+			"sections_uuid": "49735"
+		},
+		{
+			"sections_uuid": "49736"
+		},
+		{
+			"sections_uuid": "51908"
+		},
+		{
+			"sections_uuid": "51909"
+		},
+		{
+			"sections_uuid": "62673"
+		},
+		{
+			"sections_uuid": "62674"
+		}
+	]
+}

@@ -1,0 +1,54 @@
+{
+	"title": "three entities and",
+	"input": {
+		"WHERE": {
+			"AND": [
+				{
+					"LT": {
+						"sections_avg": 20
+					}
+				},
+				{
+					"IS": {
+						"sections_uuid": "84769"
+					}
+				},
+				{
+					"IS": {
+						"sections_instructor": "ben*"
+					}
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept",
+				"sections_pass",
+				"sections_fail",
+				"sections_audit",
+				"sections_year",
+				"sections_id",
+				"sections_instructor",
+				"sections_title",
+				"sections_uuid",
+				"sections_uuid",
+				"sections_avg"
+			]
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_dept": "fopr",
+			"sections_pass": 0,
+			"sections_fail": 4,
+			"sections_audit": 0,
+			"sections_year": 2013,
+			"sections_id": "362",
+			"sections_instructor": "bendickson, dennis",
+			"sections_title": "sustnbt&frst ops",
+			"sections_uuid": "84769",
+			"sections_avg": 4.5
+		}
+	]
+}

@@ -1,0 +1,23 @@
+{
+	"title": "EQ2keys",
+	"input": {
+		"WHERE": {
+			"EQ": {
+				"sections_avg": 150,
+				"sections_id": 291
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_pass",
+				"sections_id",
+				"sections_title",
+				"sections_audit",
+				"sections_year"
+			],
+			"ORDER": "sections_title"
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

@@ -3,6 +3,7 @@
 	"input": {
 		"OPTIONS": {}
 	},
+	
 	"errorExpected": true,
 	"expected": "InsightError"
 }

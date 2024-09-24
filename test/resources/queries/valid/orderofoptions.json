@@ -1,0 +1,310 @@
+{
+	"title": "orderofoptions",
+	"input": {
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_pass",
+				"sections_id",
+				"sections_title",
+				"sections_audit",
+				"sections_year"
+			],
+			"ORDER": "sections_title"
+		},
+		"WHERE": {
+			"EQ": {
+				"sections_avg": 95
+			}
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_pass": 4,
+			"sections_id": "535",
+			"sections_title": "adlt psychpathlg",
+			"sections_audit": 1,
+			"sections_year": 1900
+		},
+		{
+			"sections_pass": 4,
+			"sections_id": "535",
+			"sections_title": "adlt psychpathlg",
+			"sections_audit": 1,
+			"sections_year": 2016
+		},
+		{
+			"sections_pass": 6,
+			"sections_id": "532",
+			"sections_title": "algb geometry i",
+			"sections_audit": 0,
+			"sections_year": 1900
+		},
+		{
+			"sections_pass": 6,
+			"sections_id": "532",
+			"sections_title": "algb geometry i",
+			"sections_audit": 0,
+			"sections_year": 2008
+		},
+		{
+			"sections_pass": 7,
+			"sections_id": "606",
+			"sections_title": "coll&uni teachng",
+			"sections_audit": 0,
+			"sections_year": 2009
+		},
+		{
+			"sections_pass": 4,
+			"sections_id": "570",
+			"sections_title": "directed study",
+			"sections_audit": 0,
+			"sections_year": 2015
+		},
+		{
+			"sections_pass": 6,
+			"sections_id": "501",
+			"sections_title": "eval src evidenc",
+			"sections_audit": 4,
+			"sections_year": 2009
+		},
+		{
+			"sections_pass": 8,
+			"sections_id": "501",
+			"sections_title": "health psych",
+			"sections_audit": 0,
+			"sections_year": 1900
+		},
+		{
+			"sections_pass": 8,
+			"sections_id": "501",
+			"sections_title": "health psych",
+			"sections_audit": 0,
+			"sections_year": 2010
+		},
+		{
+			"sections_pass": 6,
+			"sections_id": "564",
+			"sections_title": "hydrmtllgcl rctr",
+			"sections_audit": 0,
+			"sections_year": 1900
+		},
+		{
+			"sections_pass": 6,
+			"sections_id": "564",
+			"sections_title": "hydrmtllgcl rctr",
+			"sections_audit": 0,
+			"sections_year": 2010
+		},
+		{
+			"sections_pass": 19,
+			"sections_id": "473",
+			"sections_title": "ict educ ethics",
+			"sections_audit": 0,
+			"sections_year": 1900
+		},
+		{
+			"sections_pass": 19,
+			"sections_id": "473",
+			"sections_title": "ict educ ethics",
+			"sections_audit": 0,
+			"sections_year": 2013
+		},
+		{
+			"sections_pass": 5,
+			"sections_id": "499",
+			"sections_title": "kin project",
+			"sections_audit": 0,
+			"sections_year": 2015
+		},
+		{
+			"sections_pass": 1,
+			"sections_id": "589",
+			"sections_title": "m.sc major essay",
+			"sections_audit": 0,
+			"sections_year": 1900
+		},
+		{
+			"sections_pass": 1,
+			"sections_id": "589",
+			"sections_title": "m.sc major essay",
+			"sections_audit": 0,
+			"sections_year": 2014
+		},
+		{
+			"sections_pass": 2,
+			"sections_id": "597",
+			"sections_title": "master eng proj",
+			"sections_audit": 0,
+			"sections_year": 1900
+		},
+		{
+			"sections_pass": 2,
+			"sections_id": "597",
+			"sections_title": "master eng proj",
+			"sections_audit": 0,
+			"sections_year": 2014
+		},
+		{
+			"sections_pass": 1,
+			"sections_id": "599",
+			"sections_title": "masters thesis",
+			"sections_audit": 0,
+			"sections_year": 2011
+		},
+		{
+			"sections_pass": 9,
+			"sections_id": "424",
+			"sections_title": "mntl hlth concrn",
+			"sections_audit": 0,
+			"sections_year": 1900
+		},
+		{
+			"sections_pass": 9,
+			"sections_id": "424",
+			"sections_title": "mntl hlth concrn",
+			"sections_audit": 0,
+			"sections_year": 2010
+		},
+		{
+			"sections_pass": 1,
+			"sections_id": "549",
+			"sections_title": "msc thesis",
+			"sections_audit": 0,
+			"sections_year": 1900
+		},
+		{
+			"sections_pass": 9,
+			"sections_id": "682",
+			"sections_title": "mult des anal rs",
+			"sections_audit": 9,
+			"sections_year": 1900
+		},
+		{
+			"sections_pass": 9,
+			"sections_id": "682",
+			"sections_title": "mult des anal rs",
+			"sections_audit": 9,
+			"sections_year": 2007
+		},
+		{
+			"sections_pass": 3,
+			"sections_id": "516",
+			"sections_title": "spc tpcs macroec",
+			"sections_audit": 2,
+			"sections_year": 1900
+		},
+		{
+			"sections_pass": 3,
+			"sections_id": "516",
+			"sections_title": "spc tpcs macroec",
+			"sections_audit": 2,
+			"sections_year": 2016
+		},
+		{
+			"sections_pass": 4,
+			"sections_id": "500",
+			"sections_title": "spec tpcs kin",
+			"sections_audit": 0,
+			"sections_year": 2014
+		},
+		{
+			"sections_pass": 7,
+			"sections_id": "500",
+			"sections_title": "spec tpcs kin",
+			"sections_audit": 0,
+			"sections_year": 2013
+		},
+		{
+			"sections_pass": 2,
+			"sections_id": "599",
+			"sections_title": "thesis",
+			"sections_audit": 0,
+			"sections_year": 2014
+		},
+		{
+			"sections_pass": 3,
+			"sections_id": "599",
+			"sections_title": "thesis",
+			"sections_audit": 0,
+			"sections_year": 1900
+		},
+		{
+			"sections_pass": 1,
+			"sections_id": "599",
+			"sections_title": "thesis",
+			"sections_audit": 0,
+			"sections_year": 2015
+		},
+		{
+			"sections_pass": 3,
+			"sections_id": "599",
+			"sections_title": "thesis",
+			"sections_audit": 0,
+			"sections_year": 2012
+		},
+		{
+			"sections_pass": 1,
+			"sections_id": "599",
+			"sections_title": "thesis",
+			"sections_audit": 0,
+			"sections_year": 2013
+		},
+		{
+			"sections_pass": 1,
+			"sections_id": "599",
+			"sections_title": "thesis",
+			"sections_audit": 0,
+			"sections_year": 2013
+		},
+		{
+			"sections_pass": 2,
+			"sections_id": "599",
+			"sections_title": "thesis",
+			"sections_audit": 0,
+			"sections_year": 2014
+		},
+		{
+			"sections_pass": 4,
+			"sections_id": "553",
+			"sections_title": "ubc singers",
+			"sections_audit": 0,
+			"sections_year": 1900
+		},
+		{
+			"sections_pass": 4,
+			"sections_id": "553",
+			"sections_title": "ubc singers",
+			"sections_audit": 0,
+			"sections_year": 2011
+		},
+		{
+			"sections_pass": 7,
+			"sections_id": "553",
+			"sections_title": "ubc singers",
+			"sections_audit": 0,
+			"sections_year": 1900
+		},
+		{
+			"sections_pass": 7,
+			"sections_id": "553",
+			"sections_title": "ubc singers",
+			"sections_audit": 0,
+			"sections_year": 2013
+		},
+		{
+			"sections_pass": 4,
+			"sections_id": "553",
+			"sections_title": "ubc singers",
+			"sections_audit": 0,
+			"sections_year": 1900
+		},
+		{
+			"sections_pass": 4,
+			"sections_id": "553",
+			"sections_title": "ubc singers",
+			"sections_audit": 0,
+			"sections_year": 2010
+		}
+	]
+}

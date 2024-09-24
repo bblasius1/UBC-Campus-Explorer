@@ -1,0 +1,22 @@
+{
+	"title": "invalid underscore",
+	"input": {
+		"WHERE": {
+					"EQ": {
+						"sect_ions_fail": 29
+					}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_pass",
+				"sections_id",
+				"sections_title",
+				"sections_audit",
+				"sections_year"
+			],
+			"ORDER": "sections_title"
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}
