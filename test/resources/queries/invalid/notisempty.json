@@ -1,0 +1,17 @@
+{
+	"title": "notisempty",
+	"input": {
+		"WHERE": {
+			"NOT": {
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_title"
+			],
+			"ORDER": "sections_gg"
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

@@ -1,0 +1,22 @@
+{
+	"title": "invalidkeyincolumns",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"sections_id": "384"
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_pass",
+				"sections_id",
+				"sections_title",
+				"sections_audit",
+				{}
+			],
+			"ORDER": "sections_title"
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

@@ -1,0 +1,135 @@
+{
+	"title": "using sections title",
+	"input": {
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_pass",
+				"sections_id",
+				"sections_title",
+				"sections_audit",
+				"sections_year"
+			],
+			"ORDER": "sections_pass"
+		},
+		"WHERE": {
+			"IS": {
+				"sections_title": "adlt psychpathlg"
+			}
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_pass": 4,
+			"sections_id": "535",
+			"sections_title": "adlt psychpathlg",
+			"sections_audit": 1,
+			"sections_year": 1900
+		},
+		{
+			"sections_pass": 4,
+			"sections_id": "535",
+			"sections_title": "adlt psychpathlg",
+			"sections_audit": 1,
+			"sections_year": 2016
+		},
+		{
+			"sections_pass": 5,
+			"sections_id": "535",
+			"sections_title": "adlt psychpathlg",
+			"sections_audit": 0,
+			"sections_year": 1900
+		},
+		{
+			"sections_pass": 5,
+			"sections_id": "535",
+			"sections_title": "adlt psychpathlg",
+			"sections_audit": 0,
+			"sections_year": 2011
+		},
+		{
+			"sections_pass": 5,
+			"sections_id": "535",
+			"sections_title": "adlt psychpathlg",
+			"sections_audit": 0,
+			"sections_year": 1900
+		},
+		{
+			"sections_pass": 5,
+			"sections_id": "535",
+			"sections_title": "adlt psychpathlg",
+			"sections_audit": 0,
+			"sections_year": 2014
+		},
+		{
+			"sections_pass": 6,
+			"sections_id": "535",
+			"sections_title": "adlt psychpathlg",
+			"sections_audit": 0,
+			"sections_year": 1900
+		},
+		{
+			"sections_pass": 6,
+			"sections_id": "535",
+			"sections_title": "adlt psychpathlg",
+			"sections_audit": 0,
+			"sections_year": 2012
+		},
+		{
+			"sections_pass": 7,
+			"sections_id": "535",
+			"sections_title": "adlt psychpathlg",
+			"sections_audit": 0,
+			"sections_year": 1900
+		},
+		{
+			"sections_pass": 7,
+			"sections_id": "535",
+			"sections_title": "adlt psychpathlg",
+			"sections_audit": 0,
+			"sections_year": 2013
+		},
+		{
+			"sections_pass": 7,
+			"sections_id": "535",
+			"sections_title": "adlt psychpathlg",
+			"sections_audit": 0,
+			"sections_year": 1900
+		},
+		{
+			"sections_pass": 7,
+			"sections_id": "535",
+			"sections_title": "adlt psychpathlg",
+			"sections_audit": 0,
+			"sections_year": 2010
+		},
+		{
+			"sections_pass": 8,
+			"sections_id": "535",
+			"sections_title": "adlt psychpathlg",
+			"sections_audit": 0,
+			"sections_year": 1900
+		},
+		{
+			"sections_pass": 8,
+			"sections_id": "535",
+			"sections_title": "adlt psychpathlg",
+			"sections_audit": 0,
+			"sections_year": 2008
+		},
+		{
+			"sections_pass": 8,
+			"sections_id": "535",
+			"sections_title": "adlt psychpathlg",
+			"sections_audit": 2,
+			"sections_year": 1900
+		},
+		{
+			"sections_pass": 8,
+			"sections_id": "535",
+			"sections_title": "adlt psychpathlg",
+			"sections_audit": 2,
+			"sections_year": 2015
+		}
+	]
+}

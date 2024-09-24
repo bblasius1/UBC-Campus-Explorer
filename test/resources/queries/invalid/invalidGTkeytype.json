@@ -1,0 +1,17 @@
+{
+	"title": "invalidGTkeytype",
+	"input": {
+		"WHERE": {
+			"GT": {
+				"sections_id": "p*p"
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_avg"
+			]
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

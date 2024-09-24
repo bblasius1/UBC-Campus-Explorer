@@ -1,0 +1,17 @@
+{
+	"title": "invalidkeyincolumns",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"sections_title": "*pp"
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_gg"
+			]
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

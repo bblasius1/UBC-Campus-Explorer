@@ -1,0 +1,24 @@
+{
+	"title": "invalid IS key type mfield",
+	"input": {
+		"WHERE": {
+			"NOT": {
+				"IS": {
+					"sections_year": 2004
+				}
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_pass",
+				"sections_id",
+				"sections_title",
+				"sections_audit",
+				"sections_year"
+			],
+			"ORDER": "sections_title"
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

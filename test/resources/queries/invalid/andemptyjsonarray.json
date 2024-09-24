@@ -1,0 +1,17 @@
+{
+	"title": "andemptyjsonarray",
+	"input": {
+		"WHERE": {
+			"AND": [
+				{}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_avg"
+			]
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

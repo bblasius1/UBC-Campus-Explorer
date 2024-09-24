@@ -1,0 +1,23 @@
+{
+	"title": "is2key",
+	"input": {
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_pass",
+				"sections_id",
+				"sections_title",
+				"sections_audit",
+				"sections_year"
+			],
+			"ORDER": "sections_pass"
+		},
+		"WHERE": {
+			"IS": {
+				"sections_title": "adlt psychpathlg",
+				"sections_id": "888"
+			}
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

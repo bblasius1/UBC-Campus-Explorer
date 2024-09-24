@@ -1,0 +1,30 @@
+{
+	"title": "differentdataset",
+	"input": {
+		"OPTIONS": {
+			"COLUMNS": [
+				"zool_pass",
+				"zool_id",
+				"zool_title",
+				"zool_audit",
+				"zool_year"
+			],
+			"ORDER": "zool_pass"
+		},
+		"WHERE": {
+			"IS": {
+				"zool_uuid": "79695"
+			}
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"zool_pass": 1,
+			"zool_id": "549",
+			"zool_title": "masters thesis",
+			"zool_audit": 0,
+			"zool_year": 2010
+		}
+	]
+}

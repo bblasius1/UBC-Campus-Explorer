@@ -1,0 +1,19 @@
+{
+	"title": "invalidfilterkey",
+	"input": {
+		"WHERE": {
+			"AND": [
+				{
+					"sections_title": "900"
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_avg"
+			]
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}
