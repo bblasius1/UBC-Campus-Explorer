@@ -1,30 +1,220 @@
-import { IInsightFacade, InsightDataset, InsightDatasetKind, InsightResult } from "./IInsightFacade";
+import { IInsightFacade, InsightDataset, InsightDatasetKind, InsightError, InsightResult } from "./IInsightFacade";
+import JSZip from "jszip";
 
 /**
  * This is the main programmatic entry point for the project.
  * Method documentation is in IInsightFacade
  *
  */
+
+class Section {
+	public readonly Title: String;
+	public readonly id: String;
+	public readonly Professor: String;
+	public readonly Audit: Number;
+	public readonly Year: Number;
+	public readonly Course: String;
+	public readonly Pass: Number;
+	public readonly Fail: Number;
+	public readonly Avg: Number;
+	public readonly Subject: String;
+
+	constructor(
+		Title: String,
+		id: String,
+		Professor: String,
+		Audit: Number,
+		Year: Number,
+		Course: String,
+		Pass: Number,
+		Fail: Number,
+		Avg: Number,
+		Subject: String
+	) {
+		this.Title = Title;
+		this.id = id;
+		this.Professor = Professor;
+		this.Audit = Audit;
+		this.Year = Year;
+		this.Course = Course;
+		this.Pass = Pass;
+		this.Fail = Fail;
+		this.Avg = Avg;
+		this.Subject = Subject;
+	}
+}
+
+class DataSet {
+	public readonly id: string;
+	public readonly sections: Section[];
+
+	constructor(id: string, sections: Section[]) {
+		this.id = id;
+		this.sections = sections;
+	}
+}
 export default class InsightFacade implements IInsightFacade {
+	private dataSets: DataSet[] = [];
+
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
-		// TODO: Remove this once you implement the methods!
-		throw new Error(
-			`InsightFacadeImpl::addDataset() is unimplemented! - id=${id}; content=${content?.length}; kind=${kind}`
+		// until C1, kind cannot be room, so I will make some safety net (inspired by Maurius test should reject adding rooms)
+		if (kind === InsightDatasetKind.Rooms) {
+			throw new InsightError();
+		}
+		// I will do the parsing here, as elint won't allow me to do it inside promise
+		// parsing
+		// Array section contains
+		const arraySections = await this.makeJson(content);
+		return new Promise((resolve, reject) => {
+			// return Promise.reject("Not implemented.");
+			try {
+				// convert base64 into json file
+				// const buffer = new Buffer.from(content, 'base64');
+				// ID CONTAINS NO _
+				// ID NOT AN EMPTY STRING
+				// ID NOT A SINGLE WHITESPACE
+				const toReturn: string[] = this.idVerification(id);
+				// course -> sections ->
+				// go through all the sections, each file parse it as JSON, a list.
+				// have to implement the valid function for section string.
+				// arraySections contains sections inside each courses
+				// do for loop of each string, make sure it is valid, and if it is make new class
+				// I want a function that can iterate each section and check if it is a valid section or no
+				const result: Section[] = [];
+				for (const eachCourse of arraySections) {
+					// each eachCourse, contains list of sections, we iterate each sections, make sure it is valid, and make new Section
+					const contentSections: Section[] = this.createSectionArray(eachCourse);
+					//console.log('reach here');
+					// push all of valid sections into result
+					for (const section of contentSections) {
+						result.push(section);
+					}
+				}
+				// if there is no section at all, we throw error
+				if (result.length === 0) {
+					throw new InsightError();
+				}
+				this.dataSets.push(new DataSet(id, result));
+				toReturn.push(id);
+				resolve(toReturn);
+				//
+			} catch (error) {
+				reject(error);
+				//
+			}
+		});
+	}
+
+	private idVerification(id: string): string[] {
+		const regex = /^\s+$/; // this is regex for only space ( ) character, can be more than 1
+		if (id === "" || regex.test(id) || id.includes("_")) {
+			throw new InsightError();
+		}
+		const toReturn: string[] = [];
+		for (const dataset of this.dataSets) {
+			toReturn.push(dataset.id);
+		}
+		if (toReturn.includes(id)) {
+			throw new InsightError();
+		}
+		return toReturn;
+	}
+
+	private async makeJson(content: string): Promise<string[]> {
+		// we can only use JSZip
+		const theJszip = require("jszip");
+		// console.log(data);
+		// put the content inside buffer, it is not base64 anymore
+		const data = Buffer.from(content, "base64");
+		// fromJSZip would contain the content data
+		const fromJSZip: JSZip = await theJszip.loadAsync(data);
+		const result: string[] = [];
+		// I will also verify if each of courses is inside courses folder in this function
+		// object.keys to make it iterable
+		const arrayPromise: Promise<string>[] = [];
+		for (const courses of Object.keys(fromJSZip.files)) {
+			if (!courses.startsWith("courses/")) {
+				continue;
+			}
+			arrayPromise.push(fromJSZip.files[courses].async("string")); // from JSZip documentation
+			// maybe I need to add one more test where there are 2 folder(courses, and something else), valid sections, it should be accepted
+		}
+		await Promise.all(arrayPromise).then((allSections: string[]) => {
+			for (const value of allSections) {
+				if (value !== "") {
+					result.push(value);
+				}
+			}
+		});
+		return result;
+	}
+
+	private createSectionArray(sections: string): Section[] {
+		try {
+			const parsedData: any = JSON.parse(sections);
+			//console.log(parsedData);
+			const result: Section[] = [];
+			for (const toInput of parsedData.result) {
+				if (this.isInvalidSection(toInput)) {
+					continue;
+				}
+				this.pushSection(result, toInput);
+			}
+			return result;
+		} catch (err) {
+			// it means the given string is not valid, let's keep going
+			const errorArray: Section[] = [];
+			return errorArray;
+		}
+	}
+
+	private isInvalidSection(section: any): boolean {
+		return (
+			!("Title" in section) ||
+			!("id" in section) ||
+			!("Professor" in section) ||
+			!("Audit" in section) ||
+			!("Year" in section) ||
+			!("Course" in section) ||
+			!("Pass" in section) ||
+			!("Fail" in section) ||
+			!("Avg" in section) ||
+			!("Subject" in section)
+		);
+	}
+
+	private pushSection(result: Section[], toInput: any): void {
+		result.push(
+			new Section(
+				toInput.Title,
+				toInput.id,
+				toInput.Professor,
+				toInput.Audit,
+				toInput.Year,
+				toInput.Course,
+				toInput.Pass,
+				toInput.Fail,
+				toInput.Avg,
+				toInput.Subject
+			)
 		);
 	}
 
 	public async removeDataset(id: string): Promise<string> {
 		// TODO: Remove this once you implement the methods!
+		await Promise.resolve("Not Implemented");
 		throw new Error(`InsightFacadeImpl::removeDataset() is unimplemented! - id=${id};`);
 	}
 
 	public async performQuery(query: unknown): Promise<InsightResult[]> {
 		// TODO: Remove this once you implement the methods!
+		await Promise.resolve("Not Implemented");
 		throw new Error(`InsightFacadeImpl::performQuery() is unimplemented! - query=${query};`);
 	}
 
 	public async listDatasets(): Promise<InsightDataset[]> {
 		// TODO: Remove this once you implement the methods!
+		await Promise.resolve("Not Implemented");
 		throw new Error(`InsightFacadeImpl::listDatasets is unimplemented!`);
 	}
 }
