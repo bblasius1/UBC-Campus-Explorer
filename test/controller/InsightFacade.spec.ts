@@ -27,16 +27,16 @@ describe("InsightFacade", function () {
 
 	// Declare datasets used in tests. You should add more datasets like this!
 	let sections: string;
-	let zool_sections: string;
-	let invalid_sections: string;
-	let empty_sections: string;
+	let zoolSections: string;
+	let invalidSections: string;
+	let emptySections: string;
 
 	before(async function () {
 		// This block runs once and loads the datasets.
 		sections = await getContentFromArchives("pair.zip");
-		zool_sections = await getContentFromArchives("courses.zip");
-		invalid_sections = await getContentFromArchives("zool_courses.zip");
-		empty_sections = await getContentFromArchives("empty.zip");
+		zoolSections = await getContentFromArchives("courses.zip");
+		invalidSections = await getContentFromArchives("zool_courses.zip");
+		emptySections = await getContentFromArchives("empty.zip");
 
 		// Just in case there is anything hanging around from a previous run of the test suite
 		await clearDisk();
@@ -66,7 +66,7 @@ describe("InsightFacade", function () {
 
 		it("should reject with removing an underscore id", async function () {
 			try {
-				await facade.addDataset("sections", zool_sections, InsightDatasetKind.Sections);
+				await facade.addDataset("sections", zoolSections, InsightDatasetKind.Sections);
 			} catch (err) {
 				return expect.fail("Should not have thrown above.");
 			}
@@ -81,7 +81,7 @@ describe("InsightFacade", function () {
 
 		it("should reject with an spaces id ", async function () {
 			try {
-				await facade.addDataset("sections", zool_sections, InsightDatasetKind.Sections);
+				await facade.addDataset("sections", zoolSections, InsightDatasetKind.Sections);
 			} catch (err) {
 				return expect.fail("Should not have thrown above.");
 			}
@@ -106,7 +106,7 @@ describe("InsightFacade", function () {
 		it("should not reject with removing one valid dataset", async function () {
 			try {
 				await facade.addDataset("sect ions", sections, InsightDatasetKind.Sections);
-				await facade.addDataset("sections2", zool_sections, InsightDatasetKind.Sections);
+				await facade.addDataset("sections2", zoolSections, InsightDatasetKind.Sections);
 			} catch (err) {
 				return expect.fail("Should not have thrown above.");
 			}
@@ -122,7 +122,7 @@ describe("InsightFacade", function () {
 		it("should not reject with added valid id and remove both", async function () {
 			try {
 				await facade.addDataset("sections2", sections, InsightDatasetKind.Sections);
-				await facade.addDataset("sections3", zool_sections, InsightDatasetKind.Sections);
+				await facade.addDataset("sections3", zoolSections, InsightDatasetKind.Sections);
 			} catch (err) {
 				return expect.fail("Should not have thrown above.");
 			}
@@ -162,11 +162,11 @@ describe("InsightFacade", function () {
 		});
 
 		it("should return sample array", async function () {
-			let ret;
 			await facade.addDataset("sections1", sections, InsightDatasetKind.Sections);
-			await facade.addDataset("zoolsections", zool_sections, InsightDatasetKind.Sections);
+			await facade.addDataset("zoolsections", zoolSections, InsightDatasetKind.Sections);
 
-			ret = facade.listDatasets();
+			const ret = facade.listDatasets();
+			// change ret into const as the value never reassigned
 
 			// check if ids are same, InsightDataset.
 			const LENGTH = 2;
@@ -210,7 +210,7 @@ describe("InsightFacade", function () {
 
 		it("should reject with an adding empty dataset", async function () {
 			try {
-				await facade.addDataset("empty", empty_sections, InsightDatasetKind.Sections);
+				await facade.addDataset("empty", emptySections, InsightDatasetKind.Sections);
 			} catch (err) {
 				return expect(err).to.be.instanceOf(InsightError);
 			}
@@ -219,7 +219,7 @@ describe("InsightFacade", function () {
 
 		it("should reject adding rooms", async function () {
 			try {
-				await facade.addDataset("sections", zool_sections, InsightDatasetKind.Rooms);
+				await facade.addDataset("sections", zoolSections, InsightDatasetKind.Rooms);
 			} catch (err) {
 				return expect(err).to.be.instanceOf(InsightError);
 			}
@@ -229,7 +229,7 @@ describe("InsightFacade", function () {
 		it("should not reject space", async function () {
 			let ret;
 			try {
-				ret = await facade.addDataset("secti ons", zool_sections, InsightDatasetKind.Sections);
+				ret = await facade.addDataset("secti ons", zoolSections, InsightDatasetKind.Sections);
 			} catch (err) {
 				return expect.fail("Should have thrown above.");
 			}
@@ -238,7 +238,7 @@ describe("InsightFacade", function () {
 
 		it("should reject with invalid dataset (not named courses)", async function () {
 			try {
-				await facade.addDataset("wrongCourse", invalid_sections, InsightDatasetKind.Sections);
+				await facade.addDataset("wrongCourse", invalidSections, InsightDatasetKind.Sections);
 			} catch (err) {
 				return expect(err).to.be.instanceOf(InsightError);
 			}
@@ -247,7 +247,7 @@ describe("InsightFacade", function () {
 
 		it("should reject with dataset id with underscore", async function () {
 			try {
-				await facade.addDataset("_abc123___", zool_sections, InsightDatasetKind.Sections);
+				await facade.addDataset("_abc123___", zoolSections, InsightDatasetKind.Sections);
 			} catch (err) {
 				return expect(err).to.be.instanceOf(InsightError);
 			}
@@ -256,7 +256,7 @@ describe("InsightFacade", function () {
 
 		it("should reject with dataset id with only spaces", async function () {
 			try {
-				await facade.addDataset("   ", zool_sections, InsightDatasetKind.Sections);
+				await facade.addDataset("   ", zoolSections, InsightDatasetKind.Sections);
 			} catch (err) {
 				return expect(err).to.be.instanceOf(InsightError);
 			}
@@ -266,7 +266,7 @@ describe("InsightFacade", function () {
 		it("should not reject with valid dataset id no underscore", async function () {
 			let ret;
 			try {
-				ret = await facade.addDataset("abc1234", zool_sections, InsightDatasetKind.Sections);
+				ret = await facade.addDataset("abc1234", zoolSections, InsightDatasetKind.Sections);
 			} catch (err) {
 				return expect.fail("Should have not thrown.");
 			}
@@ -275,14 +275,14 @@ describe("InsightFacade", function () {
 
 		it("should not fail on repeated addition of different dataset id", async function () {
 			try {
-				await facade.addDataset("faced1234", zool_sections, InsightDatasetKind.Sections);
+				await facade.addDataset("faced1234", zoolSections, InsightDatasetKind.Sections);
 			} catch (err) {
 				return expect.fail("Should have not thrown above.");
 			}
 			let ret;
 
 			try {
-				ret = await facade.addDataset("gg1234", zool_sections, InsightDatasetKind.Sections);
+				ret = await facade.addDataset("gg1234", zoolSections, InsightDatasetKind.Sections);
 			} catch (err) {
 				return expect.fail("Should have thrown above.");
 			}
@@ -291,14 +291,14 @@ describe("InsightFacade", function () {
 		});
 
 		it("should fail on repeated addition of same dataset id", async function () {
-			let ret;
+			// I removed ret here, as the value never used
 			try {
-				ret = await facade.addDataset("faced1234", zool_sections, InsightDatasetKind.Sections);
+				await facade.addDataset("faced1234", zoolSections, InsightDatasetKind.Sections);
 			} catch (err) {
 				return expect.fail("Should have not thrown above.");
 			}
 			try {
-				await facade.addDataset("faced1234", zool_sections, InsightDatasetKind.Sections);
+				await facade.addDataset("faced1234", zoolSections, InsightDatasetKind.Sections);
 			} catch (err) {
 				return expect(err).to.be.instanceOf(InsightError);
 			}
@@ -328,8 +328,14 @@ describe("InsightFacade", function () {
 			} catch (err) {
 				if (!errorExpected) {
 					expect.fail(`performQuery threw unexpected error: ${err}`);
+				} else {
+					if (expected === "InsightError") {
+						return expect(err).to.be.instanceOf(InsightError);
+					} else if (expected === "ResultTooLargeError") {
+						return expect(err).to.be.instanceOf(ResultTooLargeError);
+					}
 				}
-				return expect(expected).to.be.oneOf(["ResultTooLargeError", "InsightError"]);
+				expect.fail("expected is not one of InsightError and ResultTooLargeError");
 			}
 
 			if (errorExpected) {
@@ -346,7 +352,7 @@ describe("InsightFacade", function () {
 			// Will *fail* if there is a problem reading ANY dataset.
 			const loadDatasetPromises: Promise<string[]>[] = [
 				facade.addDataset("sections", sections, InsightDatasetKind.Sections),
-				facade.addDataset("zool", zool_sections, InsightDatasetKind.Sections),
+				facade.addDataset("zool", zoolSections, InsightDatasetKind.Sections),
 			];
 
 			try {
