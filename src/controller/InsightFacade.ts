@@ -161,7 +161,7 @@ export default class InsightFacade implements IInsightFacade {
 				this.pushSection(result, toInput);
 			}
 			return result;
-		} catch (err) {
+		} catch {
 			// it means the given string is not valid, let's keep going
 			const errorArray: Section[] = [];
 			return errorArray;
