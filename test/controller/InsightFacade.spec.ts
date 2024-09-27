@@ -67,7 +67,7 @@ describe("InsightFacade", function () {
 		it("should reject with removing an underscore id", async function () {
 			try {
 				await facade.addDataset("sections", zoolSections, InsightDatasetKind.Sections);
-			} catch (err) {
+			} catch {
 				return expect.fail("Should not have thrown above.");
 			}
 
@@ -82,7 +82,7 @@ describe("InsightFacade", function () {
 		it("should reject with an spaces id ", async function () {
 			try {
 				await facade.addDataset("sections", zoolSections, InsightDatasetKind.Sections);
-			} catch (err) {
+			} catch {
 				return expect.fail("Should not have thrown above.");
 			}
 
@@ -107,13 +107,13 @@ describe("InsightFacade", function () {
 			try {
 				await facade.addDataset("sect ions", sections, InsightDatasetKind.Sections);
 				await facade.addDataset("sections2", zoolSections, InsightDatasetKind.Sections);
-			} catch (err) {
+			} catch {
 				return expect.fail("Should not have thrown above.");
 			}
 			let id;
 			try {
 				id = await facade.removeDataset("sect ions");
-			} catch (err) {
+			} catch {
 				return expect.fail("Should not have thrown above.");
 			}
 			return expect(id).to.be.equal("sect ions");
@@ -123,7 +123,7 @@ describe("InsightFacade", function () {
 			try {
 				await facade.addDataset("sections2", sections, InsightDatasetKind.Sections);
 				await facade.addDataset("sections3", zoolSections, InsightDatasetKind.Sections);
-			} catch (err) {
+			} catch {
 				return expect.fail("Should not have thrown above.");
 			}
 			const ret1 = facade.removeDataset("sections2");
@@ -138,7 +138,7 @@ describe("InsightFacade", function () {
 		it("should reject removing twice", async function () {
 			try {
 				await facade.addDataset("sections", sections, InsightDatasetKind.Sections);
-			} catch (err) {
+			} catch {
 				return expect.fail("Should not have thrown above.");
 			}
 
@@ -230,7 +230,7 @@ describe("InsightFacade", function () {
 			let ret;
 			try {
 				ret = await facade.addDataset("secti ons", zoolSections, InsightDatasetKind.Sections);
-			} catch (err) {
+			} catch {
 				return expect.fail("Should have thrown above.");
 			}
 			return expect(ret).have.members(["secti ons"]);
@@ -267,7 +267,7 @@ describe("InsightFacade", function () {
 			let ret;
 			try {
 				ret = await facade.addDataset("abc1234", zoolSections, InsightDatasetKind.Sections);
-			} catch (err) {
+			} catch {
 				return expect.fail("Should have not thrown.");
 			}
 			return expect(ret).have.members(["abc1234"]);
@@ -276,14 +276,14 @@ describe("InsightFacade", function () {
 		it("should not fail on repeated addition of different dataset id", async function () {
 			try {
 				await facade.addDataset("faced1234", zoolSections, InsightDatasetKind.Sections);
-			} catch (err) {
+			} catch {
 				return expect.fail("Should have not thrown above.");
 			}
 			let ret;
 
 			try {
 				ret = await facade.addDataset("gg1234", zoolSections, InsightDatasetKind.Sections);
-			} catch (err) {
+			} catch {
 				return expect.fail("Should have thrown above.");
 			}
 
@@ -294,7 +294,7 @@ describe("InsightFacade", function () {
 			// I removed ret here, as the value never used
 			try {
 				await facade.addDataset("faced1234", zoolSections, InsightDatasetKind.Sections);
-			} catch (err) {
+			} catch {
 				return expect.fail("Should have not thrown above.");
 			}
 			try {
