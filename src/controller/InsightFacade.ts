@@ -7,15 +7,15 @@ import {
 	NotFoundError,
 } from "./IInsightFacade";
 import JSZip from "jszip";
-import fs from 'fs';
-
+import fs from "fs";
+import { QueryEngine } from "./QueryEngine";
 /**
  * This is the main programmatic entry point for the project.
  * Method documentation is in IInsightFacade
- *
  */
 
-class Section {
+const jsonConst = 2;
+export class Section {
 	public readonly Title: String;
 	public readonly id: String;
 	public readonly Professor: String;
@@ -50,23 +50,63 @@ class Section {
 		this.Avg = Avg;
 		this.Subject = Subject;
 	}
+
+	// i didnt want to do this but since setup not as a object
+
+	public getFieldNumber(field: string): Number {
+		switch (field) {
+			case "avg":
+				return this.Avg;
+
+			case "pass":
+				return this.Pass;
+
+			case "fail":
+				return this.Fail;
+
+			case "audit":
+				return this.Audit;
+
+			case "year":
+				return this.Year;
+
+			default:
+				throw new InsightError(`Invalid field "${field}".`);
+		}
+	}
+
+	public getFieldString(field: string): String {
+		switch (field) {
+			case "dept":
+				return this.Subject;
+
+			case "id":
+				return this.Course;
+
+			case "instructor":
+				return this.Professor;
+
+			case "title":
+				return this.Title;
+
+			case "uuid":
+				return this.id;
+
+			default:
+				throw new InsightError(`Invalid field "${field}".`);
+		}
+	}
 }
 
 export default class InsightFacade implements IInsightFacade {
-	private dataSets: Map<string, Section[]> = new  Map<string, Section[]>();
-	private path = 'dataset';
+	private dataSets: Map<string, Section[]> = new Map<string, Section[]>();
+	private path = "data";
 
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
 		// until C1, kind cannot be room, so I will make some safety net (inspired by Maurius test should reject adding rooms)
 		if (kind === InsightDatasetKind.Rooms) {
 			throw new InsightError();
 		}
-		// convert base64 into json file
-		// const buffer = new Buffer.from(content, 'base64');
-		// ID CONTAINS NO _
-		// ID NOT AN EMPTY STRING
-		// ID NOT A SINGLE WHITESPACE
-		this.idVerification(id);
 		// I will do the parsing here, as elint won't allow me to do it inside promise
 		// parsing
 		// Array section contains
@@ -74,6 +114,11 @@ export default class InsightFacade implements IInsightFacade {
 		return new Promise((resolve, reject) => {
 			// return Promise.reject("Not implemented.");
 			try {
+				// convert base64 into json file
+				// const buffer = new Buffer.from(content, 'base64');
+				// ID CONTAINS NO _
+				// ID NOT AN EMPTY STRING
+				// ID NOT A SINGLE WHITESPACE
 				// course -> sections ->
 				// go through all the sections, each file parse it as JSON, a list.
 				// have to implement the valid function for section string.
@@ -107,11 +152,11 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	private makePersist(id: string, sections: Section[]): void {
-		if (!(fs.existsSync(this.path))) {
+		if (!fs.existsSync(this.path)) {
 			fs.mkdirSync(this.path);
 		}
 		// format indentation
-		fs.writeFileSync(this.path + "/" + id, JSON.stringify(sections, null, 2));
+		fs.writeFileSync(this.path + "/" + id, JSON.stringify(sections, null, jsonConst));
 	}
 
 	private idVerification(id: string): void {
@@ -210,7 +255,7 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	public async removeDataset(id: string): Promise<string> {
-		this.namingVerification(id);
+		await this.namingVerification(id);
 		// iterate through datasets, check id
 		// /let i = 0;
 		// for (const dataset of this.dataSets) {
@@ -224,10 +269,16 @@ export default class InsightFacade implements IInsightFacade {
 		throw new NotFoundError("Id not found");
 	}
 
-	public async performQuery(query: unknown): Promise<InsightResult[]> {
-		// TODO: Remove this once you implement the methods!
-		await Promise.resolve("Not Implemented");
-		throw new Error(`InsightFacadeImpl::performQuery() is unimplemented! - query=${query};`);
+	public async performQuery(query: any): Promise<InsightResult[]> {
+		const engine = new QueryEngine(query, this.dataSets);
+		const result = await engine.completeQuery(query);
+		return new Promise((resolve, reject) => {
+			try {
+				resolve(result);
+			} catch (err) {
+				reject(err);
+			}
+		}); // should i await here?  needed by lint
 	}
 
 	public async listDatasets(): Promise<InsightDataset[]> {
