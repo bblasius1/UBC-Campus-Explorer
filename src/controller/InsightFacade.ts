@@ -54,6 +54,7 @@ class Section {
 
 export default class InsightFacade implements IInsightFacade {
 	private dataSets: Map<string, Section[]> = new Map<string, Section[]>();
+	// change dataset into dictionaru, path for persistent
 	private path = "data";
 
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
