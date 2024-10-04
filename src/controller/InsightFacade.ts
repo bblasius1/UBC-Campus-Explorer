@@ -7,7 +7,7 @@ import {
 	NotFoundError,
 } from "./IInsightFacade";
 import JSZip from "jszip";
-import fs from 'fs';
+import fs from "fs";
 
 /**
  * This is the main programmatic entry point for the project.
@@ -53,8 +53,8 @@ class Section {
 }
 
 export default class InsightFacade implements IInsightFacade {
-	private dataSets: Map<string, Section[]> = new  Map<string, Section[]>();
-	private path = 'dataset';
+	private dataSets: Map<string, Section[]> = new Map<string, Section[]>();
+	private path = "data";
 
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
 		// until C1, kind cannot be room, so I will make some safety net (inspired by Maurius test should reject adding rooms)
@@ -107,11 +107,12 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	private makePersist(id: string, sections: Section[]): void {
-		if (!(fs.existsSync(this.path))) {
+		if (!fs.existsSync(this.path)) {
 			fs.mkdirSync(this.path);
 		}
 		// format indentation
-		fs.writeFileSync(this.path + "/" + id, JSON.stringify(sections, null, 2));
+		const formatIndent = 2;
+		fs.writeFileSync(this.path + "/" + id, JSON.stringify(sections, null, formatIndent));
 	}
 
 	private idVerification(id: string): void {
