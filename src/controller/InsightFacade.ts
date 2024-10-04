@@ -1,5 +1,13 @@
-import { IInsightFacade, InsightDataset, InsightDatasetKind, InsightError, InsightResult } from "./IInsightFacade";
+import {
+	IInsightFacade,
+	InsightDataset,
+	InsightDatasetKind,
+	InsightError,
+	InsightResult,
+	NotFoundError,
+} from "./IInsightFacade";
 import JSZip from "jszip";
+import fs from 'fs';
 
 /**
  * This is the main programmatic entry point for the project.
@@ -44,23 +52,21 @@ class Section {
 	}
 }
 
-class DataSet {
-	public readonly id: string;
-	public readonly sections: Section[];
-
-	constructor(id: string, sections: Section[]) {
-		this.id = id;
-		this.sections = sections;
-	}
-}
 export default class InsightFacade implements IInsightFacade {
-	private dataSets: DataSet[] = [];
+	private dataSets: Map<string, Section[]> = new  Map<string, Section[]>();
+	private path = 'dataset';
 
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
 		// until C1, kind cannot be room, so I will make some safety net (inspired by Maurius test should reject adding rooms)
 		if (kind === InsightDatasetKind.Rooms) {
 			throw new InsightError();
 		}
+		// convert base64 into json file
+		// const buffer = new Buffer.from(content, 'base64');
+		// ID CONTAINS NO _
+		// ID NOT AN EMPTY STRING
+		// ID NOT A SINGLE WHITESPACE
+		this.idVerification(id);
 		// I will do the parsing here, as elint won't allow me to do it inside promise
 		// parsing
 		// Array section contains
@@ -68,12 +74,6 @@ export default class InsightFacade implements IInsightFacade {
 		return new Promise((resolve, reject) => {
 			// return Promise.reject("Not implemented.");
 			try {
-				// convert base64 into json file
-				// const buffer = new Buffer.from(content, 'base64');
-				// ID CONTAINS NO _
-				// ID NOT AN EMPTY STRING
-				// ID NOT A SINGLE WHITESPACE
-				const toReturn: string[] = this.idVerification(id);
 				// course -> sections ->
 				// go through all the sections, each file parse it as JSON, a list.
 				// have to implement the valid function for section string.
@@ -94,9 +94,10 @@ export default class InsightFacade implements IInsightFacade {
 				if (result.length === 0) {
 					throw new InsightError();
 				}
-				this.dataSets.push(new DataSet(id, result));
-				toReturn.push(id);
-				resolve(toReturn);
+				// I want to make a function to persist my array of section
+				this.dataSets.set(id, result);
+				this.makePersist(id, result);
+				resolve(Array.from(this.dataSets.keys()));
 				//
 			} catch (error) {
 				reject(error);
@@ -105,24 +106,32 @@ export default class InsightFacade implements IInsightFacade {
 		});
 	}
 
-	private idVerification(id: string): string[] {
+	private makePersist(id: string, sections: Section[]): void {
+		if (!(fs.existsSync(this.path))) {
+			fs.mkdirSync(this.path);
+		}
+		// format indentation
+		fs.writeFileSync(this.path + "/" + id, JSON.stringify(sections, null, 2));
+	}
+
+	private idVerification(id: string): void {
+		this.namingVerification(id);
+		const arrayofId: string[] = Array.from(this.dataSets.keys());
+		if (arrayofId.includes(id)) {
+			throw new InsightError();
+		}
+	}
+
+	private namingVerification(id: string): any {
 		const regex = /^\s+$/; // this is regex for only space ( ) character, can be more than 1
 		if (id === "" || regex.test(id) || id.includes("_")) {
 			throw new InsightError();
 		}
-		const toReturn: string[] = [];
-		for (const dataset of this.dataSets) {
-			toReturn.push(dataset.id);
-		}
-		if (toReturn.includes(id)) {
-			throw new InsightError();
-		}
-		return toReturn;
 	}
 
 	private async makeJson(content: string): Promise<string[]> {
 		// we can only use JSZip
-		const theJszip = require("jszip");
+		const theJszip = new JSZip();
 		// console.log(data);
 		// put the content inside buffer, it is not base64 anymore
 		const data = Buffer.from(content, "base64");
@@ -201,9 +210,18 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	public async removeDataset(id: string): Promise<string> {
-		// TODO: Remove this once you implement the methods!
-		await Promise.resolve("Not Implemented");
-		throw new Error(`InsightFacadeImpl::removeDataset() is unimplemented! - id=${id};`);
+		this.namingVerification(id);
+		// iterate through datasets, check id
+		// /let i = 0;
+		// for (const dataset of this.dataSets) {
+		// 	if (dataset.id === id) {
+		// 		this.dataSets.splice(i, 1);
+		// 		return id;
+		// 	}
+		// 	i++;
+		// }
+		// no dataset with id === id found
+		throw new NotFoundError("Id not found");
 	}
 
 	public async performQuery(query: unknown): Promise<InsightResult[]> {
