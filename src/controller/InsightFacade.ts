@@ -8,13 +8,13 @@ import {
 } from "./IInsightFacade";
 import JSZip from "jszip";
 import fs from "fs";
-import {QueryEngine} from "./QueryEngine";
+import { QueryEngine } from "./QueryEngine";
 /**
  * This is the main programmatic entry point for the project.
  * Method documentation is in IInsightFacade
- *
  */
 
+const jsonConst = 2;
 export class Section {
 	public readonly Title: String;
 	public readonly id: String;
@@ -156,7 +156,7 @@ export default class InsightFacade implements IInsightFacade {
 			fs.mkdirSync(this.path);
 		}
 		// format indentation
-		fs.writeFileSync(this.path + "/" + id, JSON.stringify(sections, null, 2));
+		fs.writeFileSync(this.path + "/" + id, JSON.stringify(sections, null, jsonConst));
 	}
 
 	private idVerification(id: string): void {
@@ -255,7 +255,7 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	public async removeDataset(id: string): Promise<string> {
-		this.namingVerification(id);
+		await this.namingVerification(id);
 		// iterate through datasets, check id
 		// /let i = 0;
 		// for (const dataset of this.dataSets) {
@@ -270,8 +270,15 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	public async performQuery(query: any): Promise<InsightResult[]> {
-		let engine = new QueryEngine(query, this.dataSets);
-		return engine.performQuery(query);
+		const engine = new QueryEngine(query, this.dataSets);
+		const result = await engine.completeQuery(query);
+		return new Promise((resolve, reject) => {
+			try {
+				resolve(result);
+			} catch (err) {
+				reject(err);
+			}
+		}); // should i await here?  needed by lint
 	}
 
 	public async listDatasets(): Promise<InsightDataset[]> {

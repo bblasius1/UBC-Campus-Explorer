@@ -13,12 +13,14 @@ import { Section } from "./InsightFacade";
  * go through this at the very end and add it if true
  */
 
-const valid_mfields = ["avg", "pass", "fail", "audit", "year"];
-const valid_sfields = ["dept", "id", "instructor", "title", "uuid"];
+const VALID_MFIELDS = ["avg", "pass", "fail", "audit", "year"];
+const VALID_SFIELDS = ["dept", "id", "instructor", "title", "uuid"];
+const MAX_RESULTS = 5000;
+const SPLIT_LENGTH_KEY = 2;
 
 class Applier {
 	public section: Section;
-	public include: boolean = false;
+	public include = false;
 
 	private engine: QueryEngine;
 	constructor(section: Section, engine: QueryEngine) {
@@ -26,47 +28,38 @@ class Applier {
 		this.engine = engine;
 	}
 
-	public performQuery(query: any) {
-		let result: boolean = this.applyFilter(query.WHERE);
+	public performQuery(query: any): void {
+		const result: boolean = this.applyFilter(query.WHERE);
 
 		// final result of query to whether include this seciton or not
 		this.include = result;
 	}
 	// a where
-	public applyFilter(query: any): boolean {
-		const queryObj = query as Record<string, any>;
-
-		let result = true;
-
-		for (let filter of Object.keys(queryObj)) {
-			// shoud be just one
+	private applyFilter(query: any): boolean {
+		return this.switchStatement(query as Record<string, any>);
+	}
+	private switchStatement(queryObj: Record<string, any>): boolean {
+		for (const filter of Object.keys(queryObj)) {
 			switch (filter) {
 				case "AND":
-					result = this.applyAnd(queryObj.AND);
-					break;
+					return this.applyAnd(queryObj.AND);
 				case "OR":
-					result = this.applyOr(queryObj.OR);
-					break;
+					return this.applyOr(queryObj.OR);
 				case "NOT":
-					result = this.applyNot(queryObj.NOT); // switch the current state
-					break;
+					return this.applyNot(queryObj.NOT); // switch the current state
 				case "GT":
-					result = this.applyGt(queryObj.GT);
-					break;
+					return this.applyGt(queryObj.GT);
 				case "LT":
-					result = this.applyLt(queryObj.GT);
-					break;
+					return this.applyLt(queryObj.GT);
 				case "EQ":
-					result = this.applyEq(queryObj.EQ);
-					break;
+					return this.applyEq(queryObj.EQ);
 				case "IS":
-					result = this.applyIs(queryObj.IS);
-					break;
+					return this.applyIs(queryObj.IS);
 				default:
 					throw new InsightError("invalid filter key");
 			}
 		}
-		return result;
+		throw new InsightError("no keys in querObj");
 	}
 
 	// a list of objects (filters)
@@ -76,7 +69,7 @@ class Applier {
 		}
 
 		let result = true;
-		for (let filter of filterlist) {
+		for (const filter of filterlist) {
 			result = this.applyFilter(filter) && result;
 		}
 		return result;
@@ -93,14 +86,14 @@ class Applier {
 
 		const keys = Object.keys(notquery);
 
-		if (keys.length != 1) {
+		if (keys.length !== 1) {
 			throw new InsightError("IS must only have one key");
 		}
 
 		let result = true;
-		for (let key of keys) {
+		for (const key of keys) {
 			// is length one
-			result = this.applyFilter(notquery.key);
+			result = this.applyFilter(notquery[key]);
 		}
 
 		// apply NOT
@@ -114,7 +107,7 @@ class Applier {
 
 		// true by default??
 		let result = true;
-		for (let filter of filterlist) {
+		for (const filter of filterlist) {
 			result = this.applyFilter(filter) || result;
 		}
 		return result;
@@ -122,23 +115,23 @@ class Applier {
 
 	private applyGt(gtquery: any): boolean {
 		// repeated code from IS
-		let result: (string | number)[] = this.validateMCompatator(gtquery);
+		const result: (string | number)[] = this.validateMCompatator(gtquery);
 
 		// sussy
 
-		let mkey: string = result[0] as string;
-		let inputnumber: number = result[1] as number;
+		const mkey: string = result[0] as string;
+		const inputnumber: number = result[1] as number;
 
 		// less than only
 		return (this.section.getFieldNumber(mkey) as number) > inputnumber;
 	}
 	private applyLt(ltquery: any): boolean {
 		// repeated code from IS
-		let result: (string | number)[] = this.validateMCompatator(ltquery);
+		const result: (string | number)[] = this.validateMCompatator(ltquery);
 
 		// sussy
-		let mkey: string = result[0] as string;
-		let inputnumber: number = result[1] as number;
+		const mkey: string = result[0] as string;
+		const inputnumber: number = result[1] as number;
 
 		// less than only
 		return (this.section.getFieldNumber(mkey) as number) < inputnumber;
@@ -146,14 +139,13 @@ class Applier {
 
 	private applyEq(eqquery: any): boolean {
 		// repeated code from IS
-		let result: (string | number)[] = this.validateMCompatator(eqquery);
+		const result: (string | number)[] = this.validateMCompatator(eqquery);
 
 		// sussy
-		let mkey: string = result[0] as string;
-		let inputnumber: number = result[1] as number;
+		const mkey: string = result[0] as string;
+		const inputnumber: number = result[1] as number;
 
-		// not triple eq?
-		return (this.section.getFieldNumber(mkey) as number) == inputnumber;
+		return (this.section.getFieldNumber(mkey) as number) === inputnumber;
 	}
 
 	private applyIs(isquery: any): boolean {
@@ -162,13 +154,13 @@ class Applier {
 		}
 
 		const keys = Object.keys(isquery);
-		if (keys.length != 1) {
+		if (keys.length !== 1) {
 			throw new InsightError("IS must only have one key");
 		}
 
 		let inputstring = "";
 		let skey = "";
-		for (let key of keys) {
+		for (const key of keys) {
 			// is length one
 			if (typeof key !== "string") {
 				throw new InsightError("invalid non string key for IS");
@@ -190,19 +182,19 @@ class Applier {
 	}
 
 	// query must be an mcomparator query
-	private validateMCompatator(query: any) {
+	private validateMCompatator(query: any): (string | number)[] {
 		if (typeof query !== "object" || query === null) {
 			throw new InsightError("EQ must have object entry");
 		}
-		let keys = Object.keys(query);
+		const keys = Object.keys(query);
 
-		if (keys.length != 1) {
+		if (keys.length !== 1) {
 			throw new InsightError("EQ must only have one key");
 		}
 
 		let inputnumber = 0;
 		let mkey = "";
-		for (let key of keys) {
+		for (const key of keys) {
 			// is length one
 			if (typeof key !== "string") {
 				throw new InsightError("invalid non string key for EQ: " + key);
@@ -218,7 +210,7 @@ class Applier {
 		// validate an skey and check if referncing correct dataset
 		this.engine.validateKey(mkey, false, true);
 		// list since we dont know mkey
-		let key = mkey.split("_")[1];
+		const key = mkey.split("_")[1];
 		return [key, inputnumber];
 	}
 }
@@ -228,7 +220,7 @@ export class QueryEngine {
 	public valid_dataset_ids: string[];
 	private columns: string[] = [];
 
-	private order: string = "";
+	private order = "";
 
 	// use persistent data instead?
 	private datasets: Map<string, Section[]>;
@@ -240,7 +232,7 @@ export class QueryEngine {
 		this.datasets = datasets;
 	}
 
-	private validateQuery(query: any): Record<string, any> {
+	private async validateQuery(query: any): Promise<Record<string, any>> {
 		if (typeof query !== "object" || query === null) {
 			throw new InsightError("Query must be a valid JSON object");
 		}
@@ -250,7 +242,7 @@ export class QueryEngine {
 			throw new InsightError("missing OPTIONS");
 		}
 
-		this.getDatasetIdValidateColumns(query.OPTIONS);
+		await this.getDatasetIdValidateColumns(query.OPTIONS);
 
 		if (!queryObj.WHERE) {
 			throw new InsightError("missing WHERE");
@@ -258,10 +250,11 @@ export class QueryEngine {
 		return queryObj;
 	}
 	private validateAndFetchDs(): Section[] {
-		if (this.dataset_id === undefined)
+		if (this.dataset_id === undefined) {
 			throw new InsightError(
 				"This is a bad error, datset id should have been set ingetDataSetID, or throw an insght error"
 			);
+		}
 
 		const selectedDataset: Section[] | undefined = this.datasets.get(this.dataset_id);
 		if (selectedDataset === undefined) {
@@ -271,60 +264,54 @@ export class QueryEngine {
 		}
 		return selectedDataset;
 	}
-	public async performQuery(query: any): Promise<InsightResult[]> {
-		return new Promise((resolve, reject) => {
-			try {
-				// query has been validated for OPTIONS and WHERE
-				let validQuery = this.validateQuery(query);
-				// this.dataset_id has been set to appropiate one
-				// this.columns has been set
+	public async completeQuery(query: any): Promise<InsightResult[]> {
+		// query has been validated for OPTIONS and WHERE
+		const validQuery = await this.validateQuery(query);
+		// this.dataset_id has been set to appropiate one
+		// this.columns has been set
 
-				// fetch the dataset we are concerned with, using the one specified in COLUMNS
-				let ds: Section[] = this.validateAndFetchDs();
+		// fetch the dataset we are concerned with, using the one specified in COLUMNS
+		const ds: Section[] = this.validateAndFetchDs();
 
-				// can make all promises
-				let finishedQueries: Applier[] = [];
+		// can make all promises
+		const finishedQueries: Applier[] = [];
 
-				// loop through each section in the specified dataset. Create new Applier for each section
-				// apply filter recursively
-				ds.forEach((sect: Section) => {
-					let perfomedQuery = new Applier(sect, this);
-					// maybe return a callback when done to push to array instead
-					perfomedQuery.performQuery(validQuery);
-					finishedQueries.push(perfomedQuery);
-				});
+		// loop through each section in the specified dataset. Create new Applier for each section
+		// apply filter recursively
+		for (const sect of ds) {
+			const perfomedQuery = new Applier(sect, this);
+			// maybe return a callback when done to push to array instead
+			perfomedQuery.performQuery(validQuery); // await to shut up lint
+			finishedQueries.push(perfomedQuery);
+		}
 
-				let result: Section[] = [];
-				// maybe make an applier return a promise or make async for performance
-				finishedQueries.forEach((fin: Applier) => {
-					if (fin.include) {
-						result.push(fin.section);
-					}
-					// max is 5000
-					if (result.length > 5000) {
-						throw new ResultTooLargeError();
-					}
-				});
-
-				// apply the options now, return it
-				let insightRes = this.applyOptionsOrder(result);
-				resolve(insightRes);
-			} catch (err) {
-				reject(err);
+		const result: Section[] = [];
+		// maybe make an applier return a promise or make async for performance
+		finishedQueries.forEach((fin: Applier) => {
+			if (fin.include) {
+				result.push(fin.section);
+			}
+			// max is 5000
+			if (result.length > MAX_RESULTS) {
+				throw new ResultTooLargeError();
 			}
 		});
+
+		// apply the options now, return it
+		const insightRes = this.applyOptionsOrder(result);
+		return new Promise((resolve) => resolve(insightRes));
 	}
 
 	// repretitive iteration through sections... change later
 	private applyOptionsOrder(sections: Section[]): InsightResult[] {
 		// InsightResult[] is an list with {skey : string} or {mkey : number}
-		let temp: InsightResult[] = [];
+		const temp: InsightResult[] = [];
 		sections.forEach((section: Section) => {
-			let record: Record<string, string | number> = {};
-			for (let key of this.columns) {
+			const record: Record<string, string | number> = {};
+			for (const key of this.columns) {
 				// difference betwen of vs in
-				let stringKey: string = key.valueOf();
-				let field = key.split("_")[1];
+				const stringKey: string = key.valueOf();
+				const field = key.split("_")[1];
 				if (QueryEngine.isMkey(key)) {
 					// is there a point to be static
 					// mkey is number
@@ -350,24 +337,25 @@ export class QueryEngine {
 	}
 
 	private static isMkey(key: string): boolean {
-		let field = key.split("_")[1];
-		return valid_mfields.includes(field);
+		const field = key.split("_")[1];
+		return VALID_MFIELDS.includes(field);
 	}
 
 	// get the valid dataset id needed
 	// sets the dataset id for this query
-	private getDatasetIdValidateColumns(options: any) {
+	private async getDatasetIdValidateColumns(options: any): Promise<void> {
+		await Promise.resolve();
 		if (!options.COLUMNS) {
 			throw new InsightError("no COLUMNS, is required");
 		}
 
-		let columns: string[] = options.COLUMNS;
+		const columns: string[] = options.COLUMNS;
 
-		if (columns.length == 0) {
+		if (columns.length === 0) {
 			throw new InsightError("need at least one column entry");
 		}
 
-		for (let column of columns) {
+		for (const column of columns) {
 			if (typeof column !== "string") {
 				throw new InsightError("invalid non string entry in COLUMNS");
 			}
@@ -380,7 +368,7 @@ export class QueryEngine {
 		}
 	}
 
-	private validateOrder(order: string) {
+	private validateOrder(order: string): void {
 		if (!this.columns.includes(order)) {
 			throw new InsightError("ORDER must be in COLUMNS");
 		}
@@ -390,31 +378,33 @@ export class QueryEngine {
 
 	// requires mkey to be string
 	// usage: general should be set as true to check if any valid key, if not set false and specify if mkey
-	public validateKey(key: string, general: boolean, mkey: boolean) {
+	public validateKey(key: string, general: boolean, mkey: boolean): void {
 		let validfields: string[] = [];
 
 		if (general) {
 			// general case when checking any key
-			validfields = valid_mfields.concat(valid_sfields);
+			validfields = VALID_MFIELDS.concat(VALID_SFIELDS);
 		} else {
 			if (mkey) {
-				validfields = valid_mfields;
+				validfields = VALID_MFIELDS;
 			} else {
-				validfields = valid_sfields;
+				validfields = VALID_SFIELDS;
 			}
 		}
 
-		let split = key.split("_");
+		const split = key.split("_");
 
-		if (split.length != 2) {
+		if (split.length !== SPLIT_LENGTH_KEY) {
 			// must be length 2
 			throw new InsightError("invalid key, more than one underscore: " + key);
 		}
 
 		// validate found idstring
-		let idstring: string = split[0];
+		const idstring: string = split[0];
 
-		if (!this.valid_dataset_ids.includes(idstring)) throw new InsightError("dataset does not exist " + idstring);
+		if (!this.valid_dataset_ids.includes(idstring)) {
+			throw new InsightError("dataset does not exist " + idstring);
+		}
 
 		// if this.dataset_id !== undefined, means dataset has  been set
 		if (this.dataset_id !== undefined && this.dataset_id !== idstring) {
@@ -429,10 +419,12 @@ export class QueryEngine {
 			// if not needed here
 			this.dataset_id = idstring;
 		}
-		let field: string = split[1];
+		const field: string = split[1];
 		// hopefully case sensitive, typescript be weird
 
-		if (!validfields.includes(field)) throw new InsightError("invalid field");
+		if (!validfields.includes(field)) {
+			throw new InsightError("invalid field");
+		}
 
 		// good key, continue
 	}
