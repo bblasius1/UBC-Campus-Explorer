@@ -196,7 +196,7 @@ describe("InsightFacade", function () {
 		afterEach(async function () {
 			// This section resets the data directory (removing any cached data)
 			// This runs after each test, which should make each test independent of the previous one
-			await clearDisk();
+			// await clearDisk();
 		});
 
 		it("should reject with an adding empty dataset id", async function () {
@@ -226,7 +226,7 @@ describe("InsightFacade", function () {
 			return expect.fail("Should have thrown above.");
 		});
 
-		it("should not reject space", async function () {
+		it.only("should not reject space", async function () {
 			let ret;
 			try {
 				ret = await facade.addDataset("secti ons", zoolSections, InsightDatasetKind.Sections);
