@@ -1,0 +1,42 @@
+{
+	"title": "refers to 3 datasets",
+	"input": {
+		"WHERE": {
+			"AND": [
+				{
+					"IS": {
+						"sections_dept": "cpsc"
+					}
+				},
+				{
+					"OR": [
+						{
+							"NOT": {
+								"NOT": {
+									"GT": {
+										"CPSCSValid_avg": 95
+									}
+								}
+							}
+						},
+						{
+							"IS": {
+								"EOSCValid_id": "*"
+							}
+						}
+					]
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept",
+				"sections_audit",
+				"sections_title"
+			],
+			"ORDER": "sections_audit"
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

@@ -107,6 +107,7 @@ export default class InsightFacade implements IInsightFacade {
 		if (kind === InsightDatasetKind.Rooms) {
 			throw new InsightError();
 		}
+		this.idVerification(id);
 		// I will do the parsing here, as elint won't allow me to do it inside promise
 		// parsing
 		// Array section contains

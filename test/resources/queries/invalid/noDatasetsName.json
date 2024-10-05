@@ -1,0 +1,42 @@
+{
+	"title": "no datasets name",
+	"input": {
+		"WHERE": {
+			"AND": [
+				{
+					"IS": {
+						"dept": "cpsc"
+					}
+				},
+				{
+					"OR": [
+						{
+							"NOT": {
+								"NOT": {
+									"GT": {
+										"avg": 95
+									}
+								}
+							}
+						},
+						{
+							"IS": {
+								"id": "*"
+							}
+						}
+					]
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept",
+				"sections_audit",
+				"sections_title"
+			],
+			"ORDER": "sections_audit"
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

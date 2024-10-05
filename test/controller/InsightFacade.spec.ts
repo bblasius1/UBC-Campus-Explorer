@@ -1,6 +1,7 @@
 import {
 	IInsightFacade,
 	InsightDatasetKind,
+	InsightDataset,
 	InsightError,
 	InsightResult,
 	NotFoundError,
@@ -31,12 +32,35 @@ describe("InsightFacade", function () {
 	let invalidSections: string;
 	let emptySections: string;
 
+	// blasius dataset
+	let CPSC110MissingField: string;
+	let CPSC110NoSections: string;
+	let CPSC110NotInCoursesFolder: string;
+	let CPSC110Valid: string;
+	let CPSCS1Invalid: string;
+	let CPSCSValid: string;
+	let EmptyZip: string;
+
 	before(async function () {
 		// This block runs once and loads the datasets.
 		sections = await getContentFromArchives("pair.zip");
 		zoolSections = await getContentFromArchives("courses.zip");
 		invalidSections = await getContentFromArchives("zool_courses.zip");
 		emptySections = await getContentFromArchives("empty.zip");
+
+		// blasius
+
+		CPSC110MissingField = await getContentFromArchives(
+			"CPSC110MissingField.zip"
+		);
+		CPSC110NoSections = await getContentFromArchives("CPSC110NoSections.zip");
+		CPSC110NotInCoursesFolder = await getContentFromArchives(
+			"CPSC110NotInCoursesFolder.zip"
+		);
+		CPSC110Valid = await getContentFromArchives("CPSC110Valid.zip");
+		CPSCS1Invalid = await getContentFromArchives("CPSCS1Invalid.zip");
+		CPSCSValid = await getContentFromArchives("CPSCSvalid.zip");
+		EmptyZip = await getContentFromArchives("Empty.zip");
 
 		// Just in case there is anything hanging around from a previous run of the test suite
 		await clearDisk();
@@ -150,6 +174,186 @@ describe("InsightFacade", function () {
 			}
 			return expect.fail("Should have thrown above.");
 		});
+
+		// blasius
+
+		// happy case
+		it("normal", async function () {
+			try {
+				await facade.addDataset(
+					"Data 1",
+					CPSCSValid,
+					InsightDatasetKind.Sections
+				);
+				const result = await facade.removeDataset("Data 1");
+				expect(result).to.equal("Data 1");
+				expect(result).to.not.equal("Data 2");
+			} catch {
+				expect.fail("should not throw error");
+			}
+		});
+
+		it("Interleave twice", async function () {
+			try {
+				await facade.addDataset(
+					"Data 1",
+					CPSCSValid,
+					InsightDatasetKind.Sections
+				);
+				await facade.removeDataset("Data 1");
+				await facade.addDataset(
+					"Data 1",
+					CPSCSValid,
+					InsightDatasetKind.Sections
+				);
+				const result = await facade.removeDataset("Data 1");
+				expect(result).to.equal("Data 1");
+				expect(result).to.not.equal("Data 2");
+			} catch {
+				expect.fail("should not throw error");
+			}
+		});
+
+		it("Interleave twice, diff id", async function () {
+			try {
+				await facade.addDataset(
+					"Data 1",
+					CPSCSValid,
+					InsightDatasetKind.Sections
+				);
+				const result1 = await facade.removeDataset("Data 1");
+				expect(result1).to.equal("Data 1");
+				expect(result1).to.not.equal("Data 2");
+				await facade.addDataset(
+					"Data 2",
+					CPSCSValid,
+					InsightDatasetKind.Sections
+				);
+				const result2 = await facade.removeDataset("Data 2");
+				expect(result2).to.equal("Data 2");
+				expect(result2).to.not.equal("Data 1");
+			} catch {
+				expect.fail("should not throw error");
+			}
+		});
+
+		it("straight add twice, remove twice", async function () {
+			try {
+				await facade.addDataset(
+					"Data 1",
+					CPSCSValid,
+					InsightDatasetKind.Sections
+				);
+				await facade.addDataset(
+					"Data 2",
+					CPSCSValid,
+					InsightDatasetKind.Sections
+				);
+				const result2 = await facade.removeDataset("Data 2");
+				expect(result2).to.equal("Data 2");
+				expect(result2).to.not.equal("Data 1");
+				const result1 = await facade.removeDataset("Data 1");
+				expect(result1).to.equal("Data 1");
+				expect(result1).to.not.equal("Data 2");
+			} catch {
+				expect.fail("should not throw error");
+			}
+		});
+
+		// sad case
+		it("Id valid, but not same", async function () {
+			try {
+				await facade.addDataset(
+					"Data 1",
+					CPSCSValid,
+					InsightDatasetKind.Sections
+				);
+				await facade.removeDataset("Data 2");
+				expect.fail("Should have thrown");
+			} catch (err) {
+				expect(err).to.be.instanceOf(NotFoundError);
+			}
+		});
+
+		it("Id an underscore", async function () {
+			try {
+				await facade.addDataset(
+					"Data 1",
+					CPSCSValid,
+					InsightDatasetKind.Sections
+				);
+				await facade.removeDataset("_");
+				expect.fail("Should have thrown");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		it("Id contains underscore", async function () {
+			try {
+				await facade.addDataset(
+					"Data 1",
+					CPSCSValid,
+					InsightDatasetKind.Sections
+				);
+				await facade.removeDataset("Data_2");
+				expect.fail("Should have thrown");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		it("just empty string", async function () {
+			try {
+				await facade.addDataset(
+					"Data 1",
+					CPSCSValid,
+					InsightDatasetKind.Sections
+				);
+				await facade.removeDataset("");
+				expect.fail("Should have thrown");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		it("just whitespace", async function () {
+			try {
+				await facade.addDataset(
+					"Data 1",
+					CPSCSValid,
+					InsightDatasetKind.Sections
+				);
+				await facade.removeDataset(" ");
+				expect.fail("Should have thrown");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		it("Id valid, but remove twice", async function () {
+			try {
+				await facade.addDataset(
+					"Data 1",
+					CPSCSValid,
+					InsightDatasetKind.Sections
+				);
+				await facade.removeDataset("Data 1");
+				await facade.removeDataset("Data 1");
+				expect.fail("Should have thrown");
+			} catch (err) {
+				expect(err).to.be.instanceOf(NotFoundError);
+			}
+		});
+
+		it("Id valid, but none added yet", async function () {
+			try {
+				await facade.removeDataset("Data 1");
+				expect.fail("Should have thrown");
+			} catch (err) {
+				expect(err).to.be.instanceOf(NotFoundError);
+			}
+		});
 	});
 
 	describe("ListDataset", function () {
@@ -183,6 +387,141 @@ describe("InsightFacade", function () {
 				}),
 				expect(ret).to.eventually.to.have.lengthOf(LENGTH),
 			]);
+		});
+
+		// blasius
+
+		it("No datasets added", async function () {
+			try {
+				let insightDatasetArray: InsightDataset[] = [];
+				insightDatasetArray = await facade.listDatasets();
+				expect(insightDatasetArray).to.be.lengthOf(0);
+			} catch {
+				expect.fail("Should not throw any error");
+			}
+		});
+
+		it("Add 1", async function () {
+			try {
+				let insightDatasetArray: InsightDataset[] = [];
+				await facade.addDataset(
+					"Data 1",
+					CPSCSValid,
+					InsightDatasetKind.Sections
+				);
+				insightDatasetArray = await facade.listDatasets();
+				expect(insightDatasetArray).to.be.lengthOf(1);
+				expect(insightDatasetArray[0].id).to.be.equal("Data 1");
+				expect(insightDatasetArray[0].id).to.not.be.equal("Data 2");
+				expect(insightDatasetArray[0].kind).to.be.equal(
+					InsightDatasetKind.Sections
+				);
+			} catch {
+				expect.fail("Should not throw any error");
+			}
+		});
+
+		it("Add 2", async function () {
+			try {
+				let insightDatasetArray: InsightDataset[] = [];
+				await facade.addDataset(
+					"Data 1",
+					CPSCSValid,
+					InsightDatasetKind.Sections
+				);
+				await facade.addDataset(
+					"Data 2",
+					sections,
+					InsightDatasetKind.Sections
+				);
+				insightDatasetArray = await facade.listDatasets();
+				const expectedLength = 2;
+				expect(insightDatasetArray).to.be.lengthOf(expectedLength);
+				expect(insightDatasetArray[0].id).to.be.equal("Data 1");
+				expect(insightDatasetArray[0].id).to.not.be.equal("Data 2");
+				expect(insightDatasetArray[0].kind).to.be.equal(
+					InsightDatasetKind.Sections
+				);
+				expect(insightDatasetArray[1].id).to.be.equal("Data 2");
+				expect(insightDatasetArray[1].id).to.not.be.equal("Data 1");
+				expect(insightDatasetArray[1].kind).to.be.equal(
+					InsightDatasetKind.Sections
+				);
+			} catch {
+				expect.fail("Should not throw any error");
+			}
+		});
+
+		it("Add 2, remove 2", async function () {
+			try {
+				let insightDatasetArray: InsightDataset[] = [];
+				await facade.addDataset(
+					"Data 1",
+					CPSCSValid,
+					InsightDatasetKind.Sections
+				);
+				await facade.addDataset(
+					"Data 2",
+					sections,
+					InsightDatasetKind.Sections
+				);
+				await facade.removeDataset("Data 1");
+				await facade.removeDataset("Data 2");
+				insightDatasetArray = await facade.listDatasets();
+				expect(insightDatasetArray).to.be.lengthOf(0);
+			} catch {
+				expect.fail("Should not throw any error");
+			}
+		});
+
+		it("Add 2, remove 1", async function () {
+			try {
+				let insightDatasetArray: InsightDataset[] = [];
+				await facade.addDataset(
+					"Data 1",
+					CPSCSValid,
+					InsightDatasetKind.Sections
+				);
+				await facade.addDataset(
+					"Data 2",
+					sections,
+					InsightDatasetKind.Sections
+				);
+				await facade.removeDataset("Data 1");
+				insightDatasetArray = await facade.listDatasets();
+				expect(insightDatasetArray).to.be.lengthOf(1);
+				expect(insightDatasetArray[0].id).to.be.equal("Data 2");
+				expect(insightDatasetArray[0].id).to.not.be.equal("Data 1");
+				expect(insightDatasetArray[0].kind).to.be.equal(
+					InsightDatasetKind.Sections
+				);
+			} catch {
+				expect.fail("Should not throw any error");
+			}
+		});
+
+		it("Add, remove, interleave", async function () {
+			try {
+				let insightDatasetArray: InsightDataset[] = [];
+				await facade.addDataset(
+					"Data 1",
+					CPSCSValid,
+					InsightDatasetKind.Sections
+				);
+				await facade.removeDataset("Data 1");
+				insightDatasetArray = await facade.listDatasets();
+				expect(insightDatasetArray).to.be.lengthOf(0);
+				await facade.addDataset(
+					"Data 2",
+					sections,
+					InsightDatasetKind.Sections
+				);
+				await facade.removeDataset("Data 2");
+				insightDatasetArray = await facade.listDatasets();
+				expect(insightDatasetArray).to.be.lengthOf(0);
+			} catch {
+				expect.fail("Should not throw any error");
+			}
 		});
 	});
 
@@ -303,6 +642,236 @@ describe("InsightFacade", function () {
 				return expect(err).to.be.instanceOf(InsightError);
 			}
 			return expect.fail("Should have thrown above.");
+		});
+
+		// blasius
+
+		it("should reject with an empty dataset id", async function () {
+			try {
+				await facade.addDataset("", sections, InsightDatasetKind.Sections);
+				expect.fail("Should have thrown above.");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		it("should reject with an underscore dataset id", async function () {
+			try {
+				await facade.addDataset("_", sections, InsightDatasetKind.Sections);
+				expect.fail("Should have thrown above.");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		it("should reject with underscore contained dataset id", async function () {
+			try {
+				await facade.addDataset(
+					"Data_1",
+					CPSCSValid,
+					InsightDatasetKind.Sections
+				);
+				expect.fail("Should have thrown above.");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		it("should reject with whitespace only dataset id", async function () {
+			try {
+				await facade.addDataset("_", sections, InsightDatasetKind.Sections);
+				expect.fail("Should have thrown above.");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		it("should reject with same id twice", async function () {
+			try {
+				await facade.addDataset(
+					"Data 1",
+					CPSC110Valid,
+					InsightDatasetKind.Sections
+				);
+				await facade.addDataset(
+					"Data 1",
+					CPSC110Valid,
+					InsightDatasetKind.Sections
+				);
+				expect.fail("Should have thrown above.");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		it("should reject with same id twice, diff sections", async function () {
+			try {
+				await facade.addDataset(
+					"Data 1",
+					sections,
+					InsightDatasetKind.Sections
+				);
+				await facade.addDataset(
+					"Data 1",
+					CPSCSValid,
+					InsightDatasetKind.Sections
+				);
+				expect.fail("Should have thrown above.");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		// Happy case, for ID
+
+		it("should accept 1 data", async function () {
+			let result: string[];
+			try {
+				result = await facade.addDataset(
+					"Data 1",
+					CPSCSValid,
+					InsightDatasetKind.Sections
+				);
+				expect(result).to.have.members(["Data 1"]);
+				// const expected = ["Data 1"];
+				// expect(result).to.deep.equal(expected);
+			} catch {
+				expect.fail("shoud not throw error");
+			}
+		});
+
+		it("should accept 2 data", async function () {
+			let result: string[];
+			try {
+				result = await facade.addDataset(
+					"Data 1",
+					sections,
+					InsightDatasetKind.Sections
+				);
+				result = await facade.addDataset(
+					"Data 2",
+					CPSCSValid,
+					InsightDatasetKind.Sections
+				);
+				expect(result).to.have.members(["Data 1", "Data 2"]);
+				// const expected = ["Data 1", "Data 2"];
+				// expect(result).to.deep.equal(expected);
+			} catch {
+				expect.fail("shoud not throw error");
+			}
+		});
+
+		it("should accept 2 data, same sections", async function () {
+			let result: string[];
+			try {
+				result = await facade.addDataset(
+					"Data 1",
+					CPSCSValid,
+					InsightDatasetKind.Sections
+				);
+				result = await facade.addDataset(
+					"Data 2",
+					CPSCSValid,
+					InsightDatasetKind.Sections
+				);
+				expect(result).to.have.members(["Data 1", "Data 2"]);
+				// const expected = ["Data 1", "Data 2"];
+				// expect(result).to.deep.equal(expected);
+			} catch {
+				expect.fail("shoud not throw error");
+			}
+		});
+
+		it("should accept 3 data", async function () {
+			let result: string[];
+			try {
+				result = await facade.addDataset(
+					"Data 1",
+					sections,
+					InsightDatasetKind.Sections
+				);
+				result = await facade.addDataset(
+					"Data 2",
+					CPSCSValid,
+					InsightDatasetKind.Sections
+				);
+				result = await facade.addDataset(
+					"Data 3",
+					CPSC110Valid,
+					InsightDatasetKind.Sections
+				);
+				expect(result).to.have.members(["Data 1", "Data 2", "Data 3"]);
+				// const expected = ["Data 1", "Data 2"];
+				// expect(result).to.deep.equal(expected);
+			} catch {
+				expect.fail("shoud not throw error");
+			}
+		});
+
+		// sad case for sections
+		it("section missing some field", async function () {
+			try {
+				await facade.addDataset(
+					"Data 1",
+					CPSC110MissingField,
+					InsightDatasetKind.Sections
+				);
+				expect.fail("Should have thrown above");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		it("Has no sections", async function () {
+			try {
+				await facade.addDataset(
+					"Data 1",
+					CPSC110NoSections,
+					InsightDatasetKind.Sections
+				);
+				expect.fail("Should have thrown above");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		it("is not in courses folder", async function () {
+			try {
+				await facade.addDataset(
+					"Data 1",
+					CPSC110NotInCoursesFolder,
+					InsightDatasetKind.Sections
+				);
+				expect.fail("Should have thrown above");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		it("it has one course invalid", async function () {
+			try {
+				await facade.addDataset(
+					"Data 1",
+					CPSCS1Invalid,
+					InsightDatasetKind.Sections
+				);
+				expect.fail("Should have thrown above");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		it("it is empty", async function () {
+			try {
+				await facade.addDataset(
+					"Data 1",
+					EmptyZip,
+					InsightDatasetKind.Sections
+				);
+				expect.fail("Should have thrown above");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
 		});
 	});
 
@@ -488,5 +1057,126 @@ describe("InsightFacade", function () {
 		it("[invalid/emptyorder.json] empty order", checkQuery);
 
 		it("[invalid/titlecamel.json] title camel case", checkQuery);
+
+		// blasius test query
+		it("[valid/simple.json] SELECT dept, avg WHERE avg > 97", checkQuery);
+		it("[valid/edgeCase4999.json] Edge Case 4999", checkQuery);
+		it("[valid/edgeCase5000.json] Edge Case 5000", checkQuery);
+		it("[valid/edgeCase4998.json] Edge Case 4998", checkQuery);
+		it("[valid/wildcards,LeftSided.json] wildcards, LeftSided", checkQuery);
+		it("[valid/wildcards,RightSided.json] wildcards, RightSided", checkQuery);
+		it("[valid/wildcards,TwoSided.json] wildcards,Two Sided", checkQuery);
+		it("[valid/noSpecifiedOrder.json] No specified order", checkQuery);
+		it("[valid/usingIs,AndWildcard.json] using is and wildcard", checkQuery);
+		it("[valid/wildcardSuper.json] Only asterisk", checkQuery);
+		it(
+			"[valid/valid-ComparisonOnlyOneFilterListAnd.json] valid-Comparison Only One Filter List And",
+			checkQuery
+		);
+		it(
+			"[valid/valid-ComparisonOnlyOneFilterList.json] valid-Comparison Only One Filter List",
+			checkQuery
+		);
+		it(
+			"[valid/valid-SwapWhereOptions.json] valid-Swap Where Options",
+			checkQuery
+		);
+		it("[valid/valid,ButNoResult.json] valid,But No Result", checkQuery);
+
+		// check for each identifier
+
+		it("[valid/sectionAuditNumber.json] section audit number", checkQuery);
+		it("[valid/sectionFailNumber.json] section Fail number", checkQuery);
+		it("[valid/sectionPassNumber.json] section pass number", checkQuery);
+		it("[valid/yearNumber.json] Year number", checkQuery);
+		it("[valid/titleString.json] Title string", checkQuery);
+		it("[valid/uuidString.json] uuidString", checkQuery);
+
+		// invalid
+		it("[invalid/edgeCase5001.json] Edge Case 5001", checkQuery);
+		it("[invalid/edgeCase5002,TooLarge.json] Edge Case 5002", checkQuery);
+		it("[invalid/invalid.json] Query missing WHERE", checkQuery);
+		it(
+			"[invalid/caseMoreThan5000,TooLarge.json] Case more than 5000, too large",
+			checkQuery
+		);
+		it(
+			"[invalid/wildcards,AsteriskInTheMiddle.json] Wildcards, asterisk in the middle",
+			checkQuery
+		);
+		it("[invalid/orderNotInColumns.json] Order not in columns", checkQuery);
+		it(
+			"[invalid/columnDifferentDatasets.json] olumn Different Datasets",
+			checkQuery
+		);
+		it(
+			"[invalid/columnDifferentDatasets (1).json] column Different Datasets (1)",
+			checkQuery
+		);
+		it("[invalid/columnEmpty.json] column empty", checkQuery);
+		it(
+			"[invalid/orderDifferentFromColumns.json] order different from columns",
+			checkQuery
+		);
+		it(
+			"[invalid/datasetsIsNotAddedYet.json] data set is not added yet",
+			checkQuery
+		);
+		it(
+			"[invalid/queryMoreThanOneDataset.json] query More Than One Dataset",
+			checkQuery
+		);
+		it("[invalid/refersTo3Datasets.json] refers to 3 datasets", checkQuery);
+		it("[invalid/noDatasetsName.json] no dataset name", checkQuery);
+		it("[invalid/ltButUsingString.json] lt But Using String", checkQuery);
+		it("[invalid/gtButUsingString.json] gt But Using String", checkQuery);
+		it("[invalid/avgButUsingIs.json] avg But Using Is", checkQuery);
+		it(
+			"[invalid/validKeySection,DifferentDataType.json] valid Key Section, Different Data Type",
+			checkQuery
+		);
+		it(
+			"[invalid/keySectionNameNotValid.json] key Section Name Not Valid",
+			checkQuery
+		);
+		it(
+			"[invalid/invalidKeyFilterId(Space).json] invalid Key Filter Id (Space)",
+			checkQuery
+		);
+		it("[invalid/invalidKeyFilterOn.json] invalid Key Filter On", checkQuery);
+		it("[invalid/invalid-NoColumns.json] invalid-No Columns", checkQuery);
+		it("[invalid/invalid-NoOptions.json] invalid-No Options", checkQuery);
+		it("[invalid/invalid-NoWhere.json] invalid-No Where", checkQuery);
+		it(
+			"[invalid/invalid-WhereIsEmptyTooBigData.json] invalid-Where Is Empty Too BigData",
+			checkQuery
+		);
+		it(
+			"[invalid/invalid-ColumnEmptyArray.json] invalid-Column Empty Array",
+			checkQuery
+		);
+		it("[invalid/invalidQueryString.json] invalid query string", checkQuery);
+
+		// comparator incorrect
+		// a lot!!!
+		// invalid a lotttt
+		// we need to make more valid and invalid
+
+		// for EBNF Logic, make sure filter works
+		it("[valid/eBNF-Using1AndAnd1Not.json] And and Not", checkQuery);
+		it("[valid/eBNF-Using1AndAnd2Not.json] And and 2 Not", checkQuery);
+		it("[valid/eBNF-Using1OrAnd1Not.json] Or and Not", checkQuery);
+		it("[valid/eBNF-Using1OrAnd2Not.json] Or and 2 Not", checkQuery);
+		it("[valid/eBNF-Using2AndAnd2Not.json] 2 And and 2 Not", checkQuery);
+		it("[valid/eBNF-Using2OrAnd2Not.json] 2 Or and 2 Not", checkQuery);
+		it(
+			"[valid/eBNF-UsingAndAndOrAnd2Not.json] And and Or and 2 Not",
+			checkQuery
+		);
+		it(
+			"[valid/eBNF-UsingOrAndAndAnd2Not.json] Or and And and 2 Not",
+			checkQuery
+		);
+		// and and or invalid, n ested stuff?, columns names valid or not, datasets name, wildcards, syntax error,
 	});
 });

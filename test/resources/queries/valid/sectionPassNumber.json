@@ -1,0 +1,3118 @@
+{
+	"title": "section pass number",
+	"input": {
+		"WHERE": {
+			"AND": [
+				{
+					"IS": {
+						"sections_dept": "cpsc"
+					}
+				},
+				{
+					"OR": [
+						{
+							"NOT": {
+								"NOT": {
+									"GT": {
+										"sections_pass": 50
+									}
+								}
+							}
+						},
+						{
+							"IS": {
+								"sections_dept": "eosc"
+							}
+						}
+					]
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept",
+				"sections_pass",
+				"sections_title"
+			],
+			"ORDER": "sections_pass"
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 51,
+			"sections_title": "hmn-cp interactn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 51,
+			"sections_title": "hmn-cp interactn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 51,
+			"sections_title": "adv alg dsgn&anl"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 51,
+			"sections_title": "adv alg dsgn&anl"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 51,
+			"sections_title": "parallel comput"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 51,
+			"sections_title": "parallel comput"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 51,
+			"sections_title": "distrbt'd systms"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 51,
+			"sections_title": "distrbt'd systms"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 51,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 51,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 52,
+			"sections_title": "parallel comput"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 52,
+			"sections_title": "parallel comput"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 52,
+			"sections_title": "adv rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 52,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 52,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 52,
+			"sections_title": "comp graphics"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 52,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 52,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 53,
+			"sections_title": "comptr & society"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 53,
+			"sections_title": "comptr & society"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 53,
+			"sections_title": "internet comp"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 53,
+			"sections_title": "internet comp"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 53,
+			"sections_title": "comp graphics"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 53,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 53,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 53,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 53,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 53,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 54,
+			"sections_title": "machine learn i"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 54,
+			"sections_title": "machine learn i"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 54,
+			"sections_title": "adv alg dsgn&anl"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 54,
+			"sections_title": "adv alg dsgn&anl"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 54,
+			"sections_title": "internet comp"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 54,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 54,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 54,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 54,
+			"sections_title": "num comp alg prb"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 54,
+			"sections_title": "num comp alg prb"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 55,
+			"sections_title": "adv alg dsgn&anl"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 55,
+			"sections_title": "adv alg dsgn&anl"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 55,
+			"sections_title": "distrbt'd systms"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 55,
+			"sections_title": "distrbt'd systms"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 55,
+			"sections_title": "comp graphics"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 55,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 55,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 55,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 55,
+			"sections_title": "num comp alg prb"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 55,
+			"sections_title": "num comp alg prb"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 55,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 56,
+			"sections_title": "adv alg dsgn&anl"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 56,
+			"sections_title": "adv alg dsgn&anl"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 56,
+			"sections_title": "machine lrn mine"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 56,
+			"sections_title": "machine lrn mine"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 56,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 57,
+			"sections_title": "softwr eng proj"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 57,
+			"sections_title": "softwr eng proj"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 57,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 58,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 58,
+			"sections_title": "comp graphics"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 58,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 58,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 59,
+			"sections_title": "machine learn i"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 59,
+			"sections_title": "machine learn i"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 59,
+			"sections_title": "computer vision"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 59,
+			"sections_title": "computer vision"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 59,
+			"sections_title": "hum-com interact"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 59,
+			"sections_title": "hum-com interact"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 59,
+			"sections_title": "internet comp"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 59,
+			"sections_title": "comp graphics"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 59,
+			"sections_title": "comp graphics"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 59,
+			"sections_title": "comp graphics"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 59,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 59,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 59,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 59,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 60,
+			"sections_title": "computer vision"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 60,
+			"sections_title": "computer vision"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 60,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 60,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 60,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 60,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 60,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 60,
+			"sections_title": "comp graphics"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 60,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 60,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 60,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 61,
+			"sections_title": "internet comp"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 61,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 61,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 62,
+			"sections_title": "adv opertng sysm"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 62,
+			"sections_title": "adv opertng sysm"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 62,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 62,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 62,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 62,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 62,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 63,
+			"sections_title": "func & logic prg"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 63,
+			"sections_title": "func & logic prg"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 63,
+			"sections_title": "num approx/discr"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 63,
+			"sections_title": "num approx/discr"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 63,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 63,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 63,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 63,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 64,
+			"sections_title": "distrbt'd systms"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 64,
+			"sections_title": "distrbt'd systms"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 64,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 64,
+			"sections_title": "internet comp"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 64,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 64,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 64,
+			"sections_title": "programmng langs"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 64,
+			"sections_title": "programmng langs"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 64,
+			"sections_title": "num approx/discr"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 64,
+			"sections_title": "num approx/discr"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 64,
+			"sections_title": "num comp alg prb"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 64,
+			"sections_title": "num comp alg prb"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 64,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 64,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 65,
+			"sections_title": "comp graphics"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 65,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 66,
+			"sections_title": "internet comp"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 66,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 66,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 66,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 66,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 66,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 67,
+			"sections_title": "adv opertng sysm"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 67,
+			"sections_title": "adv opertng sysm"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 67,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 67,
+			"sections_title": "comp graphics"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 67,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 67,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 67,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 68,
+			"sections_title": "comptr & society"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 68,
+			"sections_title": "comptr & society"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 68,
+			"sections_title": "adv rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 68,
+			"sections_title": "hum-com interact"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 68,
+			"sections_title": "machine lrn mine"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 68,
+			"sections_title": "machine lrn mine"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 68,
+			"sections_title": "softwr eng proj"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 68,
+			"sections_title": "softwr eng proj"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 68,
+			"sections_title": "internet comp"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 68,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 68,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 68,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 68,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 69,
+			"sections_title": "computer vision"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 69,
+			"sections_title": "computer vision"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 69,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 70,
+			"sections_title": "comptr & society"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 70,
+			"sections_title": "comptr & society"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 70,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 70,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 71,
+			"sections_title": "adv rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 71,
+			"sections_title": "adv rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 71,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 71,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 71,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 72,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 72,
+			"sections_title": "softwr eng proj"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 72,
+			"sections_title": "softwr eng proj"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 72,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 72,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 73,
+			"sections_title": "internet comp"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 73,
+			"sections_title": "programmng langs"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 73,
+			"sections_title": "programmng langs"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 73,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 74,
+			"sections_title": "adv software eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 74,
+			"sections_title": "adv software eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 74,
+			"sections_title": "adv rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 74,
+			"sections_title": "hum-com interact"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 74,
+			"sections_title": "hum-com interact"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 74,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 74,
+			"sections_title": "softwr eng proj"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 74,
+			"sections_title": "softwr eng proj"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 74,
+			"sections_title": "comp graphics"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 74,
+			"sections_title": "comp graphics"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 74,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 74,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 74,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 74,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 74,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 74,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 75,
+			"sections_title": "adv rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 75,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 75,
+			"sections_title": "softwr eng proj"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 75,
+			"sections_title": "softwr eng proj"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 75,
+			"sections_title": "programmng langs"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 75,
+			"sections_title": "programmng langs"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 75,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 75,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 75,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 75,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 75,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 76,
+			"sections_title": "comptr & society"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 76,
+			"sections_title": "comptr & society"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 76,
+			"sections_title": "adv software eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 76,
+			"sections_title": "adv software eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 76,
+			"sections_title": "adv rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 76,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 76,
+			"sections_title": "internet comp"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 76,
+			"sections_title": "func & logic prg"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 76,
+			"sections_title": "func & logic prg"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 76,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 76,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 77,
+			"sections_title": "comptr & society"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 77,
+			"sections_title": "comptr & society"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 77,
+			"sections_title": "comptr & society"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 77,
+			"sections_title": "comptr & society"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 77,
+			"sections_title": "distrbt'd systms"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 77,
+			"sections_title": "distrbt'd systms"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 77,
+			"sections_title": "adv software eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 77,
+			"sections_title": "adv software eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 77,
+			"sections_title": "adv rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 77,
+			"sections_title": "func & logic prg"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 77,
+			"sections_title": "func & logic prg"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 78,
+			"sections_title": "adv software eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 78,
+			"sections_title": "adv software eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 78,
+			"sections_title": "adv software eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 78,
+			"sections_title": "adv software eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 78,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 78,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 78,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 78,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 78,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 78,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 78,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 78,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 78,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 79,
+			"sections_title": "machine learn i"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 79,
+			"sections_title": "machine learn i"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 79,
+			"sections_title": "comptr & society"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 79,
+			"sections_title": "comptr & society"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 79,
+			"sections_title": "computer vision"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 79,
+			"sections_title": "computer vision"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 79,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 80,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 80,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 81,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 81,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 81,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 81,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 81,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 82,
+			"sections_title": "machine lrn mine"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 82,
+			"sections_title": "machine lrn mine"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 82,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 82,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 82,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 82,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 82,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 82,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 83,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 84,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 84,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 84,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 85,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 85,
+			"sections_title": "comp graphics"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 85,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 85,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 85,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 86,
+			"sections_title": "machine lrn mine"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 86,
+			"sections_title": "machine lrn mine"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 86,
+			"sections_title": "func & logic prg"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 86,
+			"sections_title": "func & logic prg"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 86,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 86,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 86,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 87,
+			"sections_title": "comptr & society"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 87,
+			"sections_title": "comptr & society"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 87,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 87,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 87,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 88,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 88,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 88,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 88,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 88,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 89,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 89,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 89,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 89,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 89,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 89,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 90,
+			"sections_title": "adv rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 90,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 90,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 90,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 90,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 90,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 90,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 91,
+			"sections_title": "internet comp"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 91,
+			"sections_title": "internet comp"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 91,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 91,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 91,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 91,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 91,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 92,
+			"sections_title": "hum-com interact"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 92,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 92,
+			"sections_title": "comp graphics"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 92,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 92,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 92,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 93,
+			"sections_title": "hum-com interact"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 93,
+			"sections_title": "hum-com interact"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 93,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 93,
+			"sections_title": "internet comp"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 93,
+			"sections_title": "func & logic prg"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 93,
+			"sections_title": "func & logic prg"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 93,
+			"sections_title": "comptng life sci"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 93,
+			"sections_title": "comptng life sci"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 93,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 93,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 94,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 95,
+			"sections_title": "adv opertng sysm"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 95,
+			"sections_title": "adv opertng sysm"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 95,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 95,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 95,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 95,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 96,
+			"sections_title": "adv software eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 96,
+			"sections_title": "adv software eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 97,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 97,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 98,
+			"sections_title": "adv rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 98,
+			"sections_title": "adv rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 98,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 98,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 98,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 98,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 98,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 99,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 99,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 99,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 100,
+			"sections_title": "internet comp"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 100,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 100,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 100,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 101,
+			"sections_title": "adv rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 101,
+			"sections_title": "machine lrn mine"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 101,
+			"sections_title": "machine lrn mine"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 101,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 101,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 101,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 101,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 101,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 101,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 102,
+			"sections_title": "comp graphics"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 103,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 104,
+			"sections_title": "comptr & society"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 104,
+			"sections_title": "comptr & society"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 104,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 104,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 104,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 104,
+			"sections_title": "basics comp syst"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 104,
+			"sections_title": "basics comp syst"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 104,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 104,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 105,
+			"sections_title": "comp graphics"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 105,
+			"sections_title": "programmng langs"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 105,
+			"sections_title": "programmng langs"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 105,
+			"sections_title": "basics comp syst"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 105,
+			"sections_title": "basics comp syst"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 106,
+			"sections_title": "adv rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 106,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 106,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 106,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 107,
+			"sections_title": "computer vision"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 107,
+			"sections_title": "computer vision"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 107,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 107,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 107,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 107,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 107,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 108,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 108,
+			"sections_title": "internet comp"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 108,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 109,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 109,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 110,
+			"sections_title": "adv rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 110,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 111,
+			"sections_title": "internet comp"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 111,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 112,
+			"sections_title": "computer vision"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 112,
+			"sections_title": "computer vision"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 112,
+			"sections_title": "internet comp"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 112,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 112,
+			"sections_title": "basics comp syst"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 112,
+			"sections_title": "basics comp syst"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 112,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 113,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 113,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 114,
+			"sections_title": "comp graphics"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 114,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 114,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 114,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 114,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 115,
+			"sections_title": "func & logic prg"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 115,
+			"sections_title": "func & logic prg"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 115,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 116,
+			"sections_title": "adv rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 116,
+			"sections_title": "func & logic prg"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 116,
+			"sections_title": "func & logic prg"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 116,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 117,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 117,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 117,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 117,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 118,
+			"sections_title": "adv software eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 118,
+			"sections_title": "adv software eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 118,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 118,
+			"sections_title": "basics comp syst"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 118,
+			"sections_title": "basics comp syst"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 118,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 119,
+			"sections_title": "adv software eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 119,
+			"sections_title": "adv software eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 119,
+			"sections_title": "dta&alg elec eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 119,
+			"sections_title": "dta&alg elec eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 119,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 119,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 119,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 120,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 120,
+			"sections_title": "internet comp"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 120,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 121,
+			"sections_title": "internet comp"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 121,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 122,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 122,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 123,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 123,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 123,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 124,
+			"sections_title": "internet comp"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 125,
+			"sections_title": "adv rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 125,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 125,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 126,
+			"sections_title": "adv rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 127,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 127,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 128,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 128,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 129,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 129,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 130,
+			"sections_title": "comptng life sci"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 130,
+			"sections_title": "comptng life sci"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 131,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 132,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 133,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 133,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 134,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 134,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 135,
+			"sections_title": "adv software eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 135,
+			"sections_title": "adv software eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 136,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 136,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 136,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 137,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 138,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 138,
+			"sections_title": "func & logic prg"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 138,
+			"sections_title": "func & logic prg"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 138,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 138,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 139,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 139,
+			"sections_title": "comp graphics"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 139,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 139,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 139,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 140,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 141,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 143,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 144,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 144,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 144,
+			"sections_title": "comptng life sci"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 144,
+			"sections_title": "comptng life sci"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 144,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 144,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 145,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 145,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 145,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 146,
+			"sections_title": "machine lrn mine"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 146,
+			"sections_title": "machine lrn mine"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 146,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 146,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 147,
+			"sections_title": "comptng life sci"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 147,
+			"sections_title": "comptng life sci"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 147,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 148,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 149,
+			"sections_title": "internet comp"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 150,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 150,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 150,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 151,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 151,
+			"sections_title": "comptng life sci"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 151,
+			"sections_title": "comptng life sci"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 151,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 151,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 154,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 154,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 154,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 154,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 154,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 155,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 155,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 155,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 155,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 155,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 156,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 156,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 156,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 156,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 156,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 156,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 156,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 157,
+			"sections_title": "internet comp"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 157,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 158,
+			"sections_title": "func & logic prg"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 158,
+			"sections_title": "func & logic prg"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 160,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 161,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 161,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 162,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 162,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 163,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 165,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 165,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 166,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 167,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 168,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 168,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 168,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 169,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 170,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 171,
+			"sections_title": "machine lrn mine"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 171,
+			"sections_title": "machine lrn mine"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 172,
+			"sections_title": "dta&alg elec eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 172,
+			"sections_title": "dta&alg elec eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 173,
+			"sections_title": "adv rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 176,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 176,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 178,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 179,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 179,
+			"sections_title": "dta&alg elec eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 179,
+			"sections_title": "dta&alg elec eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 180,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 181,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 182,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 182,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 184,
+			"sections_title": "adv rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 184,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 184,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 185,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 185,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 186,
+			"sections_title": "adv rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 186,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 188,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 189,
+			"sections_title": "dta&alg elec eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 189,
+			"sections_title": "dta&alg elec eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 190,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 193,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 195,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 196,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 198,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 200,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 202,
+			"sections_title": "internet comp"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 203,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 206,
+			"sections_title": "dta&alg elec eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 206,
+			"sections_title": "dta&alg elec eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 207,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 209,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 221,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 222,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 226,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 227,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 236,
+			"sections_title": "internet comp"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 237,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 247,
+			"sections_title": "artificial intel"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 253,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 255,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 256,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 256,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 261,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 266,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 270,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 274,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 281,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 283,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 289,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 306,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 306,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 306,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 308,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 310,
+			"sections_title": "intr rel databse"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 317,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 323,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 326,
+			"sections_title": "comp hard&os"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 332,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 347,
+			"sections_title": "intr sftwr eng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 351,
+			"sections_title": "intr alg dsgn&an"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 353,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 365,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 410,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 411,
+			"sections_title": "intro comp sys"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 421,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 432,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 455,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 497,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 499,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 533,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 571,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 601,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 696,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 701,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 736,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 819,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 886,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_pass": 966,
+			"sections_title": "comptn, progrmng"
+		}
+	]
+}
