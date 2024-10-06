@@ -97,11 +97,36 @@ export class Section {
 		}
 	}
 }
+class DataSets implements InsightDataset{
+	public readonly id: string
+	public readonly kind: InsightDatasetKind;
+	public readonly numRows: number;
+	public readonly sections: Section[];
 
-class InsightDatasetClass implements InsightDataset {
-	id: string;
-	kind: InsightDatasetKind;
-	numRows: number;
+	constructor(id: string, kind: InsightDatasetKind, sections: Section[], numRows: number) {
+		this.id = id;
+		this.kind = kind;
+		this.numRows = numRows;
+		this.sections = sections;
+	}
+
+	public getNumRows(): number {
+		return this.numRows;
+	}
+	public getKind(): InsightDatasetKind {
+		return this.kind;
+	}
+	public getSections(): Section[] {
+		return this.sections;
+	}
+	// maybe getter
+}
+
+
+class InsightDatasetLite implements InsightDataset {
+	public readonly id: string;
+	public readonly kind: InsightDatasetKind;
+	public readonly numRows: number;
 
 	constructor(id: string, kind: InsightDatasetKind, numRows: number) {
 		this.id = id;
@@ -110,7 +135,7 @@ class InsightDatasetClass implements InsightDataset {
 	}
 }
 export default class InsightFacade implements IInsightFacade {
-	private dataSets: Map<string, Section[]> = new Map<string, Section[]>();
+	private dataSets: Map<string, DataSets> = new Map<string, DataSets>();
 	private path = "data";
 
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
@@ -152,7 +177,8 @@ export default class InsightFacade implements IInsightFacade {
 					throw new InsightError();
 				}
 				// I want to make a function to persist my array of section
-				this.dataSets.set(id, result);
+				const toPush = new DataSets(id, kind, result, result.length);
+				this.dataSets.set(id, toPush);
 				this.makePersist(id, result);
 				resolve(Array.from(this.dataSets.keys()));
 				//
@@ -306,8 +332,8 @@ export default class InsightFacade implements IInsightFacade {
 	public async listDatasets(): Promise<InsightDataset[]> {
 		// TODO: Remove this once you implement the methods!
 		const toReturn: InsightDataset[] = [];
-		for (let [key, value] of this.dataSets) {
-			const toPush = new InsightDatasetClass(key, InsightDatasetKind.Sections, value.length);
+		for (const [key, value] of this.dataSets) {
+			const toPush = new InsightDatasetLite(key, value.getKind(), value.getNumRows());
 			toReturn.push(toPush);
 		}
 		return toReturn;

@@ -222,7 +222,7 @@ export class QueryEngine {
 
 	private order = "";
 
-	// use persistent data instead?
+	// use persistent data instead? maybe yes
 	private datasets: Map<string, Section[]>;
 
 	constructor(query: Record<string, any>, datasets: Map<string, Section[]>) {
