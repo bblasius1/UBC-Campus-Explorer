@@ -1,0 +1,42 @@
+{
+	"title": "key section name not valid",
+	"input": {
+		"WHERE": {
+			"AND": [
+				{
+					"IS": {
+						"sections_dept": "cpsc"
+					}
+				},
+				{
+					"OR": [
+						{
+							"NOT": {
+								"NOT": {
+									"GT": {
+										"sections_data": 95
+									}
+								}
+							}
+						},
+						{
+							"IS": {
+								"sections_id": "*"
+							}
+						}
+					]
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept",
+				"sections_audit",
+				"sections_data"
+			],
+			"ORDER": "sections_audit"
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

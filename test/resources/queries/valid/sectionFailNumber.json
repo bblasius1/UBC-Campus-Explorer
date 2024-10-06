@@ -1,0 +1,93 @@
+{
+	"title": "section fail number",
+	"input": {
+		"WHERE": {
+			"AND": [
+				{
+					"IS": {
+						"sections_dept": "cpsc"
+					}
+				},
+				{
+					"OR": [
+						{
+							"NOT": {
+								"NOT": {
+									"GT": {
+										"sections_fail": 50
+									}
+								}
+							}
+						},
+						{
+							"IS": {
+								"sections_dept": "eosc"
+							}
+						}
+					]
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept",
+				"sections_fail",
+				"sections_title"
+			],
+			"ORDER": "sections_fail"
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_dept": "cpsc",
+			"sections_fail": 52,
+			"sections_title": "model comptn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_fail": 56,
+			"sections_title": "basic alg&data"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_fail": 57,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_fail": 59,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_fail": 67,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_fail": 76,
+			"sections_title": "sftwr constructn"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_fail": 118,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_fail": 150,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_fail": 157,
+			"sections_title": "comptn, progrmng"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_fail": 190,
+			"sections_title": "comptn, progrmng"
+		}
+	]
+}

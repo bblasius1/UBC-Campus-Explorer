@@ -1,0 +1,43 @@
+{
+	"title": "valid, but no result",
+	"input": {
+		"WHERE": {
+			"OR": [
+				{
+					"AND": [
+						{
+							"GT": {
+								"sections_avg": 90
+							}
+						},
+						{
+							"IS": {
+								"sections_dept": "adhekk"
+							}
+						},
+						{
+							"GT": {
+								"sections_avg": 100
+							}
+						}
+					]
+				},
+				{
+					"EQ": {
+						"sections_avg": 101
+					}
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept",
+				"sections_id",
+				"sections_avg"
+			],
+			"ORDER": "sections_avg"
+		}
+	},
+	"errorExpected": false,
+	"expected": []
+}

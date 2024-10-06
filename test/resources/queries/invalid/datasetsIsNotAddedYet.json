@@ -1,0 +1,38 @@
+{
+	"title": "Datasets is not added yet",
+	"input": {
+		"WHERE": {
+			"OR": [
+				{
+					"OR": [
+						{
+							"GT": {
+								"notAddeed_avg": 90
+							}
+						},
+						{
+							"IS": {
+								"notAddeed_dept": "cpsc"
+							}
+						}
+					]
+				},
+				{
+					"EQ": {
+						"notAddeed_avg": 95
+					}
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"notAddeed_dept",
+				"notAddeed_id",
+				"notAddeed_avg"
+			],
+			"ORDER": "notAddeed_avg"
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

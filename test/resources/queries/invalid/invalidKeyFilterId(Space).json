@@ -1,0 +1,42 @@
+{
+	"title": "invalid key filter Id(space)",
+	"input": {
+		"WHERE": {
+			"AND": [
+				{
+					"IS ": {
+						"sections_dept": "cpsc"
+					}
+				},
+				{
+					"OR": [
+						{
+							"NOT": {
+								"NOT": {
+									"GT": {
+										"sections_avg": 95
+									}
+								}
+							}
+						},
+						{
+							"IS": {
+								"sections_id": "*"
+							}
+						}
+					]
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept",
+				"sections_audit",
+				"sections_title"
+			],
+			"ORDER": "sections_audit"
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

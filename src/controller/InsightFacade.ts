@@ -98,6 +98,17 @@ export class Section {
 	}
 }
 
+class InsightDatasetClass implements InsightDataset {
+	id: string;
+	kind: InsightDatasetKind;
+	numRows: number;
+
+	constructor(id: string, kind: InsightDatasetKind, numRows: number) {
+		this.id = id;
+		this.kind = kind;
+		this.numRows = numRows;
+	}
+}
 export default class InsightFacade implements IInsightFacade {
 	private dataSets: Map<string, Section[]> = new Map<string, Section[]>();
 	private path = "data";
@@ -107,6 +118,7 @@ export default class InsightFacade implements IInsightFacade {
 		if (kind === InsightDatasetKind.Rooms) {
 			throw new InsightError();
 		}
+		this.idVerification(id);
 		// I will do the parsing here, as elint won't allow me to do it inside promise
 		// parsing
 		// Array section contains
@@ -155,8 +167,11 @@ export default class InsightFacade implements IInsightFacade {
 		if (!fs.existsSync(this.path)) {
 			fs.mkdirSync(this.path);
 		}
-		// format indentation
-		fs.writeFileSync(this.path + "/" + id, JSON.stringify(sections, null, jsonConst));
+		try {
+			fs.writeFileSync(this.path + "/" + id, JSON.stringify(sections, null, jsonConst));
+		} catch {
+			throw new InsightError();
+		}
 	}
 
 	private idVerification(id: string): void {
@@ -256,17 +271,24 @@ export default class InsightFacade implements IInsightFacade {
 
 	public async removeDataset(id: string): Promise<string> {
 		await this.namingVerification(id);
-		// iterate through datasets, check id
-		// /let i = 0;
-		// for (const dataset of this.dataSets) {
-		// 	if (dataset.id === id) {
-		// 		this.dataSets.splice(i, 1);
-		// 		return id;
-		// 	}
-		// 	i++;
-		// }
-		// no dataset with id === id found
-		throw new NotFoundError("Id not found");
+		const arrayofId: string[] = Array.from(this.dataSets.keys());
+		if (!arrayofId.includes(id)) {
+			throw new NotFoundError("Id not found");
+		}
+		this.dataSets.delete(id);
+		this.deletePersist(id);
+		return id;
+	}
+
+	private deletePersist(id: string): void {
+		if (!fs.existsSync(this.path)) {
+			fs.mkdirSync(this.path);
+		}
+		try {
+			fs.unlinkSync(this.path + "/" + id);
+		} catch {
+			throw new InsightError();
+		}
 	}
 
 	public async performQuery(query: any): Promise<InsightResult[]> {
@@ -283,7 +305,11 @@ export default class InsightFacade implements IInsightFacade {
 
 	public async listDatasets(): Promise<InsightDataset[]> {
 		// TODO: Remove this once you implement the methods!
-		await Promise.resolve("Not Implemented");
-		throw new Error(`InsightFacadeImpl::listDatasets is unimplemented!`);
+		const toReturn: InsightDataset[] = [];
+		for (let [key, value] of this.dataSets) {
+			const toPush = new InsightDatasetClass(key, InsightDatasetKind.Sections, value.length);
+			toReturn.push(toPush);
+		}
+		return toReturn;
 	}
 }
