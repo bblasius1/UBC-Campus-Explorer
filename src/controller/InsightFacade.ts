@@ -99,9 +99,9 @@ export class Section {
 }
 
 class InsightDatasetClass implements InsightDataset {
-	id: string;
-	kind: InsightDatasetKind;
-	numRows: number;
+	public readonly id: string;
+	public readonly kind: InsightDatasetKind;
+	public readonly numRows: number;
 
 	constructor(id: string, kind: InsightDatasetKind, numRows: number) {
 		this.id = id;
@@ -306,7 +306,7 @@ export default class InsightFacade implements IInsightFacade {
 	public async listDatasets(): Promise<InsightDataset[]> {
 		// TODO: Remove this once you implement the methods!
 		const toReturn: InsightDataset[] = [];
-		for (let [key, value] of this.dataSets) {
+		for (const [key, value] of this.dataSets) {
 			const toPush = new InsightDatasetClass(key, InsightDatasetKind.Sections, value.length);
 			toReturn.push(toPush);
 		}
