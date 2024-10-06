@@ -1,0 +1,78 @@
+{
+	"title": "section audit number",
+	"input": {
+		"WHERE": {
+			"AND": [
+				{
+					"IS": {
+						"sections_dept": "cpsc"
+					}
+				},
+				{
+					"OR": [
+						{
+							"NOT": {
+								"NOT": {
+									"GT": {
+										"sections_audit": 5
+									}
+								}
+							}
+						},
+						{
+							"IS": {
+								"sections_dept": "eosc"
+							}
+						}
+					]
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept",
+				"sections_audit",
+				"sections_title"
+			],
+			"ORDER": "sections_audit"
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_dept": "cpsc",
+			"sections_audit": 6,
+			"sections_title": "machine lrn mine"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_audit": 9,
+			"sections_title": "machine learn i"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_audit": 9,
+			"sections_title": "machine learn i"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_audit": 11,
+			"sections_title": "machine lrn mine"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_audit": 14,
+			"sections_title": "machine lrn mine"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_audit": 18,
+			"sections_title": "machine learn i"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_audit": 21,
+			"sections_title": "machine learn i"
+		}
+	]
+}

@@ -1,0 +1,42 @@
+{
+	"title": "Invalid-no columns",
+	"input": {
+		"WHERE": {
+			"AND": [
+				{
+					"IS": {
+						"sections_dept": "cpsc"
+					}
+				},
+				{
+					"OR": [
+						{
+							"NOT": {
+								"NOT": {
+									"GT": {
+										"sections_data": 95
+									}
+								}
+							}
+						},
+						{
+							"IS": {
+								"sections_id": "*"
+							}
+						}
+					]
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLMNS": [
+				"sections_dept",
+				"sections_audit",
+				"sections_data"
+			],
+			"ORDER": "sections_audit"
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}
