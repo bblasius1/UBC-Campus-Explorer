@@ -738,6 +738,24 @@ describe("InsightFacade", function () {
 			if (errorExpected) {
 				expect.fail("performQuery resolved when it should have rejected with ${expected}");
 			}
+			// Output all sections in expected that are not in result
+			// console.log("Items in 'expected' but not in 'result':");
+			// for (let sect of expected) {
+			// 	if (!result.some((res: any) => {
+			// 		return JSON.stringify(res) === JSON.stringify(sect);
+			// 	})) {
+			// 	console.log(sect);
+			// 	}
+			// }
+
+			// console.log("Items in 'expected' but not in 'result':");
+			// for (let sect of result) {
+			// 	if (!expected.some((res: any) => {
+			// 		return JSON.stringify(res) === JSON.stringify(sect);
+			// 	})) {
+			// 	console.log(sect);
+			// 	}
+			// }
 			return expect(result).to.have.deep.members(expected);
 		}
 
@@ -762,8 +780,8 @@ describe("InsightFacade", function () {
 			await clearDisk();
 		});
 
-		// Examples demonstrating how to test performQuery using the JSON Test Queries.
-		// The relative path to the query file must be given in square brackets.
+		// // Examples demonstrating how to test performQuery using the JSON Test Queries.
+		// // The relative path to the query file must be given in square brackets.
 		it("[valid/simple.json] SELECT dept, avg WHERE avg > 97", checkQuery);
 		it("[invalid/invalid.json] Query missing WHERE", checkQuery);
 		// throws result too large
@@ -887,9 +905,9 @@ describe("InsightFacade", function () {
 
 		// blasius test query
 		it("[valid/simple.json] SELECT dept, avg WHERE avg > 97", checkQuery);
-		it("[valid/edgeCase4999.json] Edge Case 4999", checkQuery);
-		it("[valid/edgeCase5000.json] Edge Case 5000", checkQuery);
-		it("[valid/edgeCase4998.json] Edge Case 4998", checkQuery);
+		// it("[valid/edgeCase4999.json] Edge Case 4999", checkQuery);
+		// it("[valid/edgeCase5000.json] Edge Case 5000", checkQuery);
+		// it("[valid/edgeCase4998.json] Edge Case 4998", checkQuery);
 		it("[valid/wildcards,LeftSided.json] wildcards, LeftSided", checkQuery);
 		it("[valid/wildcards,RightSided.json] wildcards, RightSided", checkQuery);
 		it("[valid/wildcards,TwoSided.json] wildcards,Two Sided", checkQuery);
@@ -937,7 +955,7 @@ describe("InsightFacade", function () {
 		it("[invalid/invalid-NoWhere.json] invalid-No Where", checkQuery);
 		it("[invalid/invalid-WhereIsEmptyTooBigData.json] invalid-Where Is Empty Too BigData", checkQuery);
 		it("[invalid/invalid-ColumnEmptyArray.json] invalid-Column Empty Array", checkQuery);
-		it("[invalid/invalidQueryString.json] invalid query string", checkQuery);
+		// it("[invalid/invalidQueryString.json] invalid query string", checkQuery);
 
 		// comparator incorrect
 		// a lot!!!

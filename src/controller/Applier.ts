@@ -4,7 +4,6 @@ import { QueryEngine } from "./QueryEngine";
 
 export class Applier {
 	public section: Section;
-	public include = false;
 
 	private engine: QueryEngine;
 	constructor(section: Section, engine: QueryEngine) {
@@ -12,19 +11,19 @@ export class Applier {
 		this.engine = engine;
 	}
 
-	public performQuery(query: any): void {
+	public performQuery(query: any): boolean {
 		if (Object.keys(query.WHERE).length === 0) {
 			// trivially include this section
-			this.include = true;
-			return;
+			return true;
 		}
 
 		if (typeof query.WHERE !== "object") {
 			throw new InsightError("must be object");
 		}
+
 		const result: boolean = this.applyFilter(query.WHERE);
 		// final result of query to whether include this seciton or not
-		this.include = result;
+		return result;
 	}
 	// a where
 	private applyFilter(query: any): boolean {
@@ -45,7 +44,7 @@ export class Applier {
 				case "GT":
 					return this.applyGt(queryObj.GT);
 				case "LT":
-					return this.applyLt(queryObj.GT);
+					return this.applyLt(queryObj.LT);
 				case "EQ":
 					return this.applyEq(queryObj.EQ);
 				case "IS":
@@ -59,49 +58,34 @@ export class Applier {
 
 	// a list of objects (filters)
 	private applyAnd(filterlist: any[]): boolean {
-		if (typeof filterlist !== "object" || filterlist === null) {
+		if (!Array.isArray(filterlist) || filterlist === null) {
 			throw new InsightError("AND must have entries");
 		}
-		let result = true;
 		for (const filter of filterlist) {
-			result = this.applyFilter(filter) && result;
-			// console.log(this.section);
-
-			// console.log(filter);
-			// console.log(result);
+			const filterRes = this.applyFilter(filter);
+			if (!filterRes) {
+				return false;
+			}
 		}
-		return result;
+		return true;
 	}
 
 	private applyNot(notquery: any): boolean {
 		if (typeof notquery !== "object" || notquery === null) {
-			throw new InsightError("OR must have entries");
+			throw new InsightError("NOT must have entries");
 		}
-
-		if (typeof notquery !== "object" || notquery === null) {
-			throw new InsightError("IS must have object entry: " + notquery);
+		if (Object.keys(notquery).length !== 1) {
+			throw new InsightError("NOT must only have one key");
 		}
-
-		const keys = Object.keys(notquery);
-
-		if (keys.length !== 1) {
-			throw new InsightError("IS must only have one key");
-		}
-
-		let result = true;
-		for (const key of keys) {
-			// is length one
-			result = this.applyFilter(notquery[key]);
-		}
-
 		// apply NOT
-		return !result;
+		return !this.applyFilter(notquery);
 	}
 
 	private applyOr(filterlist: any[]): boolean {
-		if (typeof filterlist !== "object" || filterlist === null) {
+		if (!Array.isArray(filterlist) || filterlist === null) {
 			throw new InsightError("OR must have entries");
 		}
+
 		// true by default??
 		let result = false;
 		if (filterlist.length === 0) {
@@ -110,6 +94,9 @@ export class Applier {
 
 		for (const filter of filterlist) {
 			result = this.applyFilter(filter) || result;
+			if (result) {
+				return true;
+			}
 		}
 		return result;
 	}
@@ -121,7 +108,7 @@ export class Applier {
 		// sussy
 
 		const mkey: string = result[0] as string;
-		const inputnumber: number = result[1] as number;
+		const inputnumber = result[1];
 
 		// greater than only
 
@@ -145,7 +132,7 @@ export class Applier {
 
 		// sussy
 		const mkey: string = result[0] as string;
-		const inputnumber: number = result[1] as number;
+		const inputnumber = result[1];
 
 		return this.section.getField(mkey) === inputnumber;
 	}
@@ -173,19 +160,25 @@ export class Applier {
 			skey = key;
 			inputstring = isquery[key];
 		}
-
-		// validate an skey and check if referncing correct dataset
 		this.engine.validateKey(skey, false, false);
-
-		// should work wildcard regex
-		const regex = new RegExp(`.*${inputstring}.*`);
-		const fieldValue = this.section.getField(skey.split("_")[1]);
-		// if (fieldValue === "adhe") {
-		// 	console.log(fieldValue);
-		// 	console.log(regex);
-		// 	console.log(regex.test(fieldValue));
-		// }
-		return regex.test(fieldValue); // return true if regex applied, false if not
+		return this.applyWildcard(skey, inputstring);
+	}
+	private applyWildcard(skey: string, inputstring: string): boolean {
+		const sectionValue = this.section.getField(skey.split("_")[1]);
+		if (inputstring.slice(1, -1).includes("*")) {
+			throw new InsightError("invalid wildcard");
+		}
+		if (inputstring.startsWith("*") && inputstring.endsWith("*")) {
+			const search = inputstring.slice(1, -1);
+			return sectionValue.includes(search);
+		} else if (inputstring.startsWith("*")) {
+			const search = inputstring.slice(1);
+			return sectionValue.endsWith(search);
+		} else if (inputstring.endsWith("*")) {
+			const search = inputstring.slice(0, -1);
+			return sectionValue.startsWith(search);
+		}
+		return sectionValue === inputstring;
 	}
 
 	// query must be an mcomparator query
