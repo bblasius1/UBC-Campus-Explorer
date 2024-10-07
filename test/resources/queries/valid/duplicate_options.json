@@ -1,5 +1,5 @@
 {
-	"title": "Duplicate Sectiosn Valid",
+	"title": "duplicate_options",
 	"input": {
 		"WHERE": {
 			"OR": [
