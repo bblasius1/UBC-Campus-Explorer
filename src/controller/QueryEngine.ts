@@ -52,27 +52,39 @@ export class QueryEngine {
 		if (!queryObj.OPTIONS) {
 			throw new InsightError("missing OPTIONS");
 		}
-
+		
 		await this.getDatasetIdValidateColumns(query.OPTIONS);
 
 		if (!queryObj.WHERE) {
 			throw new InsightError("missing WHERE");
 		}
 
+		let whereCount = 0;
+
+		// Iterate over object keys and count occurrences of "WHERE"
+		for (const key in queryObj) {
+			if (key === "WHERE") {
+				whereCount++;
+			}
+		}
+		if (whereCount > 1) {
+			throw new InsightError("Can only have one WHERE key");
+		}
+		if (Object.keys(queryObj.WHERE).length > 1) {
+			throw new InsightError("WHERE can only have one filter");
+		}
+
+		// Return true if there is more than 1 "WHERE" key
+
 		return queryObj;
 	}
+
 	private validateAndFetchDs(): Section[] {
-		const bruh = this.datasets.get(this.dataset_id);
-
-		const selectedDataset: Section[] = bruh?.getSections() as Section[];
-
-		if (selectedDataset === undefined) {
-			throw new InsightError(
-				"There shouldnt be an error (an unintended) here, since dataset_Id must be a valid dataset id"
-			);
-		}
+		const dataset = this.datasets.get(this.dataset_id);
+		const selectedDataset: Section[] = dataset?.getSections() as Section[];
 		return selectedDataset;
 	}
+
 	public async completeQuery(query: any): Promise<InsightResult[]> {
 		// query has been validated for OPTIONS and WHERE
 		const validQuery = await this.validateQuery(query);
@@ -81,18 +93,19 @@ export class QueryEngine {
 		// fetch the dataset we are concerned with, using the one specified in COLUMNS
 		const ds: Section[] = this.validateAndFetchDs();
 		const parsedQuery: Section[] = this.parseSections(ds);
+
 		// can make all promises
-		const finishedQueries: Applier[] = [];
 
 		// loop through each section in the specified dataset. Create new Applier for each section
 		// apply filter recursively
 
 		// where is allowed to be empty, so inlcude everything
-		let result: Section[] = [];
+
+		let result = new Set<Section>();
 
 		if (Object.keys(validQuery.WHERE).length === 0) {
-			result = parsedQuery;
-			if (result.length > MAX_RESULTS) {
+			result = new Set(parsedQuery);
+			if (result.size > MAX_RESULTS) {
 				throw new ResultTooLargeError();
 			}
 		}
@@ -100,26 +113,24 @@ export class QueryEngine {
 		// maybe make applier async + callback
 		for (const sect of parsedQuery) {
 			const perfomedQuery = new Applier(sect, this);
-
 			// maybe return a callback when done to push to array instead
-			perfomedQuery.performQuery(validQuery); // await to shut up lint
-			finishedQueries.push(perfomedQuery);
-			if (perfomedQuery.include) {
-				result.push(sect);
-				if (result.length > MAX_RESULTS) {
+			const include = perfomedQuery.performQuery(validQuery); // await to shut up lint
+			if (include) {
+				result.add(sect);
+				if (result.size > MAX_RESULTS) {
 					throw new ResultTooLargeError();
 				}
 			}
 		}
-		const insightRes = this.applyOptionsOrder(result);
+		const insightRes = this.applyOptionsOrder(Array.from(result));
 
-		return new Promise((resolve) => resolve(insightRes));
+		return Promise.resolve(insightRes);
 	}
 
 	// repretitive iteration through sections... change later
 	private applyOptionsOrder(sections: Section[]): InsightResult[] {
 		// InsightResult[] is an list with {skey : string} or {mkey : number}
-		const temp: InsightResult[] = [];
+		const temp = new Set<InsightResult>();
 
 		sections.forEach((section: Section) => {
 			const record: Record<string, string | number> = {};
@@ -129,7 +140,9 @@ export class QueryEngine {
 				const field = key.split("_")[1];
 				record[stringKey] = section.getField(field);
 			}
-			temp.push(record);
+			if (!temp.has(record)) {
+				temp.add(record);
+			}
 		});
 
 		// if (this.order !== "") {
@@ -140,7 +153,7 @@ export class QueryEngine {
 		// 		return (sect1[this.order] as number) - (sect2[this.order] as number);
 		// 	});
 		// }
-		return temp;
+		return Array.from(temp);
 	}
 	private parseSections(sections: Section[]): Section[] {
 		return sections.map((section: any) => {
@@ -158,12 +171,6 @@ export class QueryEngine {
 			);
 		});
 	}
-
-	private static isMkey(key: string): boolean {
-		const field = key.split("_")[1];
-		return VALID_MFIELDS.includes(field);
-	}
-
 	// get the valid dataset id needed
 	// sets the dataset id for this query
 	private async getDatasetIdValidateColumns(options: any): Promise<void> {
@@ -188,12 +195,21 @@ export class QueryEngine {
 		if (options.ORDER) {
 			this.validateOrder(options.ORDER);
 		}
+		if (options.ORDER === "") {
+			throw new InsightError("Order cannot be empty");
+		}
 		await Promise.resolve();
 	}
 
 	private validateOrder(order: string): void {
+		if (!order) {
+			throw new InsightError("ORDER canot be empty");
+		}
 		if (!this.columns.includes(order)) {
 			throw new InsightError("ORDER must be in COLUMNS");
+		}
+		if (order === "") {
+			throw new InsightError("ORDER canot be empty");
 		}
 		this.order = order;
 		// no need to check if a valid key, since all columns will be valid keys. if not in it, its invalid
@@ -243,7 +259,6 @@ export class QueryEngine {
 		}
 		const field: string = split[1];
 		// hopefully case sensitive, typescript be weird
-
 		if (!validfields.includes(field)) {
 			throw new InsightError("invalid field");
 		}
