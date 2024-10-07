@@ -9,7 +9,7 @@
 node_modules/
 coverage/
 dist/
-
+nyc_output/
 # Persist Dir
 data/
 
@@ -17,3 +17,4 @@ data/
 .DS_Store
 .env
 *.log
+
