@@ -284,7 +284,7 @@ export default class InsightFacade implements IInsightFacade {
 		if (!arrayofId.includes(id)) {
 			throw new NotFoundError("Id not found");
 		}
-		this.dataSets["delete"](id); // this was done by lint fix
+		this.dataSets.delete(id); // this was done by lint fix
 		this.deletePersist(id);
 		return id;
 	}
