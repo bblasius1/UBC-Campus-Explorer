@@ -7,7 +7,7 @@ import {
 	NotFoundError,
 } from "./IInsightFacade";
 import JSZip from "jszip";
-import fs from "fs";
+import fs from "fs-extra";
 import { QueryEngine } from "./QueryEngine";
 /**
  * This is the main programmatic entry point for the project.
@@ -121,6 +121,9 @@ export default class InsightFacade implements IInsightFacade {
 	private dataSets: Map<string, DataSets> = new Map<string, DataSets>();
 	private path = "data";
 
+	// make constructor which will load all written dataset form previous insightFacade
+	// read the file using async of read fs-extrafound on the documentation
+	// for all file in the folder path, readJSON("data/id")
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
 		// until C1, kind cannot be room, so I will make some safety net (inspired by Maurius test should reject adding rooms)
 		if (kind === InsightDatasetKind.Rooms) {
@@ -161,6 +164,8 @@ export default class InsightFacade implements IInsightFacade {
 				}
 				// I want to make a function to persist my array of section
 				const toPush = new DataSets(id, kind, result, result.length);
+				// I want to make a function to check if path folder already exist or no
+				// I want to write the file using async of fs-extra
 				this.dataSets.set(id, toPush);
 				this.makePersist(id, result);
 				resolve(Array.from(this.dataSets.keys()));
@@ -172,15 +177,18 @@ export default class InsightFacade implements IInsightFacade {
 		});
 	}
 
-	private makePersist(id: string, sections: Section[]): void {
-		if (!fs.existsSync(this.path)) {
-			fs.mkdirSync(this.path);
-		}
-		try {
-			fs.writeFileSync(this.path + "/" + id, JSON.stringify(sections, null, jsonConst));
-		} catch {
-			throw new InsightError();
-		}
+	// change something hereg
+
+	private async makePersist(id: string, sections: Section[]): Promise<void> {
+		// With Promises:
+		await fs.ensureDir(this.path)
+		.catch(err => {
+			throw new InsightError(err);
+		})
+		await fs.writeJson(this.path + "/" + id, JSON.stringify(sections, null, jsonConst))
+		.catch(err => {
+			throw new InsightError(err);
+		})
 	}
 
 	private idVerification(id: string): void {
@@ -285,19 +293,20 @@ export default class InsightFacade implements IInsightFacade {
 			throw new NotFoundError("Id not found");
 		}
 		this.dataSets.delete(id); // this was done by lint fix
-		this.deletePersist(id);
+		await this.deletePersist(id);
 		return id;
 	}
 
-	private deletePersist(id: string): void {
-		if (!fs.existsSync(this.path)) {
-			fs.mkdirSync(this.path);
-		}
-		try {
-			fs.unlinkSync(this.path + "/" + id);
-		} catch {
-			throw new InsightError();
-		}
+	private async deletePersist(id: string): Promise<void> {
+		// With Promises:
+		await fs.ensureDir(this.path)
+		.catch(err => {
+			throw new InsightError(err);
+		})
+		await fs.remove(this.path + "/" + id)
+		.catch(err => {
+		console.error(err)
+		})
 	}
 
 	public async performQuery(query: any): Promise<InsightResult[]> {
