@@ -738,7 +738,6 @@ describe("InsightFacade", function () {
 			if (errorExpected) {
 				expect.fail("performQuery resolved when it should have rejected with ${expected}");
 			}
-
 			return expect(result).to.have.deep.members(expected);
 		}
 
@@ -808,7 +807,7 @@ describe("InsightFacade", function () {
 
 		it("[invalid/multipleISWithDifferentKeys.json] Multiple IS keys different", checkQuery);
 
-		it("[valid/duplicate_options.json] Invalid Key Error, should be number but string", checkQuery);
+		it("[valid/duplicate_options.json] valid Sectiosn Valid", checkQuery);
 
 		it("[valid/singleAsterikWildcard.json] Singel Asterik is valid", checkQuery);
 		it("[valid/validUseOfNOT.json] Valid use of NOT", checkQuery);
@@ -843,7 +842,7 @@ describe("InsightFacade", function () {
 
 		it("[valid/orderofoptions.json] order of OPTIONS ", checkQuery);
 
-		it("[valid/usingSectionsTitle.json] order of OPTIONS ", checkQuery);
+		it("[valid/usingSectionsTitle.json] using sections title ", checkQuery);
 
 		it("[invalid/is2key.json] is 2 keys ", checkQuery);
 		it("[invalid/is0key.json] IS 0 key ", checkQuery);

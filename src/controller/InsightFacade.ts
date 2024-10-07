@@ -16,28 +16,28 @@ import { QueryEngine } from "./QueryEngine";
 
 const jsonConst = 2;
 export class Section {
-	public readonly Title: String;
-	public readonly id: String;
-	public readonly Professor: String;
-	public readonly Audit: Number;
-	public readonly Year: Number;
-	public readonly Course: String;
-	public readonly Pass: Number;
-	public readonly Fail: Number;
-	public readonly Avg: Number;
-	public readonly Subject: String;
+	public Title: string;
+	public id: string;
+	public Professor: string;
+	public Audit: number;
+	public Year: number;
+	public Course: string;
+	public Pass: number;
+	public Fail: number;
+	public Avg: number;
+	public Subject: string;
 
 	constructor(
-		Title: String,
-		id: String,
-		Professor: String,
-		Audit: Number,
-		Year: Number,
-		Course: String,
-		Pass: Number,
-		Fail: Number,
-		Avg: Number,
-		Subject: String
+		Title: string,
+		id: string,
+		Professor: string,
+		Audit: number,
+		Year: number,
+		Course: string,
+		Pass: number,
+		Fail: number,
+		Avg: number,
+		Subject: string
 	) {
 		this.Title = Title;
 		this.id = id;
@@ -53,52 +53,35 @@ export class Section {
 
 	// i didnt want to do this but since setup not as a object
 
-	public getFieldNumber(field: string): Number {
+	public getField(field: string): any {
 		switch (field) {
 			case "avg":
 				return this.Avg;
-
 			case "pass":
 				return this.Pass;
-
 			case "fail":
 				return this.Fail;
-
 			case "audit":
 				return this.Audit;
-
 			case "year":
 				return this.Year;
-
-			default:
-				throw new InsightError(`Invalid field "${field}".`);
-		}
-	}
-
-	public getFieldString(field: string): String {
-		switch (field) {
 			case "dept":
 				return this.Subject;
-
 			case "id":
 				return this.Course;
-
 			case "instructor":
 				return this.Professor;
-
 			case "title":
 				return this.Title;
-
 			case "uuid":
 				return this.id;
-
 			default:
 				throw new InsightError(`Invalid field "${field}".`);
 		}
 	}
 }
-class DataSets implements InsightDataset{
-	public readonly id: string
+export class DataSets implements InsightDataset {
+	public readonly id: string;
 	public readonly kind: InsightDatasetKind;
 	public readonly numRows: number;
 	public readonly sections: Section[];
@@ -122,7 +105,6 @@ class DataSets implements InsightDataset{
 	// maybe getter
 }
 
-
 class InsightDatasetLite implements InsightDataset {
 	public readonly id: string;
 	public readonly kind: InsightDatasetKind;
@@ -134,6 +116,7 @@ class InsightDatasetLite implements InsightDataset {
 		this.numRows = numRows;
 	}
 }
+
 export default class InsightFacade implements IInsightFacade {
 	private dataSets: Map<string, DataSets> = new Map<string, DataSets>();
 	private path = "data";
@@ -154,7 +137,7 @@ export default class InsightFacade implements IInsightFacade {
 				// convert base64 into json file
 				// const buffer = new Buffer.from(content, 'base64');
 				// ID CONTAINS NO _
-				// ID NOT AN EMPTY STRING
+				// ID NOT AN EMPTY string
 				// ID NOT A SINGLE WHITESPACE
 				// course -> sections ->
 				// go through all the sections, each file parse it as JSON, a list.
@@ -301,7 +284,7 @@ export default class InsightFacade implements IInsightFacade {
 		if (!arrayofId.includes(id)) {
 			throw new NotFoundError("Id not found");
 		}
-		this.dataSets.delete(id);
+		this.dataSets["delete"](id); // this was done by lint fix
 		this.deletePersist(id);
 		return id;
 	}
@@ -330,12 +313,12 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	public async listDatasets(): Promise<InsightDataset[]> {
-		// TODO: Remove this once you implement the methods!
 		const toReturn: InsightDataset[] = [];
 		for (const [key, value] of this.dataSets) {
 			const toPush = new InsightDatasetLite(key, value.getKind(), value.getNumRows());
 			toReturn.push(toPush);
 		}
+		await Promise.resolve(); // shut up lint
 		return toReturn;
 	}
 }
