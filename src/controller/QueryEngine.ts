@@ -123,14 +123,13 @@ export class QueryEngine {
 			}
 		}
 		const insightRes = this.applyOptionsOrder(Array.from(result));
-
 		return Promise.resolve(insightRes);
 	}
 
 	// repretitive iteration through sections... change later
 	private applyOptionsOrder(sections: Section[]): InsightResult[] {
 		// InsightResult[] is an list with {skey : string} or {mkey : number}
-		const temp = new Set<InsightResult>();
+		const temp: InsightResult[] = [];
 
 		sections.forEach((section: Section) => {
 			const record: Record<string, string | number> = {};
@@ -140,21 +139,28 @@ export class QueryEngine {
 				const field = key.split("_")[1];
 				record[stringKey] = section.getField(field);
 			}
-			if (!temp.has(record)) {
-				temp.add(record);
-			}
+			temp.push(record);
 		});
 
-		// if (this.order !== "") {
-		// 	// this is ass bruh, maybe make treemap
-		// 	// sort in reverse
-		// 	// !!!! this can be a string too, sorting alphabetically
-		// 	temp.sort((sect1, sect2) => {
-		// 		return (sect1[this.order] as number) - (sect2[this.order] as number);
-		// 	});
-		// }
-		return Array.from(temp);
+		if (this.order !== "") {
+			temp.sort((sect1: InsightResult, sect2: InsightResult) => {
+				const val1 = sect1[this.order];
+				const val2 = sect2[this.order];
+				if (typeof val1 === "number" && typeof val2 === "number") {
+					return Number(val1) - Number(val2);
+				}
+				if (typeof val1 === "string" && typeof val2 === "string") {
+					// const removeSpace1 = val1.replace(/ /g,'');
+					// const removeSpace2 = val2.replace(/ /g,'');
+					return val1.localeCompare(val2, undefined, { ignorePunctuation: true });
+				}
+				// no need to handle other case or throw error, because we have validated
+				return 0;
+			});
+		}
+		return temp;
 	}
+
 	private parseSections(sections: Section[]): Section[] {
 		return sections.map((section: any) => {
 			return new Section(
