@@ -52,7 +52,7 @@ export class QueryEngine {
 		if (!queryObj.OPTIONS) {
 			throw new InsightError("missing OPTIONS");
 		}
-		
+
 		await this.getDatasetIdValidateColumns(query.OPTIONS);
 
 		if (!queryObj.WHERE) {
