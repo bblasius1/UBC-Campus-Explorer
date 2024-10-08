@@ -62,6 +62,35 @@ describe("InsightFacade", function () {
 		await clearDisk();
 	});
 
+	describe("CachingProgress", function () {
+		beforeEach(function () {
+			// This section resets the insightFacade instance
+			// This runs before each test
+			facade = new InsightFacade();
+		});
+
+		afterEach(async function () {
+			// This section resets the data directory (removing any cached data)
+			// This runs after each test, which should make each test independent of the previous one
+			await clearDisk();
+		});
+
+		it("should accept 2 data", async function () {
+			let result: string[];
+			try {
+				result = await facade.addDataset("Data 1", zoolSections, InsightDatasetKind.Sections);
+				result = await facade.addDataset("Data 2", CPSCSValid, InsightDatasetKind.Sections);
+				const newFacade: IInsightFacade = new InsightFacade();
+				await newFacade.removeDataset("Data 1");
+				result = await newFacade.addDataset("Data 3", zoolSections, InsightDatasetKind.Sections);
+				const expected = ["Data 2", "Data 3"];
+				expect(result).to.deep.equal(expected);
+			} catch {
+				expect.fail("shoud not throw error");
+			}
+		});
+	});
+
 	describe("RemoveDataset", function () {
 		beforeEach(function () {
 			// This section resets the insightFacade instance
