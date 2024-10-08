@@ -124,6 +124,32 @@ export default class InsightFacade implements IInsightFacade {
 	// make constructor which will load all written dataset form previous insightFacade
 	// read the file using async of read fs-extrafound on the documentation
 	// for all file in the folder path, readJSON("data/id")
+	// constructor add all the filed dataset into field
+	constructor() {
+		(async (): Promise<void> => {
+			await this.retrieveDataset();
+		})();
+	}
+
+	private async retrieveDataset(): Promise<void> {
+		await fs.ensureDir(this.path);
+		const persistData = await fs.readdir(this.path);
+		for (const dataset of persistData) {
+			const datasetJSON = JSON.parse(dataset);
+			this.createDataset(datasetJSON);
+		}
+	}
+
+	private createDataset(JsonObject: any): void {
+		const id = JsonObject.id;
+		const kind = JsonObject.kind;
+		const numRows = JsonObject.numRows;
+		const sections: Section[] = [];
+		for (const eachSection of JsonObject.sections) {
+			this.pushSection(sections, eachSection);
+		}
+		this.dataSets.set(id, new DataSets(id, kind, sections, numRows));
+	}
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
 		// until C1, kind cannot be room, so I will make some safety net (inspired by Maurius test should reject adding rooms)
 		if (kind === InsightDatasetKind.Rooms) {
@@ -167,7 +193,7 @@ export default class InsightFacade implements IInsightFacade {
 				// I want to make a function to check if path folder already exist or no
 				// I want to write the file using async of fs-extra
 				this.dataSets.set(id, toPush);
-				this.makePersist(id, result);
+				this.makePersist(id, toPush);
 				resolve(Array.from(this.dataSets.keys()));
 				//
 			} catch (error) {
@@ -176,19 +202,15 @@ export default class InsightFacade implements IInsightFacade {
 			}
 		});
 	}
-
-	// change something hereg
-
-	private async makePersist(id: string, sections: Section[]): Promise<void> {
-		// With Promises:
-		await fs.ensureDir(this.path)
-		.catch(err => {
-			throw new InsightError(err);
-		})
-		await fs.writeJson(this.path + "/" + id, JSON.stringify(sections, null, jsonConst))
-		.catch(err => {
-			throw new InsightError(err);
-		})
+	private makePersist(id: string, sections: DataSets): void {
+		// use promise
+		fs.ensureDir(this.path)
+			.then(async () => {
+				await fs.writeJson(this.path + "/" + id, JSON.stringify(sections, null, jsonConst));
+			})
+			.catch((err) => {
+				throw new InsightError(err);
+			});
 	}
 
 	private idVerification(id: string): void {
@@ -270,13 +292,23 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	private pushSection(result: Section[], toInput: any): void {
+		// if section : overall, year = 1900
+		let year: number;
+		const yearForOverall = 1900;
+		if (toInput.Section === "overall") {
+			year = yearForOverall;
+		} else {
+			year = toInput.Year;
+		}
+
 		result.push(
 			new Section(
 				toInput.Title,
 				toInput.id,
 				toInput.Professor,
 				toInput.Audit,
-				toInput.Year,
+				// special case
+				year,
 				toInput.Course,
 				toInput.Pass,
 				toInput.Fail,
@@ -287,7 +319,7 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	public async removeDataset(id: string): Promise<string> {
-		await this.namingVerification(id);
+		this.namingVerification(id);
 		const arrayofId: string[] = Array.from(this.dataSets.keys());
 		if (!arrayofId.includes(id)) {
 			throw new NotFoundError("Id not found");
@@ -299,14 +331,14 @@ export default class InsightFacade implements IInsightFacade {
 
 	private async deletePersist(id: string): Promise<void> {
 		// With Promises:
-		await fs.ensureDir(this.path)
-		.catch(err => {
-			throw new InsightError(err);
-		})
-		await fs.remove(this.path + "/" + id)
-		.catch(err => {
-		console.error(err)
-		})
+		await fs
+			.ensureDir(this.path)
+			.then(async () => {
+				await fs.remove(this.path + "/" + id);
+			})
+			.catch((err) => {
+				throw new InsightError(err);
+			});
 	}
 
 	public async performQuery(query: any): Promise<InsightResult[]> {
