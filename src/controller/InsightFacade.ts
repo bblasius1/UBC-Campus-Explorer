@@ -120,24 +120,30 @@ class InsightDatasetLite implements InsightDataset {
 export default class InsightFacade implements IInsightFacade {
 	private dataSets: Map<string, DataSets> = new Map<string, DataSets>();
 	private path = "data";
+	private hasRetrieved = false;
 
-	// make constructor which will load all written dataset form previous insightFacade
-	// read the file using async of read fs-extrafound on the documentation
-	// for all file in the folder path, readJSON("data/id")
-	// constructor add all the filed dataset into field
-	constructor() {
-		(async (): Promise<void> => {
+	// before each operations (add, remove, list, query), I want to make sure that datasets from previous insight
+	// has been retrieved
+
+	private async isRetrieved(): Promise<void> {
+		if (!this.hasRetrieved) {
 			await this.retrieveDataset();
-		})();
+			this.hasRetrieved = true;
+		}
 	}
-
 	private async retrieveDataset(): Promise<void> {
 		await fs.ensureDir(this.path);
+		const allPromise: Promise<string>[] = [];
 		const persistData = await fs.readdir(this.path);
-		for (const dataset of persistData) {
-			const datasetJSON = JSON.parse(dataset);
-			this.createDataset(datasetJSON);
+		for (const fileName of persistData) {
+			allPromise.push(fs.readJSON(this.path + "/" + fileName));
 		}
+		await Promise.all(allPromise).then((retrievedDatasets: string[]) => {
+			for (const dataset of retrievedDatasets) {
+				const datasetJSON = JSON.parse(dataset);
+				this.createDataset(datasetJSON);
+			}
+		});
 	}
 
 	private createDataset(JsonObject: any): void {
@@ -150,7 +156,10 @@ export default class InsightFacade implements IInsightFacade {
 		}
 		this.dataSets.set(id, new DataSets(id, kind, sections, numRows));
 	}
+
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
+		// let's make sure dataset from previous isnightfacade has been retrieved;
+		await this.isRetrieved();
 		// until C1, kind cannot be room, so I will make some safety net (inspired by Maurius test should reject adding rooms)
 		if (kind === InsightDatasetKind.Rooms) {
 			throw new InsightError();
@@ -160,51 +169,43 @@ export default class InsightFacade implements IInsightFacade {
 		// parsing
 		// Array section contains
 		const arraySections = await this.makeJson(content);
-		return new Promise((resolve, reject) => {
-			// return Promise.reject("Not implemented.");
-			try {
-				// convert base64 into json file
-				// const buffer = new Buffer.from(content, 'base64');
-				// ID CONTAINS NO _
-				// ID NOT AN EMPTY string
-				// ID NOT A SINGLE WHITESPACE
-				// course -> sections ->
-				// go through all the sections, each file parse it as JSON, a list.
-				// have to implement the valid function for section string.
-				// arraySections contains sections inside each courses
-				// do for loop of each string, make sure it is valid, and if it is make new class
-				// I want a function that can iterate each section and check if it is a valid section or no
-				const result: Section[] = [];
-				for (const eachCourse of arraySections) {
-					// each eachCourse, contains list of sections, we iterate each sections, make sure it is valid, and make new Section
-					const contentSections: Section[] = this.createSectionArray(eachCourse);
-					//console.log('reach here');
-					// push all of valid sections into result
-					for (const section of contentSections) {
-						result.push(section);
-					}
-				}
-				// if there is no section at all, we throw error
-				if (result.length === 0) {
-					throw new InsightError();
-				}
-				// I want to make a function to persist my array of section
-				const toPush = new DataSets(id, kind, result, result.length);
-				// I want to make a function to check if path folder already exist or no
-				// I want to write the file using async of fs-extra
-				this.dataSets.set(id, toPush);
-				this.makePersist(id, toPush);
-				resolve(Array.from(this.dataSets.keys()));
-				//
-			} catch (error) {
-				reject(error);
-				//
+
+		// convert base64 into json file
+		// const buffer = new Buffer.from(content, 'base64');
+		// ID CONTAINS NO _
+		// ID NOT AN EMPTY string
+		// ID NOT A SINGLE WHITESPACE
+		// course -> sections ->
+		// go through all the sections, each file parse it as JSON, a list.
+		// have to implement the valid function for section string.
+		// arraySections contains sections inside each courses
+		// do for loop of each string, make sure it is valid, and if it is make new class
+		// I want a function that can iterate each section and check if it is a valid section or no
+		const result: Section[] = [];
+		for (const eachCourse of arraySections) {
+			// each eachCourse, contains list of sections, we iterate each sections, make sure it is valid, and make new Section
+			const contentSections: Section[] = this.createSectionArray(eachCourse);
+			// push all of valid sections into result
+			for (const section of contentSections) {
+				result.push(section);
 			}
-		});
+		}
+		// if there is no section at all, we throw error
+		if (result.length === 0) {
+			throw new InsightError();
+		}
+		// I want to make a function to persist my array of section
+		const toPush = new DataSets(id, kind, result, result.length);
+		// I want to make a function to check if path folder already exist or no
+		// I want to write the file using async of fs-extra
+		this.dataSets.set(id, toPush);
+		await this.makePersist(id, toPush);
+		return Array.from(this.dataSets.keys());
 	}
-	private makePersist(id: string, sections: DataSets): void {
+	private async makePersist(id: string, sections: DataSets): Promise<void> {
 		// use promise
-		fs.ensureDir(this.path)
+		await fs
+			.ensureDir(this.path)
 			.then(async () => {
 				await fs.writeJson(this.path + "/" + id, JSON.stringify(sections, null, jsonConst));
 			})
@@ -231,7 +232,6 @@ export default class InsightFacade implements IInsightFacade {
 	private async makeJson(content: string): Promise<string[]> {
 		// we can only use JSZip
 		const theJszip = new JSZip();
-		// console.log(data);
 		// put the content inside buffer, it is not base64 anymore
 		const data = Buffer.from(content, "base64");
 		// fromJSZip would contain the content data
@@ -249,9 +249,7 @@ export default class InsightFacade implements IInsightFacade {
 		}
 		await Promise.all(arrayPromise).then((allSections: string[]) => {
 			for (const value of allSections) {
-				if (value !== "") {
-					result.push(value);
-				}
+				result.push(value);
 			}
 		});
 		return result;
@@ -260,7 +258,6 @@ export default class InsightFacade implements IInsightFacade {
 	private createSectionArray(sections: string): Section[] {
 		try {
 			const parsedData: any = JSON.parse(sections);
-			//console.log(parsedData);
 			const result: Section[] = [];
 			for (const toInput of parsedData.result) {
 				if (this.isInvalidSection(toInput)) {
@@ -319,6 +316,8 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	public async removeDataset(id: string): Promise<string> {
+		// let's make sure dataset from previous isnightfacade has been retrieved;
+		await this.isRetrieved();
 		this.namingVerification(id);
 		const arrayofId: string[] = Array.from(this.dataSets.keys());
 		if (!arrayofId.includes(id)) {
@@ -342,6 +341,8 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	public async performQuery(query: any): Promise<InsightResult[]> {
+		// let's make sure dataset from previous isnightfacade has been retrieved;
+		await this.isRetrieved();
 		const engine = new QueryEngine(query, this.dataSets);
 		const result = await engine.completeQuery(query);
 		return new Promise((resolve, reject) => {
@@ -354,6 +355,8 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	public async listDatasets(): Promise<InsightDataset[]> {
+		// let's make sure dataset from previous isnightfacade has been retrieved;
+		await this.isRetrieved();
 		const toReturn: InsightDataset[] = [];
 		for (const [key, value] of this.dataSets) {
 			const toPush = new InsightDatasetLite(key, value.getKind(), value.getNumRows());
