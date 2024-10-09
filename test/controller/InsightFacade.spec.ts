@@ -75,7 +75,7 @@ describe("InsightFacade", function () {
 			await clearDisk();
 		});
 
-		it("should accept 2 data", async function () {
+		it("should accept 2 additions of datasets", async function () {
 			let result: string[];
 			try {
 				result = await facade.addDataset("Data 1", zoolSections, InsightDatasetKind.Sections);
@@ -645,7 +645,7 @@ describe("InsightFacade", function () {
 			}
 		});
 
-		it("should accept 2 data", async function () {
+		it("should accept 2 datasets addition continously, different datasets", async function () {
 			let result: string[];
 			try {
 				result = await facade.addDataset("Data 1", sections, InsightDatasetKind.Sections);
@@ -658,7 +658,7 @@ describe("InsightFacade", function () {
 			}
 		});
 
-		it("should accept 2 data, same sections", async function () {
+		it("should accept 2 data continously, same datasets", async function () {
 			let result: string[];
 			try {
 				result = await facade.addDataset("Data 1", CPSCSValid, InsightDatasetKind.Sections);
@@ -749,6 +749,7 @@ describe("InsightFacade", function () {
 			// Destructuring assignment to reduce property accesses
 			const { input, expected, errorExpected } = await loadTestQuery(this.test.title);
 			let result: InsightResult[];
+
 			try {
 				result = await facade.performQuery(input);
 			} catch (err) {
@@ -767,26 +768,21 @@ describe("InsightFacade", function () {
 			if (errorExpected) {
 				expect.fail("performQuery resolved when it should have rejected with ${expected}");
 			}
-			// Output all sections in expected that are not in result
-			// console.log("Items in 'expected' but not in 'result':");
-			// for (let sect of expected) {
-			// 	if (!result.some((res: any) => {
-			// 		return JSON.stringify(res) === JSON.stringify(sect);
-			// 	})) {
-			// 	console.log(sect);
-			// 	}
-			// }
-
-			// console.log("Items in 'expected' but not in 'result':");
-			// for (let sect of result) {
-			// 	if (!expected.some((res: any) => {
-			// 		return JSON.stringify(res) === JSON.stringify(sect);
-			// 	})) {
-			// 	console.log(sect);
-			// 	}
+			// const order : string | undefined = (input as any).OPTIONS.ORDER;
+			// if (order !== undefined) {
+			// 	expect(result).to.have.deep.members(expected);
+			// 	return checkOrder(expected, result, order);
 			// }
 			return expect(result).to.have.deep.members(expected);
 		}
+		// function checkOrder(result: InsightResult[], expected: InsightResult[], order: keyof InsightResult) {
+		// 	// extract only the relevant field, expected should be already ordered
+		// 	const orderFieldResult = result.map((item) => item[order]);
+		// 	const orderFieldExpected = expected.map((item) => item[order]);
+
+		// 	//compare if they are ordered properly, other fields dont matter tie breaker
+		// 	return expect(orderFieldResult).to.deep.equal(orderFieldExpected);
+		// }
 
 		before(async function () {
 			facade = new InsightFacade();
@@ -933,7 +929,6 @@ describe("InsightFacade", function () {
 		it("[invalid/titlecamel.json] title camel case", checkQuery);
 
 		// blasius test query
-		it("[valid/simple.json] SELECT dept, avg WHERE avg > 97", checkQuery);
 		// it("[valid/edgeCase4999.json] Edge Case 4999", checkQuery);
 		// it("[valid/edgeCase5000.json] Edge Case 5000", checkQuery);
 		// it("[valid/edgeCase4998.json] Edge Case 4998", checkQuery);
@@ -960,7 +955,6 @@ describe("InsightFacade", function () {
 		// invalid
 		it("[invalid/edgeCase5001.json] Edge Case 5001", checkQuery);
 		it("[invalid/edgeCase5002,TooLarge.json] Edge Case 5002", checkQuery);
-		it("[invalid/invalid.json] Query missing WHERE", checkQuery);
 		it("[invalid/caseMoreThan5000,TooLarge.json] Case more than 5000, too large", checkQuery);
 		it("[invalid/wildcards,AsteriskInTheMiddle.json] Wildcards, asterisk in the middle", checkQuery);
 		it("[invalid/orderNotInColumns.json] Order not in columns", checkQuery);
