@@ -244,6 +244,10 @@ export default class InsightFacade implements IInsightFacade {
 			if (!courses.startsWith("courses/")) {
 				continue;
 			}
+			const regex = /^[^/]*\/[^/]*$/ // regex for only one /, which means the file only inside 1 folder (courses)
+			if (!regex.test(courses)) {
+				continue;
+			}
 			arrayPromise.push(fromJSZip.files[courses].async("string")); // from JSZip documentation
 			// maybe I need to add one more test where there are 2 folder(courses, and something else), valid sections, it should be accepted
 		}
