@@ -1,6 +1,7 @@
 import { InsightError, InsightResult, ResultTooLargeError } from "./IInsightFacade";
-import { Section, DataSets } from "./InsightFacade";
+import { DatasetValue } from "./InsightFacade";
 import { Applier } from "./Applier";
+import { Section } from "./SectionEngine";
 
 /**
  * Here is the plan:
@@ -27,15 +28,15 @@ export class QueryEngine {
 	private order = "";
 
 	// use persistent data instead? maybe yes
-	private datasets: Map<string, DataSets>;
+	private DatasetInsight: Map<string, DatasetValue>;
 
-	constructor(query: Record<string, any>, datasets: Map<string, DataSets>) {
+	constructor(query: Record<string, any>, DatasetInsight: Map<string, DatasetValue>) {
 		this.query = query;
 		this.dataset_id = ""; // This can be set by parsing the query's columns or other parts
-		this.valid_dataset_ids = Array.from(datasets.keys()); // array of existing dataset ids
+		this.valid_dataset_ids = Array.from(DatasetInsight.keys()); // array of existing dataset ids
 		// wtf you do Object.keys(map) -> this retunrs bs
-		// datasets.keys() is correct. But for objects this wont work
-		this.datasets = datasets;
+		// DatasetInsight.keys() is correct. But for objects this wont work
+		this.DatasetInsight = DatasetInsight;
 	}
 
 	private async validateQuery(query: any): Promise<Record<string, any>> {
@@ -80,8 +81,8 @@ export class QueryEngine {
 	}
 
 	private validateAndFetchDs(): Section[] {
-		const dataset = this.datasets.get(this.dataset_id);
-		const selectedDataset: Section[] = dataset?.getSections() as Section[];
+		const dataset = this.DatasetInsight.get(this.dataset_id);
+		const selectedDataset: Section[] = dataset?.getDataset() as Section[];
 		return selectedDataset;
 	}
 
@@ -252,7 +253,7 @@ export class QueryEngine {
 
 		// if this.dataset_id !== undefined, means dataset has  been set
 		if (this.dataset_id !== "" && this.dataset_id !== idstring) {
-			throw new InsightError("Referencing multiple datasets in a query" + this.dataset_id + "  " + idstring);
+			throw new InsightError("Referencing multiple DatasetInsight in a query" + this.dataset_id + "  " + idstring);
 		}
 
 		// other cases? when dataset id is empty>

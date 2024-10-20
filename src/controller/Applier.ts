@@ -1,5 +1,5 @@
 import { InsightError } from "./IInsightFacade";
-import { Section } from "./InsightFacade";
+import { Section } from "./SectionEngine";
 import { QueryEngine } from "./QueryEngine";
 
 export class Applier {
