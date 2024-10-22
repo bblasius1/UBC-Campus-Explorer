@@ -72,9 +72,9 @@ export class SectionEngine extends DatasetEngine {
 		return !courses.startsWith("courses/");
 	}
 
-	protected createDatasetArray(eachFileInString: string): Dataset[] {
+	protected createDatasetArray(eachFileInString: [string, string]): Dataset[] {
 		try {
-			const parsedData: any = JSON.parse(eachFileInString);
+			const parsedData: any = JSON.parse(eachFileInString[1]);
 			const result: Section[] = [];
 			for (const toInput of parsedData.result) {
 				if (this.isInvalidSection(toInput)) {

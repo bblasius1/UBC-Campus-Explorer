@@ -41,6 +41,9 @@ describe("InsightFacade", function () {
 	let CPSCSValid: string;
 	let EmptyZip: string;
 
+	// Room dataset
+	let campus: string;
+
 	before(async function () {
 		// This block runs once and loads the datasets.
 		sections = await getContentFromArchives("pair.zip");
@@ -58,10 +61,64 @@ describe("InsightFacade", function () {
 		CPSCSValid = await getContentFromArchives("CPSCSvalid.zip");
 		EmptyZip = await getContentFromArchives("EmptyBlasius.zip");
 
+		campus = await getContentFromArchives("campus.zip");
 		// Just in case there is anything hanging around from a previous run of the test suite
 		await clearDisk();
 	});
 
+	describe("AddRoom", function () {
+		beforeEach(function () {
+			// This section resets the insightFacade instance
+			// This runs before each test
+			facade = new InsightFacade();
+		});
+
+		afterEach(async function () {
+			// This section resets the data directory (removing any cached data)
+			// This runs after each test, which should make each test independent of the previous one
+			await clearDisk();
+		});
+
+		// happy case
+
+		it.only("should accept 1 campus", async function () {
+			let result: string[];
+			try {
+				result = await facade.addDataset("Data 1", campus, InsightDatasetKind.Rooms);
+				expect(result).to.have.members(["Data 1"]);
+				// const expected = ["Data 1"];
+				// expect(result).to.deep.equal(expected);
+			} catch {
+				expect.fail("shoud not throw error");
+			}
+		});
+
+		it("should accept 1 campus 1 section", async function () {
+			let result: string[];
+			try {
+				result = await facade.addDataset("Data 1", campus, InsightDatasetKind.Rooms);
+				result = await facade.addDataset("Data 2", zoolSections, InsightDatasetKind.Sections);
+				expect(result).to.have.members(["Data 1", "Data 2"]);
+				// const expected = ["Data 1"];
+				// expect(result).to.deep.equal(expected);
+			} catch {
+				expect.fail("shoud not throw error");
+			}
+		});
+
+		it("should reject section signed room", async function () {
+			let result: string[];
+			try {
+				result = await facade.addDataset("Data 2", zoolSections, InsightDatasetKind.Rooms);
+				expect(result).to.have.members(["Data 1", "Data 2"]);
+				// const expected = ["Data 1"];
+				// expect(result).to.deep.equal(expected);
+				expect.fail("shoud throw error");
+			} catch (err) {
+				return expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+	});
 	describe("CachingProgress", function () {
 		beforeEach(function () {
 			// This section resets the insightFacade instance
@@ -84,6 +141,21 @@ describe("InsightFacade", function () {
 				await newFacade.removeDataset("Data 1");
 				result = await newFacade.addDataset("Data 3", zoolSections, InsightDatasetKind.Sections);
 				const expected = ["Data 2", "Data 3"];
+				expect(result).to.deep.equal(expected);
+			} catch {
+				expect.fail("shoud not throw error");
+			}
+		});
+
+		it("should accept 2 data with room", async function () {
+			let result: string[];
+			try {
+				result = await facade.addDataset("Data 1", zoolSections, InsightDatasetKind.Sections);
+				result = await facade.addDataset("Data 2", campus, InsightDatasetKind.Rooms);
+				const newFacade: IInsightFacade = new InsightFacade();
+				await newFacade.removeDataset("Data 2");
+				result = await newFacade.addDataset("Data 3", campus, InsightDatasetKind.Rooms);
+				const expected = ["Data 1", "Data 3"];
 				expect(result).to.deep.equal(expected);
 			} catch {
 				expect.fail("shoud not throw error");
