@@ -8,8 +8,9 @@ import {
 } from "./IInsightFacade";
 import fs from "fs-extra";
 import { QueryEngine } from "./QueryEngine";
-import { Dataset, DatasetEngine } from "./DatasetEngine";
+import { Dataset, DatasetEngine } from "./DatasetEngine"; // will remove datasetEngine
 import { SectionEngine } from "./SectionEngine";
+import { RoomEngine } from "./RoomEngine";
 /**
  * This is the main programmatic entry point for the project.
  * Method documentation is in IInsightFacade
@@ -27,7 +28,7 @@ export class DatasetValue implements InsightDataset {
 		this.id = id;
 		this.kind = kind;
 		this.numRows = numRows;
-		this.dataset = dataset ;
+		this.dataset = dataset;
 	}
 
 	public getNumRows(): number {
@@ -88,11 +89,11 @@ export default class InsightFacade implements IInsightFacade {
 		const kind = JsonObject.kind;
 		const numRows = JsonObject.numRows;
 		const dataset: Dataset[] = [];
-		let datasetEngine: DatasetEngine;
+		let datasetEngine: DatasetEngine; // will remove datsetEngine!!!
 		if (kind === InsightDatasetKind.Sections) {
 			datasetEngine = new SectionEngine("");
 		} else {
-			datasetEngine = new SectionEngine("");
+			datasetEngine = new RoomEngine("");
 			// change it to RoomEngine when already implemented
 		}
 		for (const eachSection of JsonObject.dataset) {
@@ -100,7 +101,6 @@ export default class InsightFacade implements IInsightFacade {
 		}
 		this.dataSets.set(id, new DatasetValue(id, kind, dataset, numRows));
 	}
-
 
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
 		// let's make sure dataset from previous isnightfacade has been retrieved;
@@ -112,8 +112,11 @@ export default class InsightFacade implements IInsightFacade {
 		if (kind === InsightDatasetKind.Sections) {
 			const sectionEngine = new SectionEngine(content);
 			result = await sectionEngine.StartParseAndCreateDataset();
+		} else if (kind === InsightDatasetKind.Rooms) {
+			const roomEngine = new RoomEngine(content);
+			result = await roomEngine.StartParseAndCreateDataset();
 		} else {
-			result = [];
+			throw new InsightError("Insight Data Kind Wrong");
 		}
 
 		if (result.length === 0) {
