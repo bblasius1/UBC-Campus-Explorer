@@ -1,5 +1,6 @@
-// move geolocation
 import { Dataset } from "./DatasetEngine";
+import * as http from "http";
+import { InsightError } from "./IInsightFacade";
 class GeoLocation {
 	public readonly lat?: number;
 	public readonly lon?: number;
@@ -202,9 +203,42 @@ export class RoomUtils {
 	public async fetchGeolocation(address: string): Promise<GeoLocation> {
 		const encodedAddress = encodeURIComponent(address);
 		const url = "http://cs310.students.cs.ubc.ca:11316/api/v1/project_team210/" + encodedAddress;
-		const geoResponse = await fetch(url);
-		const geoResponseJson = await geoResponse.json();
-		const geoLocation = new GeoLocation(geoResponseJson.lat, geoResponseJson.lon, geoResponseJson.error);
+		const geoLocationData = await this.fetchJson(url).catch(() => {
+			throw new InsightError("URL Not working");
+		});
+		const geoLocation = new GeoLocation(geoLocationData.lat, geoLocationData.lon, geoLocationData.error);
 		return geoLocation;
+	}
+
+	public async fetchJson(url: string): Promise<any> {
+		return new Promise((resolve, reject) => {
+			const urlObj = new URL(url);
+			const options: http.RequestOptions = {
+				hostname: urlObj.hostname,
+				port: urlObj.port,
+				path: urlObj.pathname + urlObj.search,
+				method: "GET",
+			};
+			const req = http.get(options).on("error", (err: Error) => {
+				reject(err);
+			});
+
+			req.once("response", (res: http.IncomingMessage) => {
+				let data = "";
+
+				res.on("data", (chunk: string) => {
+					data += chunk;
+				});
+
+				res.on("end", () => {
+					try {
+						const jsonData = JSON.parse(data);
+						resolve(jsonData);
+					} catch (error) {
+						reject(error);
+					}
+				});
+			});
+		});
 	}
 }

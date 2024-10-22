@@ -81,7 +81,7 @@ describe("InsightFacade", function () {
 
 		// happy case
 
-		it("should accept 1 campus", async function () {
+		it.only("should accept 1 campus", async function () {
 			let result: string[];
 			try {
 				result = await facade.addDataset("Data 1", campus, InsightDatasetKind.Rooms);

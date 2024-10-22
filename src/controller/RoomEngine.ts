@@ -113,22 +113,28 @@ export class RoomEngine extends DatasetEngine {
 	}
 
 	private async setBuilding(fullname: string, shortname: string, address: string, link: string): Promise<void> {
-		const geoLocation = await this.roomUtil.fetchGeolocation(address);
-		if (!geoLocation.error) {
-			// The requested room's geolocation request returns successfully
-			// with assumption, which also written on the spec that index.htm always in the root file
-			const characterToBeScliced = 2;
-			this.buildingsSet.set(
-				link.startsWith("./") ? link.slice(characterToBeScliced) : link,
-				new Building(
-					fullname,
-					shortname,
-					address,
-					geoLocation.lat ? geoLocation.lat : 0,
-					geoLocation.lon ? geoLocation.lon : 0,
-					link
-				)
-			);
+		try {
+			const geoLocation = await this.roomUtil.fetchGeolocation(address);
+			if (!geoLocation.error) {
+				// The requested room's geolocation request returns successfully
+				// with assumption, which also written on the spec that index.htm always in the root file
+				const characterToBeScliced = 2;
+				this.buildingsSet.set(
+					link.startsWith("./") ? link.slice(characterToBeScliced) : link,
+					new Building(
+						fullname,
+						shortname,
+						address,
+						geoLocation.lat ? geoLocation.lat : 0,
+						geoLocation.lon ? geoLocation.lon : 0,
+						link
+					)
+				);
+			}
+			return;
+		} catch {
+			// Building cause error when request address, not added
+			return;
 		}
 	}
 
