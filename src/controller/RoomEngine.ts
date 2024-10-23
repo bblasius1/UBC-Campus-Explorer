@@ -106,7 +106,7 @@ export class RoomEngine extends DatasetEngine {
 				}
 			}
 		}
-		if (fullName && code && address && link) {
+		if (fullName !== null && code !== null && address !== null && link !== null) {
 			// Contains every field which can be used in a rooms query (at least for building)
 			await this.setBuilding(fullName, code, address, link);
 		}
@@ -216,7 +216,14 @@ export class RoomEngine extends DatasetEngine {
 		furniture: string | null,
 		href: string | null
 	): void {
-		if (roomNumber && seats && type && furniture && href && this.currentBuilding) {
+		if (
+			roomNumber !== null &&
+			seats !== null &&
+			type !== null &&
+			furniture !== null &&
+			href !== null &&
+			this.currentBuilding
+		) {
 			this.roomArray.push(
 				new Room(
 					this.currentBuilding.getFullname(),

@@ -92,9 +92,12 @@ export default class InsightFacade implements IInsightFacade {
 		let datasetEngine: DatasetEngine; // will remove datsetEngine!!!
 		if (kind === InsightDatasetKind.Sections) {
 			datasetEngine = new SectionEngine("");
-		} else {
+		} else if (kind === InsightDatasetKind.Rooms) {
 			datasetEngine = new RoomEngine("");
 			// change it to RoomEngine when already implemented
+		} else {
+			// dataset kind is wrong
+			return;
 		}
 		for (const eachSection of JsonObject.dataset) {
 			datasetEngine.pushDataset(dataset, eachSection);
@@ -205,7 +208,6 @@ export default class InsightFacade implements IInsightFacade {
 			const toPush = new InsightDatasetLite(key, value.getKind(), value.getNumRows());
 			toReturn.push(toPush);
 		}
-		await Promise.resolve(); // shut up lint
 		return toReturn;
 	}
 }

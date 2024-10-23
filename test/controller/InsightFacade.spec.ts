@@ -43,6 +43,8 @@ describe("InsightFacade", function () {
 
 	// Room dataset
 	let campus: string;
+	let SWINGInvalid: string;
+	let lasr: string;
 
 	before(async function () {
 		// This block runs once and loads the datasets.
@@ -62,6 +64,8 @@ describe("InsightFacade", function () {
 		EmptyZip = await getContentFromArchives("EmptyBlasius.zip");
 
 		campus = await getContentFromArchives("campus.zip");
+		SWINGInvalid = await getContentFromArchives("SWINGWrongAddress.zip");
+		lasr = await getContentFromArchives("forLASR.zip");
 		// Just in case there is anything hanging around from a previous run of the test suite
 		await clearDisk();
 	});
@@ -80,11 +84,34 @@ describe("InsightFacade", function () {
 		});
 
 		// happy case
+		it("should accept no SWING", async function () {
+			let result: string[];
+			try {
+				result = await facade.addDataset("Data 1", SWINGInvalid, InsightDatasetKind.Rooms);
+				expect(result).to.have.members(["Data 1"]);
+				// const expected = ["Data 1"];
+				// expect(result).to.deep.equal(expected);
+			} catch {
+				expect.fail("shoud not throw error");
+			}
+		});
 
-		it.only("should accept 1 campus", async function () {
+		it("should accept 1 campus", async function () {
 			let result: string[];
 			try {
 				result = await facade.addDataset("Data 1", campus, InsightDatasetKind.Rooms);
+				expect(result).to.have.members(["Data 1"]);
+				// const expected = ["Data 1"];
+				// expect(result).to.deep.equal(expected);
+			} catch {
+				expect.fail("shoud not throw error");
+			}
+		});
+
+		it("should accept 1 LASR 6 room", async function () {
+			let result: string[];
+			try {
+				result = await facade.addDataset("Data 1", lasr, InsightDatasetKind.Rooms);
 				expect(result).to.have.members(["Data 1"]);
 				// const expected = ["Data 1"];
 				// expect(result).to.deep.equal(expected);
@@ -105,6 +132,8 @@ describe("InsightFacade", function () {
 				expect.fail("shoud not throw error");
 			}
 		});
+
+		// sad case
 
 		it("should reject section signed room", async function () {
 			let result: string[];
@@ -156,6 +185,23 @@ describe("InsightFacade", function () {
 				await newFacade.removeDataset("Data 2");
 				result = await newFacade.addDataset("Data 3", campus, InsightDatasetKind.Rooms);
 				const expected = ["Data 1", "Data 3"];
+				expect(result).to.deep.equal(expected);
+			} catch {
+				expect.fail("shoud not throw error");
+			}
+		});
+
+		it("should accept 2 data differernt caching", async function () {
+			let result: string[];
+			try {
+				result = await facade.addDataset("Data 1", zoolSections, InsightDatasetKind.Sections);
+				result = await facade.addDataset("Data 2", campus, InsightDatasetKind.Rooms);
+				const newFacade: IInsightFacade = new InsightFacade();
+				await newFacade.removeDataset("Data 1");
+				result = await newFacade.addDataset("Data 3", zoolSections, InsightDatasetKind.Sections);
+				const newNewFacade: IInsightFacade = new InsightFacade();
+				result = await newNewFacade.addDataset("Data 4", campus, InsightDatasetKind.Rooms);
+				const expected = ["Data 2", "Data 3", "Data 4"];
 				expect(result).to.deep.equal(expected);
 			} catch {
 				expect.fail("shoud not throw error");
