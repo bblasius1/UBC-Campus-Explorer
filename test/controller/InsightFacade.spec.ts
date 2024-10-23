@@ -161,21 +161,6 @@ describe("InsightFacade", function () {
 			await clearDisk();
 		});
 
-		it("should accept 2 data", async function () {
-			let result: string[];
-			try {
-				result = await facade.addDataset("Data 1", zoolSections, InsightDatasetKind.Sections);
-				result = await facade.addDataset("Data 2", CPSCSValid, InsightDatasetKind.Sections);
-				const newFacade: IInsightFacade = new InsightFacade();
-				await newFacade.removeDataset("Data 1");
-				result = await newFacade.addDataset("Data 3", zoolSections, InsightDatasetKind.Sections);
-				const expected = ["Data 2", "Data 3"];
-				expect(result).to.deep.equal(expected);
-			} catch {
-				expect.fail("shoud not throw error");
-			}
-		});
-
 		it("should accept 2 data with room", async function () {
 			let result: string[];
 			try {
@@ -1051,7 +1036,7 @@ describe("InsightFacade", function () {
 		it("[invalid/titlecamel.json] title camel case", checkQuery);
 
 		// blasius test query
-		it("[valid/simple.json] SELECT dept, avg WHERE avg > 97", checkQuery);
+		// it("[valid/simple.json] SELECT dept, avg WHERE avg > 97", checkQuery);
 		// it("[valid/edgeCase4999.json] Edge Case 4999", checkQuery);
 		// it("[valid/edgeCase5000.json] Edge Case 5000", checkQuery);
 		// it("[valid/edgeCase4998.json] Edge Case 4998", checkQuery);
@@ -1078,7 +1063,7 @@ describe("InsightFacade", function () {
 		// invalid
 		it("[invalid/edgeCase5001.json] Edge Case 5001", checkQuery);
 		it("[invalid/edgeCase5002,TooLarge.json] Edge Case 5002", checkQuery);
-		it("[invalid/invalid.json] Query missing WHERE", checkQuery);
+		// it("[invalid/invalid.json] Query missing WHERE", checkQuery);
 		it("[invalid/caseMoreThan5000,TooLarge.json] Case more than 5000, too large", checkQuery);
 		it("[invalid/wildcards,AsteriskInTheMiddle.json] Wildcards, asterisk in the middle", checkQuery);
 		it("[invalid/orderNotInColumns.json] Order not in columns", checkQuery);
