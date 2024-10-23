@@ -1,6 +1,7 @@
 import { Dataset } from "./DatasetEngine";
 import * as http from "http";
 import { InsightError } from "./IInsightFacade";
+
 class GeoLocation {
 	public readonly lat?: number;
 	public readonly lon?: number;
@@ -222,6 +223,8 @@ export class RoomUtils {
 			const req = http.get(options).on("error", (err: Error) => {
 				reject(err);
 			});
+
+			req.end();
 
 			req.once("response", (res: http.IncomingMessage) => {
 				let data = "";

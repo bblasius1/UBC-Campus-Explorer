@@ -68,7 +68,6 @@ export abstract class DatasetEngine {
 				this.datasetResult.push(section);
 			}
 		}
-		// console.log(this.datasetResult);
 		return this.datasetResult;
 	}
 
