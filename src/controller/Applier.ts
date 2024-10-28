@@ -109,9 +109,7 @@ export class Applier {
 
 		const mkey: string = result[0] as string;
 		const inputnumber = result[1];
-
 		// greater than only
-
 		return this.section.getField(mkey) > inputnumber;
 	}
 	private applyLt(ltquery: any): boolean {
