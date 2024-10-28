@@ -115,7 +115,7 @@ export class RoomEngine extends DatasetEngine {
 	private async setBuilding(fullname: string, shortname: string, address: string, link: string): Promise<void> {
 		try {
 			const geoLocation = await this.roomUtil.fetchGeolocation(address);
-			if (!geoLocation.error) {
+			if (geoLocation.lat && geoLocation.lon) { // I just changed this line
 				// The requested room's geolocation request returns successfully
 				// with assumption, which also written on the spec that index.htm always in the root file
 				const characterToBeScliced = 2;
@@ -125,8 +125,8 @@ export class RoomEngine extends DatasetEngine {
 						fullname,
 						shortname,
 						address,
-						geoLocation.lat ? geoLocation.lat : 0,
-						geoLocation.lon ? geoLocation.lon : 0,
+						geoLocation.lat, // and here
+						geoLocation.lon, // and here
 						link
 					)
 				);
