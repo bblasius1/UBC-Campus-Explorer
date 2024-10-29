@@ -160,7 +160,7 @@ export class QueryEngine {
 			selectedDataset[0].getField("uuid");
 			return parseSections(selectedDataset);
 			// horrible
-		} catch (e) {
+		} catch {
 			return parseRooms(selectedDataset);
 		}
 	}
