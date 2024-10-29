@@ -173,7 +173,6 @@ export class RoomEngine extends DatasetEngine {
 		}
 		return "";
 	}
-
 	private makeRoomWithTr(node: any): void {
 		let roomNumber: string | null = null;
 		let seats: number | null = null;

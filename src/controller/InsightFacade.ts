@@ -7,7 +7,7 @@ import {
 	NotFoundError,
 } from "./IInsightFacade";
 import fs from "fs-extra";
-import { QueryEngine } from "./QueryEngine";
+import { QueryEngine } from "./QueryEngine/QueryEngine";
 import { Dataset, DatasetEngine } from "./DatasetEngine"; // will remove datasetEngine
 import { SectionEngine } from "./SectionEngine";
 import { RoomEngine } from "./RoomEngine";

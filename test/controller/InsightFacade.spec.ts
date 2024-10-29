@@ -835,6 +835,85 @@ describe("InsightFacade", function () {
 		});
 	});
 
+	describe("PerformQueryRooms", function () {
+		/**
+		 * Loads the TestQuery specified in the test name and asserts the behaviour of performQuery.
+		 *
+		 * Note: the 'this' parameter is automatically set by Mocha and contains information about the test.
+		 */
+		async function checkQuery(this: Mocha.Context): Promise<any> {
+			if (!this.test) {
+				throw new Error(
+					"Invalid call to checkQuery." +
+						"Usage: 'checkQuery' must be passed as the second parameter of Mocha's it(..) function." +
+						"Do not invoke the function directly."
+				);
+			}
+			// Destructuring assignment to reduce property accesses
+			const { input, expected, errorExpected } = await loadTestQuery(this.test.title);
+			let result: InsightResult[];
+
+			try {
+				result = await facade.performQuery(input);
+			} catch (err) {
+				if (!errorExpected) {
+					expect.fail(`performQuery threw unexpected error: ${err}`);
+				} else {
+					if (expected === "InsightError") {
+						return expect(err).to.be.instanceOf(InsightError);
+					} else if (expected === "ResultTooLargeError") {
+						return expect(err).to.be.instanceOf(ResultTooLargeError);
+					}
+				}
+				expect.fail("expected is not one of InsightError and ResultTooLargeError");
+			}
+
+			if (errorExpected) {
+				expect.fail("performQuery resolved when it should have rejected with ${expected}");
+			}
+			return expect(result).to.have.deep.members(expected);
+		}
+
+		before(async function () {
+			facade = new InsightFacade();
+
+			// Add the datasets to InsightFacade once.
+			// Will *fail* if there is a problem reading ANY dataset.
+			const loadDatasetPromises: Promise<string[]>[] = [facade.addDataset("rooms", campus, InsightDatasetKind.Rooms)];
+
+			try {
+				await Promise.all(loadDatasetPromises);
+			} catch (err) {
+				throw new Error(`In PerformQuery Before hook, dataset(s) failed to be added. \n${err}`);
+			}
+		});
+
+		after(async function () {
+			await clearDisk();
+		});
+
+		it("[roomsvalid/gTISwildcardwitheverything.json] gt wildcard and apply, group valid", checkQuery);
+		// it("[roomsvalid/emptyapply.json] empty apply ", checkQuery);
+		it("[roomsvalid/notransformationsvalid.json] no transformations should be valid", checkQuery);
+		// it("[roomsvalid/fourapplydoublegroup.json] four apply functions grouped by two", checkQuery);
+
+		// INVALID
+		it("[roomsinvalid/ORDERkeysmustbeinCOLUMNS.json]order keys must be in columns", checkQuery);
+		it("[roomsinvalid/applymustbearray.json] transformations missing apply", checkQuery);
+		it("[roomsinvalid/columnstransformation.json] columns and transformation", checkQuery);
+		it("[roomsinvalid/emptyorder.json] order is empty", checkQuery);
+		it("[roomsinvalid/groupmustbearray.json] groups must be array", checkQuery);
+		it("[roomsinvalid/groupsempty.json] groups is empty", checkQuery);
+		it("[roomsinvalid/invaliddirection.json] invalid direction", checkQuery);
+		it("[roomsinvalid/invalidkeyincolumnsorder.json] invalid key in columns ", checkQuery);
+		it("[roomsinvalid/missingdir.json] dir is missing", checkQuery);
+		it("[roomsinvalid/missingorderkeys.json] order keys are misssing", checkQuery);
+		it("[roomsinvalid/orderkeysmustbeincolumns-3.json] order keys must be in columns", checkQuery);
+		it("[roomsinvalid/orderkeysnotarray.json] order keys not in array", checkQuery);
+		it("[roomsinvalid/TRANSFORMATIONSmissingAPPLY.json] no apply in trnasofmrations", checkQuery);
+		it("[roomsinvalid/TRANSFORMATIONSmissingGROUP.json] no group in transformation", checkQuery);
+	});
+
 	describe("PerformQuery", function () {
 		/**
 		 * Loads the TestQuery specified in the test name and asserts the behaviour of performQuery.
