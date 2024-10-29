@@ -1,42 +1,89 @@
-import { InsightError, InsightResult, ResultTooLargeError } from "./IInsightFacade";
-import { DatasetValue } from "./InsightFacade";
-import { Applier } from "./Applier";
-import { Section } from "./SectionEngine";
 import { Dataset } from "./DatasetEngine";
-import { Room } from "./RoomUtils";
+import Decimal from "decimal.js";
+import { InsightResult } from "./IInsightFacade";
 
-  
+export interface Triplet<T, U, K> {
+	first: T;
+	second: U;
+	third: K
+}
 export type Aggregator<Dataset> = (values: Dataset[]) => number;
-export type GroupByResult = { [key: string]: any }[];  // Array of grouped results
 
-export function multiGroupBy<Dataset>(
-	array: Dataset[],
-	keyNames: (keyof Dataset)[],  // Array of keys to group by
-	applies: { [key: string]: Aggregator<Dataset> }
-  ): GroupByResult {
-	const grouped: { [key: string]: Dataset[] } = {};
-  
-	for (const item of array) {
-	  const compositeKey = keyNames.map((key) => item[key]).join("_"); // Composite key for internal grouping
-	  if (!grouped[compositeKey]) {
-		grouped[compositeKey] = [];
-	  }
-	  grouped[compositeKey].push(item);
+type AggregationFunction = (values: any[]) => number;
+
+const decimalPlace = 2;
+const Aggregations: Record<string, AggregationFunction> = {
+	// Find the maximum value
+	MAX: (values: number[]): number => {
+		return Math.max(...values);
+	},
+
+	// Find the minimum value
+	MIN: (values: number[]): number => {
+		return Math.min(...values);
+	},
+
+	// Calculate the average, rounded to two decimal places
+	AVG: (values: Decimal[]): number => {
+		const sum = new Decimal(0);
+		values.forEach((val) => {
+			const dec = new Decimal(val);
+			sum.add(dec);
+		});
+		return Number((sum.toNumber() / values.length).toFixed(decimalPlace));
+	},
+
+	// Calculate the sum, rounded to two decimal places
+	SUM: (values: number[]): number => {
+		const sum = values.reduce((acc, val) => acc + val, 0);
+		return Number(sum.toFixed(decimalPlace));
+	},
+
+	// Count the number of unique occurrences
+	COUNT: (values: any[]): number => {
+		const uniqueValues = new Set(values);
+		return uniqueValues.size;
+	},
+};
+
+export function groupByApply(data: Dataset[], applyRules: Triplet<string, string, string>[], groups: string[]) : InsightResult[] {
+	const grouped: Record<string, Dataset[]> = {};
+
+	for (const item of data) {
+		const combinedKey = groups.map((key) => 
+			item.getField(key.split("_")[1])).join("_");
+		if (!grouped[combinedKey]) {
+			grouped[combinedKey] = [];
+		}
+		grouped[combinedKey].push(item);
 	}
-  
-	const result: GroupByResult = Object.values(grouped).map((groupItems) => {
-	  const groupResult: { [key: string]: any } = {};
-  
-	  keyNames.forEach((key) => {
-		groupResult[key as string] = groupItems[0][key]; // Take the key value from the first item in the group
-	  });
-  
-	  for (const [applyKey, aggregator] of Object.entries(applies)) {
-		groupResult[applyKey] = aggregator(groupItems);
-	  }
-  
-	  return groupResult;
-	});
-  
+
+	const result: InsightResult[] = [];
+
+
+	// iterate through each group
+
+	for (const key of Object.keys(grouped)) {
+		const groupData = grouped[key];
+		const resultItem: Record<string, any> = {};
+		const groupValues = key.split("_");
+		// for each gorup
+		groups.forEach((group, idx) => {
+			resultItem[group] = groupValues[idx];
+		});
+
+		// iterate through each rule
+		for (const rule of applyRules) {
+			const ruleFunc = rule.first;
+			const field = rule.second;
+			const ruleName = rule.third;
+			const fieldValues = groupData.map((item) => item.getField(field.split("_")[1]));
+
+			resultItem[ruleName] = Aggregations[ruleFunc](fieldValues);
+		}
+
+		result.push(resultItem);
+	}
+
 	return result;
-  }
+}

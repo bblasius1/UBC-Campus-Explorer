@@ -206,7 +206,7 @@ export class RoomUtils {
 	public async fetchGeolocation(address: string): Promise<GeoLocation> {
 		const encodedAddress = encodeURIComponent(address);
 		const url = "http://cs310.students.cs.ubc.ca:11316/api/v1/project_team210/" + encodedAddress;
-		const geoLocationData = await this.fetchJson(url).catch(() => {
+		const geoLocationData = await this.fetchJson(url)["catch"](() => {
 			throw new InsightError("URL Not working");
 		});
 		const geoLocation = new GeoLocation(geoLocationData.lat, geoLocationData.lon, geoLocationData.error);

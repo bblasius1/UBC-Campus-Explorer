@@ -4,39 +4,29 @@ import { Applier } from "./Applier";
 import { Section } from "./SectionEngine";
 import { Dataset } from "./DatasetEngine";
 import { Room } from "./RoomUtils";
-import {  multiGroupBy, GroupByResult} from "./Transformer";
-
-/**
- * for transformations:
- * 	go to transformations first if it exists
- * group and apply must exist within this
- * check group first, it must:
- * 			be valid KEY, (we can use current implementation fine)
- * save these somewhere prob
- * check APPLY:
- * 		each object wthin list of apply ruels
- * 		unique key (save these, )
- * 		each rule should apply one of VALID_APPLY
- * check ORDER:
- * 		can simply be a key
- * 		dir must be up or down, and keys must be non empty and all ORDER keys should be in columns
-  * check COLUMNS:
- * 		columns must have all of ORDER
- * 		if transofrmations is present, it can only include ones mentioned in group or apply (but need not all)
- * we should:
- * run performquery first
- * we should groupby on result
- * apply to each group found
- */
+import { Triplet, groupByApply } from "./Transformer";
 
 const VALID_MFIELDS = ["avg", "pass", "fail", "audit", "year", "lat", "lon", "seats"];
-const VALID_SFIELDS = ["dept", "id", "instructor", "title", "uuid", "fullname", "shortname", 
-	"number", "name",  "address",  "type",  "furniture", "href"];
+const VALID_SFIELDS = [
+	"dept",
+	"id",
+	"instructor",
+	"title",
+	"uuid",
+	"fullname",
+	"shortname",
+	"number",
+	"name",
+	"address",
+	"type",
+	"furniture",
+	"href",
+];
 const VALID_APPLY = ["MAX", "MIN", "AVG", "SUM", "COUNT"];
+
 const VALID_SORT = ["DOWN", "UP"];
 const MAX_RESULTS = 5000;
 const SPLIT_LENGTH_KEY = 2;
-
 
 export class QueryEngine {
 	private dataset_id: string;
@@ -44,13 +34,14 @@ export class QueryEngine {
 	public valid_dataset_ids: string[];
 	private columns: string[] = [];
 
-
-	private groupIsPresent : boolean = false;
-	private validColumns : string[] = []; // 
+	private groupIsPresent = false;
+	private validColumns: string[] = []; //
 	private order = "";
 
 	private dir = "";
 	private orderKeys = [];
+
+	private applyrules: Triplet<string, string, string>[] = [];
 
 	// use persistent data instead? maybe yes
 	private DatasetInsight: Map<string, DatasetValue>;
@@ -65,33 +56,23 @@ export class QueryEngine {
 	}
 
 	private async validateQuery(query: any): Promise<Record<string, any>> {
-		if (typeof query !== "object" || query === null) {
+		if (typeof query !== "object" || query === null || Array.isArray(query.WHERE)) {
 			throw new InsightError("Query must be a valid JSON object");
 		}
 
-		if (Array.isArray(query.WHERE)) {
-			throw new InsightError("Query must be object");
-		}
-
 		const queryObj = query as Record<string, any>;
-
 		if (!queryObj.OPTIONS) {
 			throw new InsightError("missing OPTIONS");
 		}
-
-		
 		if (queryObj.TRANSFORMATIONS) {
 			this.validateTransformations(queryObj.TRANSFORMATIONS);
 		}
-
 		await this.getDatasetIdValidateColumns(query.OPTIONS);
 
 		if (!queryObj.WHERE) {
 			throw new InsightError("missing WHERE");
 		}
-
 		let whereCount = 0;
-
 		// Iterate over object keys and count occurrences of "WHERE"
 		for (const key in queryObj) {
 			if (key === "WHERE") {
@@ -109,102 +90,104 @@ export class QueryEngine {
 		return queryObj;
 	}
 
-	
 	// validate the TRANdformations query
 	// needs GROUP and APPLY
 	// save the APPLY keys into columns, the COLUMNS can only contain these (but doesnt have to)
 	// cannot be empty string
 	// refernece UI fails on key with _, but dont see hwo this cant be allowed
-	// 
-	private validateTransformations(query : any) {
+	//
+	private validateTransformations(query: any) : void {
 		if (!query.GROUP) {
 			throw new InsightError("Transformations missing GROUP");
 		}
 		if (!query.APPLY) {
 			throw new InsightError("Transformations missing APPLY");
 		}
+
 		this.validateAndfetchApplyKeys(query.APPLY);
 		this.validateGroup(query.GROUP);
 	}
 
 	// groups should have valid keys, if rooms: the rooms related, sections the others
 	// can be multiple
-	private validateGroup(query : any) {
+	private validateGroup(query: any) : void{
 		if (!Array.isArray(query)) {
-			throw new InsightError("GROUP must be array")
+			throw new InsightError("GROUP must be array");
 		}
 		if (query.length === 0) {
 			throw new InsightError("GROUP must be non emtpty array");
 		}
 
 		this.groupIsPresent = true;
-		for (let key of query) {
+		for (const key of query) {
 			this.validateKey(key, true, false);
 			this.validColumns.push(key);
 		}
-
 	}
 	// set this.columns to be the keys found in APPLY list, must not contain duplicates
-	private validateAndfetchApplyKeys(query : any) {
+	private validateAndfetchApplyKeys(query: any) :void{
 		if (!Array.isArray(query)) {
-			throw new InsightError("APPLY must be array")
+			throw new InsightError("APPLY must be array");
 		}
+		if (query.length === 0) {return;}
 
-		if (query.length === 0) return;
-		for (let applyrule of query) {
+		for (const applyrule of query) {
 			// object is the applyrule, must not have underscore
 			this.validateApplyRule(applyrule);
 		}
 	}
 
-	private validateApplyRule(applyRule : any) {
+	private validateApplyRule(applyRule: any) :void{
 		if (typeof applyRule !== "object" || applyRule === null) {
 			throw new InsightError("applyRule must be a valid  object");
 		}
-		let applykeys = Object.keys(applyRule);
+		const applykeys = Object.keys(applyRule);
 
 		if (applykeys.length === 0 || applykeys.length > 1) {
 			throw new InsightError("applyRule must have one key");
 		}
 
-		let applykey = applykeys[0]; // is length one
+		const applykey = applykeys[0]; // is length one
 
-		if (applykey === "") {
-			throw new InsightError("applyRule must not be empty string");
-		}
-		if (applykey.includes('_')) {
-			throw new InsightError("applyRule must not contain underscore");
+		if (applykey === "" || applykey.includes("_")) {
+			throw new InsightError("applyRule must not be empty string or contain udnerscore");
 		}
 
-		let applyBody = applyRule[applykey]; // the body, MAX : rooms_seats etc..
-		let applyBodyKeys = Object.keys(applyBody); // MAX
-		let applyBodyKey = applyBodyKeys[0]; // is length one
-		if (applyBodyKeys.length !== 1) {
-			throw new InsightError("apply body must havethan one key")
+		const applyBody = applyRule[applykey]; // the body, MAX : rooms_seats etc..
+		const applyBodyKeys = Object.keys(applyBody); // MAX
+		const applyBodyKey = applyBodyKeys[0]; // is length one
+		if (applyBodyKeys.length !== 1 || !VALID_APPLY.includes(applyBodyKey)) {
+			throw new InsightError("apply body must havethan one key and one of MAX, MIN etc");
 		}
 
-		if (!(VALID_APPLY.includes(applyBodyKey))) {
-			throw new InsightError("apply body key is not one of MAX, MIN etc")
+		const keyString = applyBody[applyBodyKey];
+		if (applyBodyKey !== "COUNT") {
+			// check if mfield, a numerical field must be the case for verything except count
+			this.validateKey(keyString, false, true);
+		} else {
+			this.validateKey(keyString, true, false);
 		}
 
+		this.applyrules.push({ first: applyBodyKey, second: keyString, third:  applykey});
 		this.validColumns.push(applykey);
 	}
 
 	private validateAndFetchDs(): Dataset[] {
-		const dataset : DatasetValue | undefined = this.DatasetInsight.get(this.dataset_id);
+		const dataset: DatasetValue | undefined = this.DatasetInsight.get(this.dataset_id);
 		const selectedDataset: Dataset[] = dataset?.getDataset() as Dataset[];
-		if (selectedDataset instanceof Section) {
-			this.parseSections(selectedDataset)
-		} else{
-			this.parseRooms(selectedDataset)
+		try {
+			selectedDataset[0].getField("uuid");
+			return this.parseSections(selectedDataset);
+			// horrible
+		} catch (e) {
+			return this.parseRooms(selectedDataset);
 		}
-		return selectedDataset;
 	}
 
 	private parseRooms(rooms: Dataset[]): Dataset[] {
 		return rooms.map((room: any) => {
 			return new Room(
-				room.fullname, 
+				room.fullname,
 				room.shortname,
 				room.number,
 				room.name,
@@ -270,37 +253,37 @@ export class QueryEngine {
 				}
 			}
 		}
-		if (this.groupIsPresent) {
-			// this.applyGroupby(validQuery.TRANSFORMATION, result); // group by specification, and apply
-		}
 
-		const insightRes = this.applyOptionsOrder(Array.from(result));
+		let insightRes : InsightResult[] = [];
+		if (this.groupIsPresent) {
+			let grouped = this.applyGroupby(validQuery.TRANSFORMATIONS, result); // group by specification, and apply
+			
+			if (this.dir !== "") {
+				insightRes = this.applySortDirectional(grouped)
+			}
+		} else {
+			insightRes = this.applyOptionsOrder(Array.from(result));
+		}
 
 		return Promise.resolve(insightRes);
 	}
 
-	// private applyGroupby(query : any, result : Set<Dataset>) : GroupByResult {
-	// 	// let groups = [];
-	// 	// for (let group of query.GROUP) {
-	// 	// 	groups.push(group)
-	// 	// }
-	// 	// // Aggregator function for calculating average of `sections_avg`
-	// 	// const avgAggregator = (values: Section[]) => {
-	// 	// 	const sum = values.reduce((acc, item) => acc + item.sections_avg, 0);
-	// 	// 	return sum / values.length;
-	// 	// };
-		
-	// 	// const groupedAverages = multiGroupBy(result as unknown[], query.GROUP, avgAggregator);
-	// 	// return groupedAverages;
-	// }
-		// repretitive iteration through sections... change later
+	private applySortDirectional(grouped : InsightResult[]) : InsightResult[] {
+		return grouped;
+	}
+
+	private applyGroupby(query: any, result: Set<Dataset>): InsightResult[] {
+		const groupedAverages = groupByApply(Array.from(result), this.applyrules, query.GROUP);
+		return groupedAverages;
+	}
+	// repretitive iteration through sections... change later
 	private applyOptionsOrder(sections: Dataset[]): InsightResult[] {
 		// InsightResult[] is an list with {skey : string} or {mkey : number}
 		const temp: InsightResult[] = [];
 
 		sections.forEach((section: Dataset) => {
 			const record: Record<string, string | number> = {};
-		
+
 			for (const key of this.columns) {
 				// difference betwen of vs in
 				const stringKey: string = key.valueOf();
@@ -330,7 +313,6 @@ export class QueryEngine {
 		return temp;
 	}
 
-
 	// get the valid dataset id needed
 	// sets the dataset id for this query
 
@@ -344,30 +326,33 @@ export class QueryEngine {
 
 		const columns: string[] = options.COLUMNS;
 
-		if (columns.length === 0) {
-			throw new InsightError("need at least one column entry");
+		if (columns.length === 0 || options.ORDER === "") {
+			throw new InsightError("need at least one column entry, and should not be empty");
 		}
-
 		if (options.ORDER) {
 			this.validateOrder(options.ORDER);
 			if (this.dir !== "") {
 				for (const key of this.orderKeys) {
-					if (!(key in columns)) {
-						throw new InsightError("COLUMNS must include all keys of ORDER")
+					if (!(columns.includes(key))) {
+						throw new InsightError("COLUMNS must include all keys of ORDER");
 					}
 				}
-			} 
+			}
 		}
-		
+		this.pushColumns(columns)
+		await Promise.resolve();
+	}
+
+	private pushColumns(columns : string[]): void {
 		for (const column of columns) {
 			if (typeof column !== "string") {
 				throw new InsightError("invalid non string entry in COLUMNS");
 			}
-			if (this.groupIsPresent){
-				if (column in this.validColumns){
+			if (this.groupIsPresent) {
+				if (this.validColumns.includes(column)) {
 					this.columns.push(column);
 				} else {
-					throw new InsightError("COLUMNS must include GROUP or applyKeys")
+					throw new InsightError("COLUMNS must include GROUP or applyKeys");
 				}
 			} else {
 				this.validateKey(column, true, false);
@@ -379,48 +364,51 @@ export class QueryEngine {
 				throw new InsightError("ORDER must be in COLUMNS");
 			}
 		}
-		await Promise.resolve();
 	}
 
 	private validateOrder(order: any): void {
 		if (!order) {
 			throw new InsightError("ORDER canot be empty");
 		}
-		if (typeof order !== "object") {
-			if (typeof order !== "string") {
-				throw new InsightError("ORDER must be singular string");
-			}
+		if (typeof order === "string") {
 			if (order === "") {
 				throw new InsightError("ORDER canot be empty");
 			}
 			this.order = order;
 		} else {
-			if (!(order.dir)) {
-				throw new InsightError("DIR missing in ORDER");
-			}
-			if (!(order.keys)) {
-				throw new InsightError("KEYS missing in ORDER");
-			}
-			if (Array.isArray(order.keys) || order.keys.length === 0) {
-				throw new InsightError("KEYS should be non empty array");
-			}
-			for(let key of order.keys) {
-				if (typeof key !== "string") {
-					throw new InsightError("ORDER keys must be string")
-				}
-				if (this.groupIsPresent) {
-					if (!(key in this.validColumns)) {
-						throw new InsightError("if TRANSFORMATIONS present, all COLUMN keys must be from GROUP or APPLY, hence ORDER may not contain: " + key)
-					}
-				}
-			}
-			if (!(order.dir in VALID_SORT)) {
-				throw new InsightError("dir must be down or up")
-			}
-			this.orderKeys = order.keys;
-			this.dir = order.dir
+			this.validateTransformationsOrder(order);
 		}
 		// no need to check if a valid key, since all columns will be valid keys. if not in it, its invalid
+	}
+	private validateTransformationsOrder(order : any) : void {
+		if (!order.dir) {
+			throw new InsightError("DIR missing in ORDER");
+		}
+		if (!order.keys) {
+			throw new InsightError("KEYS missing in ORDER");
+		}
+		if (!Array.isArray(order.keys) || order.keys.length === 0) {
+			throw new InsightError("KEYS should be non empty array");
+		}
+		for (const key of order.keys) {
+			if (typeof key !== "string") {
+				throw new InsightError("ORDER keys must be string");
+			}
+			if (this.groupIsPresent) {
+				if (!(this.validColumns.includes(key))) {
+					console.log(key)
+					throw new InsightError(
+						"if TRANSFORMATIONS present, all COLUMN keys must be from GROUP or APPLY, hence ORDER may not contain: " +
+							key
+					);
+				}
+			}
+		}
+		if (!(VALID_SORT.includes(order.dir))) {
+			throw new InsightError("dir must be down or up");
+		}
+		this.orderKeys = order.keys;
+		this.dir = order.dir;
 	}
 
 	// requires mkey to be string

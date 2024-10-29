@@ -1,0 +1,533 @@
+{
+	"title": "fourapplydoublegroup",
+	"input": {
+		"WHERE": {
+			"OR": [
+				{
+					"IS": {
+						"rooms_furniture": "*Tables*"
+					}
+				},
+				{
+					"GT": {
+						"rooms_seats": 300
+					}
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"rooms_shortname",
+				"maxSeats",
+				"numberCount",
+				"avgseats"
+			],
+			"ORDER": {
+				"dir": "DOWN",
+				"keys": [
+					"maxSeats"
+				]
+			}
+		},
+		"TRANSFORMATIONS": {
+			"GROUP": [
+				"rooms_shortname",
+				"rooms_type"
+			],
+			"APPLY": [
+				{
+					"maxSeats": {
+						"MAX": "rooms_seats"
+					}
+				},
+				{
+					"numberCount": {
+						"SUM": "rooms_lat"
+					}
+				},
+				{
+					"avgseats": {
+						"AVG": "rooms_seats"
+					}
+				}
+			]
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": 503,
+			"numberCount": 246.32,
+			"avgseats": 190.2
+		},
+		{
+			"rooms_shortname": "OSBO",
+			"maxSeats": 442,
+			"numberCount": 49.26,
+			"avgseats": 442
+		},
+		{
+			"rooms_shortname": "CIRS",
+			"maxSeats": 426,
+			"numberCount": 49.26,
+			"avgseats": 426
+		},
+		{
+			"rooms_shortname": "HEBB",
+			"maxSeats": 375,
+			"numberCount": 49.27,
+			"avgseats": 375
+		},
+		{
+			"rooms_shortname": "ESB",
+			"maxSeats": 350,
+			"numberCount": 98.53,
+			"avgseats": 215
+		},
+		{
+			"rooms_shortname": "LSC",
+			"maxSeats": 350,
+			"numberCount": 147.79,
+			"avgseats": 275
+		},
+		{
+			"rooms_shortname": "WESB",
+			"maxSeats": 325,
+			"numberCount": 49.27,
+			"avgseats": 325
+		},
+		{
+			"rooms_shortname": "SRC",
+			"maxSeats": 299,
+			"numberCount": 147.8,
+			"avgseats": 299
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 260,
+			"numberCount": 394.12,
+			"avgseats": 88.25
+		},
+		{
+			"rooms_shortname": "PHRM",
+			"maxSeats": 236,
+			"numberCount": 98.52,
+			"avgseats": 201.5
+		},
+		{
+			"rooms_shortname": "LSK",
+			"maxSeats": 205,
+			"numberCount": 98.53,
+			"avgseats": 194
+		},
+		{
+			"rooms_shortname": "CHBE",
+			"maxSeats": 200,
+			"numberCount": 98.52,
+			"avgseats": 147
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": 190,
+			"numberCount": 197.05,
+			"avgseats": 188.75
+		},
+		{
+			"rooms_shortname": "FRDM",
+			"maxSeats": 160,
+			"numberCount": 49.27,
+			"avgseats": 160
+		},
+		{
+			"rooms_shortname": "DMP",
+			"maxSeats": 160,
+			"numberCount": 147.78,
+			"avgseats": 120
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": 154,
+			"numberCount": 49.27,
+			"avgseats": 154
+		},
+		{
+			"rooms_shortname": "MCLD",
+			"maxSeats": 136,
+			"numberCount": 98.52,
+			"avgseats": 129.5
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": 112,
+			"numberCount": 49.27,
+			"avgseats": 112
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 108,
+			"numberCount": 295.61,
+			"avgseats": 82.17
+		},
+		{
+			"rooms_shortname": "CEME",
+			"maxSeats": 100,
+			"numberCount": 49.26,
+			"avgseats": 100
+		},
+		{
+			"rooms_shortname": "GEOG",
+			"maxSeats": 100,
+			"numberCount": 246.33,
+			"avgseats": 66.8
+		},
+		{
+			"rooms_shortname": "IONA",
+			"maxSeats": 100,
+			"numberCount": 49.27,
+			"avgseats": 100
+		},
+		{
+			"rooms_shortname": "ALRD",
+			"maxSeats": 94,
+			"numberCount": 98.54,
+			"avgseats": 72
+		},
+		{
+			"rooms_shortname": "MCLD",
+			"maxSeats": 84,
+			"numberCount": 147.79,
+			"avgseats": 68
+		},
+		{
+			"rooms_shortname": "LASR",
+			"maxSeats": 80,
+			"numberCount": 49.27,
+			"avgseats": 80
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 80,
+			"numberCount": 344.85,
+			"avgseats": 46.57
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 78,
+			"numberCount": 246.34,
+			"avgseats": 70.2
+		},
+		{
+			"rooms_shortname": "BIOL",
+			"maxSeats": 76,
+			"numberCount": 49.26,
+			"avgseats": 76
+		},
+		{
+			"rooms_shortname": "LSK",
+			"maxSeats": 75,
+			"numberCount": 98.53,
+			"avgseats": 58.5
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": 72,
+			"numberCount": 49.26,
+			"avgseats": 72
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": 72,
+			"numberCount": 197.04,
+			"avgseats": 36.75
+		},
+		{
+			"rooms_shortname": "PHRM",
+			"maxSeats": 72,
+			"numberCount": 49.26,
+			"avgseats": 72
+		},
+		{
+			"rooms_shortname": "BRKX",
+			"maxSeats": 70,
+			"numberCount": 49.27,
+			"avgseats": 70
+		},
+		{
+			"rooms_shortname": "SPPH",
+			"maxSeats": 66,
+			"numberCount": 49.26,
+			"avgseats": 66
+		},
+		{
+			"rooms_shortname": "FSC",
+			"maxSeats": 65,
+			"numberCount": 98.52,
+			"avgseats": 65
+		},
+		{
+			"rooms_shortname": "FORW",
+			"maxSeats": 63,
+			"numberCount": 49.26,
+			"avgseats": 63
+		},
+		{
+			"rooms_shortname": "CEME",
+			"maxSeats": 62,
+			"numberCount": 147.79,
+			"avgseats": 47
+		},
+		{
+			"rooms_shortname": "CHBE",
+			"maxSeats": 60,
+			"numberCount": 49.26,
+			"avgseats": 60
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 60,
+			"numberCount": 394.12,
+			"avgseats": 49.38
+		},
+		{
+			"rooms_shortname": "MATH",
+			"maxSeats": 60,
+			"numberCount": 49.27,
+			"avgseats": 60
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": 60,
+			"numberCount": 1034.54,
+			"avgseats": 34.48
+		},
+		{
+			"rooms_shortname": "UCLL",
+			"maxSeats": 55,
+			"numberCount": 98.54,
+			"avgseats": 51.5
+		},
+		{
+			"rooms_shortname": "HEBB",
+			"maxSeats": 54,
+			"numberCount": 147.8,
+			"avgseats": 54
+		},
+		{
+			"rooms_shortname": "EOSM",
+			"maxSeats": 50,
+			"numberCount": 49.26,
+			"avgseats": 50
+		},
+		{
+			"rooms_shortname": "IONA",
+			"maxSeats": 50,
+			"numberCount": 49.27,
+			"avgseats": 50
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": 50,
+			"numberCount": 49.27,
+			"avgseats": 50
+		},
+		{
+			"rooms_shortname": "MATH",
+			"maxSeats": 48,
+			"numberCount": 98.53,
+			"avgseats": 48
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": 47,
+			"numberCount": 49.26,
+			"avgseats": 47
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": 47,
+			"numberCount": 443.37,
+			"avgseats": 47
+		},
+		{
+			"rooms_shortname": "ALRD",
+			"maxSeats": 44,
+			"numberCount": 147.81,
+			"avgseats": 28
+		},
+		{
+			"rooms_shortname": "FORW",
+			"maxSeats": 44,
+			"numberCount": 98.52,
+			"avgseats": 39.5
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 42,
+			"numberCount": 295.61,
+			"avgseats": 35.33
+		},
+		{
+			"rooms_shortname": "DMP",
+			"maxSeats": 40,
+			"numberCount": 98.52,
+			"avgseats": 40
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": 40,
+			"numberCount": 689.75,
+			"avgseats": 15.86
+		},
+		{
+			"rooms_shortname": "MCLD",
+			"maxSeats": 40,
+			"numberCount": 49.26,
+			"avgseats": 40
+		},
+		{
+			"rooms_shortname": "PCOH",
+			"maxSeats": 40,
+			"numberCount": 147.79,
+			"avgseats": 40
+		},
+		{
+			"rooms_shortname": "OSBO",
+			"maxSeats": 40,
+			"numberCount": 49.26,
+			"avgseats": 40
+		},
+		{
+			"rooms_shortname": "GEOG",
+			"maxSeats": 39,
+			"numberCount": 98.53,
+			"avgseats": 30
+		},
+		{
+			"rooms_shortname": "ANSO",
+			"maxSeats": 37,
+			"numberCount": 147.81,
+			"avgseats": 32
+		},
+		{
+			"rooms_shortname": "FSC",
+			"maxSeats": 36,
+			"numberCount": 295.56,
+			"avgseats": 23.67
+		},
+		{
+			"rooms_shortname": "HENN",
+			"maxSeats": 36,
+			"numberCount": 147.8,
+			"avgseats": 32
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 35,
+			"numberCount": 197.06,
+			"avgseats": 21.75
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 32,
+			"numberCount": 49.26,
+			"avgseats": 32
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": 32,
+			"numberCount": 738.92,
+			"avgseats": 12
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 31,
+			"numberCount": 837.56,
+			"avgseats": 24.53
+		},
+		{
+			"rooms_shortname": "SPPH",
+			"maxSeats": 30,
+			"numberCount": 246.32,
+			"avgseats": 20
+		},
+		{
+			"rooms_shortname": "UCLL",
+			"maxSeats": 30,
+			"numberCount": 49.27,
+			"avgseats": 30
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": 30,
+			"numberCount": 443.38,
+			"avgseats": 16
+		},
+		{
+			"rooms_shortname": "FNH",
+			"maxSeats": 28,
+			"numberCount": 49.26,
+			"avgseats": 28
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": 27,
+			"numberCount": 443.37,
+			"avgseats": 27
+		},
+		{
+			"rooms_shortname": "CEME",
+			"maxSeats": 26,
+			"numberCount": 98.53,
+			"avgseats": 24
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": 25,
+			"numberCount": 246.3,
+			"avgseats": 23.2
+		},
+		{
+			"rooms_shortname": "BRKX",
+			"maxSeats": 24,
+			"numberCount": 49.27,
+			"avgseats": 24
+		},
+		{
+			"rooms_shortname": "PCOH",
+			"maxSeats": 24,
+			"numberCount": 197.06,
+			"avgseats": 24
+		},
+		{
+			"rooms_shortname": "AUDX",
+			"maxSeats": 21,
+			"numberCount": 98.53,
+			"avgseats": 20.5
+		},
+		{
+			"rooms_shortname": "LASR",
+			"maxSeats": 20,
+			"numberCount": 98.54,
+			"avgseats": 20
+		},
+		{
+			"rooms_shortname": "BIOL",
+			"maxSeats": 16,
+			"numberCount": 98.53,
+			"avgseats": 16
+		},
+		{
+			"rooms_shortname": "SOWK",
+			"maxSeats": 16,
+			"numberCount": 147.79,
+			"avgseats": 14.67
+		},
+		{
+			"rooms_shortname": "PHRM",
+			"maxSeats": 14,
+			"numberCount": 394.1,
+			"avgseats": 7.88
+		}
+	]
+}

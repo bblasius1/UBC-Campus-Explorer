@@ -3,7 +3,7 @@ import { QueryEngine } from "./QueryEngine";
 import { Dataset } from "./DatasetEngine";
 
 export class Applier {
-	public data: Dataset
+	public data: Dataset;
 
 	private engine: QueryEngine;
 	constructor(arg: Dataset, engine: QueryEngine) {
@@ -49,7 +49,7 @@ export class Applier {
 					return this.applyEq(queryObj.EQ);
 				case "IS":
 					return this.applyIs(queryObj.IS);
-				
+
 				default:
 					throw new InsightError("invalid filter key");
 			}
