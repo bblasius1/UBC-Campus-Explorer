@@ -55,32 +55,34 @@ export class Room implements Dataset {
 
 	// i didnt want to do this but since setup not as a object
 	// will deal with this later!!!
-	// public getField(field: string): any {
-	// 	switch (field) {
-	// 		case "fullname":
-	// 			return this.fullname;
-	// 		case "shortname":
-	// 			return this.shortname;
-	// 		case "number":
-	// 			return this.number;
-	// 		case "name":
-	// 			return this.name;
-	// 		case "address":
-	// 			return this.address;
-	// 		case "dept":
-	// 			return this.Subject;
-	// 		case "id":
-	// 			return this.Course;
-	// 		case "instructor":
-	// 			return this.Professor;
-	// 		case "title":
-	// 			return this.Title;
-	// 		case "uuid":
-	// 			return this.id;
-	// 		default:
-	// 			throw new InsightError(`Invalid field "${field}".`);
-	// 	}
-	// }
+	public getField(field: string): any {
+		switch (field) {
+			case "fullname":
+				return this.fullname;
+			case "shortname":
+				return this.shortname;
+			case "number":
+				return this.number;
+			case "name":
+				return this.name;
+			case "address":
+				return this.address;
+			case "lat":
+				return this.lat;
+			case "lon":
+				return this.lon;
+			case "seats":
+				return this.seats;
+			case "type":
+				return this.type;
+			case "furniture":
+				return this.furniture;
+			case "href":
+				return this.href;
+			default:
+				throw new InsightError(`Invalid field "${field}".`);
+		}
+	}
 }
 
 // move building

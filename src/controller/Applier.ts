@@ -1,13 +1,13 @@
 import { InsightError } from "./IInsightFacade";
-import { Section } from "./SectionEngine";
 import { QueryEngine } from "./QueryEngine";
+import { Dataset } from "./DatasetEngine";
 
 export class Applier {
-	public section: Section;
+	public data: Dataset
 
 	private engine: QueryEngine;
-	constructor(section: Section, engine: QueryEngine) {
-		this.section = section;
+	constructor(arg: Dataset, engine: QueryEngine) {
+		this.data = arg;
 		this.engine = engine;
 	}
 
@@ -49,6 +49,7 @@ export class Applier {
 					return this.applyEq(queryObj.EQ);
 				case "IS":
 					return this.applyIs(queryObj.IS);
+				
 				default:
 					throw new InsightError("invalid filter key");
 			}
@@ -110,7 +111,7 @@ export class Applier {
 		const mkey: string = result[0] as string;
 		const inputnumber = result[1];
 		// greater than only
-		return this.section.getField(mkey) > inputnumber;
+		return this.data.getField(mkey) > inputnumber;
 	}
 	private applyLt(ltquery: any): boolean {
 		// repeated code from IS
@@ -121,7 +122,7 @@ export class Applier {
 		const inputnumber = result[1];
 
 		// less than only
-		return this.section.getField(mkey) < inputnumber;
+		return this.data.getField(mkey) < inputnumber;
 	}
 
 	private applyEq(eqquery: any): boolean {
@@ -132,7 +133,7 @@ export class Applier {
 		const mkey: string = result[0] as string;
 		const inputnumber = result[1];
 
-		return this.section.getField(mkey) === inputnumber;
+		return this.data.getField(mkey) === inputnumber;
 	}
 
 	private applyIs(isquery: any): boolean {
@@ -162,7 +163,7 @@ export class Applier {
 		return this.applyWildcard(skey, inputstring);
 	}
 	private applyWildcard(skey: string, inputstring: string): boolean {
-		const sectionValue = this.section.getField(skey.split("_")[1]);
+		const sectionValue = this.data.getField(skey.split("_")[1]);
 		if (inputstring.slice(1, -1).includes("*")) {
 			throw new InsightError("invalid wildcard");
 		}

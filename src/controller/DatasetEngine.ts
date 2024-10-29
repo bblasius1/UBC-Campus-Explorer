@@ -1,6 +1,7 @@
 import JSZip from "jszip";
 
 export interface Dataset {
+    getField(mkey: string): any;
 	// Dataset to find generalizer between section and room
 }
 

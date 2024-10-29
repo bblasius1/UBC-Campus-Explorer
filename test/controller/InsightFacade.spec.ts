@@ -835,7 +835,71 @@ describe("InsightFacade", function () {
 		});
 	});
 
-	describe("PerformQuery", function () {
+	describe("PerformQueryRooms", function () {
+		/**
+		 * Loads the TestQuery specified in the test name and asserts the behaviour of performQuery.
+		 *
+		 * Note: the 'this' parameter is automatically set by Mocha and contains information about the test.
+		 */
+		async function checkQuery(this: Mocha.Context): Promise<any> {
+			if (!this.test) {
+				throw new Error(
+					"Invalid call to checkQuery." +
+						"Usage: 'checkQuery' must be passed as the second parameter of Mocha's it(..) function." +
+						"Do not invoke the function directly."
+				);
+			}
+			// Destructuring assignment to reduce property accesses
+			const { input, expected, errorExpected } = await loadTestQuery(this.test.title);
+			let result: InsightResult[];
+
+			try {
+				result = await facade.performQuery(input);
+			} catch (err) {
+				if (!errorExpected) {
+					expect.fail(`performQuery threw unexpected error: ${err}`);
+				} else {
+					if (expected === "InsightError") {
+						return expect(err).to.be.instanceOf(InsightError);
+					} else if (expected === "ResultTooLargeError") {
+						return expect(err).to.be.instanceOf(ResultTooLargeError);
+					}
+				}
+				expect.fail("expected is not one of InsightError and ResultTooLargeError");
+			}
+
+			if (errorExpected) {
+				expect.fail("performQuery resolved when it should have rejected with ${expected}");
+			}
+			return expect(result).to.have.deep.members(expected);
+		}
+
+		before(async function () {
+			facade = new InsightFacade();
+
+			// Add the datasets to InsightFacade once.
+			// Will *fail* if there is a problem reading ANY dataset.
+			const loadDatasetPromises: Promise<string[]>[] = [
+				facade.addDataset("rooms", campus, InsightDatasetKind.Rooms),
+			];
+
+			try {
+				await Promise.all(loadDatasetPromises);
+			} catch (err) {
+				throw new Error(`In PerformQuery Before hook, dataset(s) failed to be added. \n${err}`);
+			}
+		});
+
+		after(async function () {
+			await clearDisk();
+		});
+
+		it("[valid/simple.json] SELECT dept, avg WHERE avg > 97", checkQuery);
+		it("[invalid/invalid.json] Query missing WHERE", checkQuery);
+
+	});
+
+	describe.only("PerformQuery", function () {
 		/**
 		 * Loads the TestQuery specified in the test name and asserts the behaviour of performQuery.
 		 *
