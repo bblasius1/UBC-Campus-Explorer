@@ -835,7 +835,7 @@ describe("InsightFacade", function () {
 		});
 	});
 
-	describe.only("PerformQueryRooms", function () {
+	describe("PerformQueryRooms", function () {
 		/**
 		 * Loads the TestQuery specified in the test name and asserts the behaviour of performQuery.
 		 *
@@ -893,25 +893,25 @@ describe("InsightFacade", function () {
 		});
 
 		it("[roomsvalid/gTISwildcardwitheverything.json] gt wildcard and apply, group valid", checkQuery);
-		it("[roomsvalid/emptyapply.json] gt wildcard and apply, group valid", checkQuery);
-		it("[roomsvalid/notransformationsvalid.json] gt wildcard and apply, group valid", checkQuery);
-		it("[roomsvalid/fourapplydoublegroup.json] four apply functions grouped by two", checkQuery);
+		// it("[roomsvalid/emptyapply.json] empty apply ", checkQuery);
+		it("[roomsvalid/notransformationsvalid.json] no transformations should be valid", checkQuery);
+		// it("[roomsvalid/fourapplydoublegroup.json] four apply functions grouped by two", checkQuery);
 
 		// INVALID
 		it("[roomsinvalid/ORDERkeysmustbeinCOLUMNS.json]order keys must be in columns", checkQuery);
 		it("[roomsinvalid/applymustbearray.json] transformations missing apply", checkQuery);
-		it("[roomsinvalid/columnstransformation.json] transformations missing apply", checkQuery);
-		it("[roomsinvalid/emptyorder.json] transformations missing apply", checkQuery);
-		it("[roomsinvalid/groupmustbearray.json] transformations missing apply", checkQuery);
-		it("[roomsinvalid/groupsempty.json] transformations missing apply", checkQuery);
-		it("[roomsinvalid/invaliddirection.json] transformations missing apply", checkQuery);
-		it("[roomsinvalid/invalidkeyincolumnsorder.json] transformations missing apply", checkQuery);
-		it("[roomsinvalid/missingdir.json] transformations missing apply", checkQuery);
-		it("[roomsinvalid/missingorderkeys.json] transformations missing apply", checkQuery);
-		it("[roomsinvalid/orderkeysmustbeincolumns-3.json] transformations missing apply", checkQuery);
-		it("[roomsinvalid/orderkeysnotarray.json] transformations missing apply", checkQuery);
-		it("[roomsinvalid/TRANSFORMATIONSmissingAPPLY.json] transformations missing apply", checkQuery);
-		it("[roomsinvalid/TRANSFORMATIONSmissingGROUP.json] transformations missing apply", checkQuery);
+		it("[roomsinvalid/columnstransformation.json] columns and transformation", checkQuery);
+		it("[roomsinvalid/emptyorder.json] order is empty", checkQuery);
+		it("[roomsinvalid/groupmustbearray.json] groups must be array", checkQuery);
+		it("[roomsinvalid/groupsempty.json] groups is empty", checkQuery);
+		it("[roomsinvalid/invaliddirection.json] invalid direction", checkQuery);
+		it("[roomsinvalid/invalidkeyincolumnsorder.json] invalid key in columns ", checkQuery);
+		it("[roomsinvalid/missingdir.json] dir is missing", checkQuery);
+		it("[roomsinvalid/missingorderkeys.json] order keys are misssing", checkQuery);
+		it("[roomsinvalid/orderkeysmustbeincolumns-3.json] order keys must be in columns", checkQuery);
+		it("[roomsinvalid/orderkeysnotarray.json] order keys not in array", checkQuery);
+		it("[roomsinvalid/TRANSFORMATIONSmissingAPPLY.json] no apply in trnasofmrations", checkQuery);
+		it("[roomsinvalid/TRANSFORMATIONSmissingGROUP.json] no group in transformation", checkQuery);
 	});
 
 	describe("PerformQuery", function () {

@@ -141,7 +141,7 @@ export default class InsightFacade implements IInsightFacade {
 			.then(async () => {
 				await fs.writeJson(this.path + "/" + id, JSON.stringify(dataset, null, jsonConst));
 			})
-			["catch"]((err) => {
+			.catch((err) => {
 				throw new InsightError(err);
 			});
 	}
@@ -169,7 +169,7 @@ export default class InsightFacade implements IInsightFacade {
 		if (!arrayofId.includes(id)) {
 			throw new NotFoundError("Id not found");
 		}
-		this.dataSets["delete"](id); // this was done by lint fix
+		this.dataSets.delete(id); // this was done by lint fix
 		await this.deletePersist(id);
 		return id;
 	}
@@ -181,7 +181,7 @@ export default class InsightFacade implements IInsightFacade {
 			.then(async () => {
 				await fs.remove(this.path + "/" + id);
 			})
-			["catch"]((err) => {
+			.catch((err) => {
 				throw new InsightError(err);
 			});
 	}
