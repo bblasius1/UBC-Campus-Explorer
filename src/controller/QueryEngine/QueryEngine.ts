@@ -221,7 +221,7 @@ export class QueryEngine {
 			const extractedRes = extractColumns(insightRes,this.columns);
 			finalResult = applySortDirectional(extractedRes, this.orderKeys, this.dir)
 		} else {
-			const temp:InsightResult[] = parseToInsightRes(Array.from(result), this.dataset_id, this.columns);
+			const temp:InsightResult[] = parseToInsightRes(Array.from(result), this.columns);
 			finalResult = applySort(temp, this.columns, this.order)
 		}
 		return finalResult;

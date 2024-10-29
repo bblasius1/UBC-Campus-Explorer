@@ -74,7 +74,7 @@ export function parseRooms(rooms: Dataset[]): Dataset[] {
     });
 }
 
-export function parseToInsightRes(data:  Dataset[], id : string, columns : string[]) : InsightResult[] {
+export function parseToInsightRes(data:  Dataset[], columns : string[]) : InsightResult[] {
     const temp : InsightResult[] = [];
     data.forEach((section: Dataset) => {
         const record: Record<string, string | number> = {};
