@@ -26,10 +26,10 @@ const Aggregations: Record<string, AggregationFunction> = {
 
 	// Calculate the average, rounded to two decimal places
 	AVG: (values: Decimal[]): number => {
-		const sum = new Decimal(0);
+		let sum = new Decimal(0);
 		values.forEach((val) => {
 			const dec = new Decimal(val);
-			sum.add(dec);
+			sum = Decimal.add(sum, dec);
 		});
 		return Number((sum.toNumber() / values.length).toFixed(DECIMAL_PLACE));
 	},
@@ -47,9 +47,8 @@ const Aggregations: Record<string, AggregationFunction> = {
 	},
 };
 
-export function groupByApply(data: Dataset[], applys: [string, string, string][], groups: string[]) : InsightResult[] {
+function extractKeys(data : Dataset[], groups : string[]) : Record<string, Dataset[]> {
 	const grouped: Record<string, Dataset[]> = {};
-
 	for (const item of data) {
 		const combinedKey = groups.map((key) => 
 			item.getField(key.split("_")[1])).join("_");
@@ -58,19 +57,25 @@ export function groupByApply(data: Dataset[], applys: [string, string, string][]
 		}
 		grouped[combinedKey].push(item);
 	}
+	return grouped;
+}
 
+export function groupByApply(data: Dataset[], applys: [string, string, string][], groups: string[]) : InsightResult[] {
+	const grouped: Record<string, Dataset[]> = extractKeys(data, groups);
 	const result: InsightResult[] = [];
-
-
 	// iterate through each group
-
 	for (const key of Object.keys(grouped)) {
 		const groupData = grouped[key];
 		const resultItem: Record<string, any> = {};
 		const groupValues = key.split("_");
 		// for each gorup
 		groups.forEach((group, idx) => {
-			resultItem[group] = groupValues[idx];
+			const toNum = Number(groupValues[idx])
+			if (toNum) {
+				resultItem[group] = toNum; //convert back to decimal if neededs
+			} else {
+				resultItem[group] = groupValues[idx];
+			}
 		});
 
 		// iterate through each rule
@@ -79,7 +84,6 @@ export function groupByApply(data: Dataset[], applys: [string, string, string][]
 			const field = rule[1];
 			const ruleName = rule[ruleNameIdx];
 			const fieldValues = groupData.map((item) => item.getField(field.split("_")[1]));
-
 			resultItem[ruleName] = Aggregations[ruleFunc](fieldValues);
 		}
 

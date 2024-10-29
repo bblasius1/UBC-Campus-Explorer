@@ -3,8 +3,8 @@ import { DatasetValue } from "../InsightFacade";
 import { Applier } from "./Applier";
 import { Dataset } from "../DatasetEngine";
 import { groupByApply } from "./Transformer";
-import {applyOptionsOrder, parseRooms, parseSections} from "./ValidateUtils";
-import { VALID_APPLY, MAX_RESULTS, VALID_SORT, VALID_MFIELDS, VALID_SFIELDS, SPLIT_LENGTH_KEY } from "./Constants";
+import {applySort, applySortDirectional, extractColumns, parseRooms, parseSections, parseToInsightRes} from "./ValidateUtils";
+import { VALID_APPLY, MAX_RESULTS, VALID_SORT, VALID_MFIELDS, VALID_SFIELDS, SPLIT_LENGTH_KEY ,MAX_KEYS} from "./Constants";
 
 export class QueryEngine {
 	private dataset_id: string;
@@ -17,7 +17,7 @@ export class QueryEngine {
 	private order = "";
 
 	private dir = "";
-	private orderKeys = [];
+	private orderKeys : string[] = [];
 
 	private applyrules: [string, string, string][] = [];
 
@@ -75,11 +75,11 @@ export class QueryEngine {
 	// refernece UI fails on key with _, but dont see hwo this cant be allowed
 	//
 	private validateTransformations(query: any) : void {
-		if (!query.GROUP) {
-			throw new InsightError("Transformations missing GROUP");
+		if (!query.GROUP || !query.APPLY) {
+			throw new InsightError("Transformations missing GROUP or APPLY");
 		}
-		if (!query.APPLY) {
-			throw new InsightError("Transformations missing APPLY");
+		if (Object.keys(query).length > MAX_KEYS) {
+			throw new InsightError("Transformations has extra keys");
 		}
 
 		this.validateAndfetchApplyKeys(query.APPLY);
@@ -150,6 +150,9 @@ export class QueryEngine {
 		}
 
 		this.applyrules.push([applyBodyKey, keyString, applykey]);
+		if (this.validColumns.includes(applykey)) {
+			throw new InsightError("Duplicate apply keys not allowed")
+		}
 		this.validColumns.push(applykey);
 	}
 
@@ -181,13 +184,16 @@ export class QueryEngine {
 
 		let result = new Set<Dataset>();
 
+
+
 		if (Object.keys(validQuery.WHERE).length === 0) {
 			result = new Set(parsedQuery);
-			if (result.size > MAX_RESULTS) {
+			const insightRes = this.completeAdditionalOptions(validQuery, result);
+			if (insightRes.length > MAX_RESULTS) {
 				throw new ResultTooLargeError();
 			}
+			return insightRes;
 		}
-
 		// maybe make applier async + callback
 		for (const sect of parsedQuery) {
 			const perfomedQuery = new Applier(sect, this);
@@ -201,31 +207,29 @@ export class QueryEngine {
 			}
 		}
 
+
 		const insightRes = this.completeAdditionalOptions(validQuery, result);
 	
+
 		return Promise.resolve(insightRes);
 	}
 
 	private completeAdditionalOptions(validQuery : any, result : Set<Dataset>) : InsightResult[] {
-		let insightRes : InsightResult[] = [];
-		if (this.groupIsPresent) {
-			const grouped = this.applyGroupby(validQuery.TRANSFORMATIONS, result); // group by specification, and apply
-			if (this.dir !== "") {
-				insightRes = this.applySortDirectional(grouped)
-			}
+		let finalResult : InsightResult[] = [];
+		if (validQuery.TRANSFORMATIONS) {
+			const insightRes = this.applyGroupby(validQuery.TRANSFORMATIONS, result); // group by specification, and apply
+			const extractedRes = extractColumns(insightRes,this.columns);
+			finalResult = applySortDirectional(extractedRes, this.orderKeys, this.dir)
 		} else {
-			insightRes = applyOptionsOrder(Array.from(result), this.order, this.columns);
+			const temp:InsightResult[] = parseToInsightRes(Array.from(result), this.dataset_id, this.columns);
+			finalResult = applySort(temp, this.columns, this.order)
 		}
-		return insightRes;
-	}
-
-	private applySortDirectional(grouped : InsightResult[]) : InsightResult[] {
-		return grouped;
+		return finalResult;
 	}
 
 	private applyGroupby(query: any, result: Set<Dataset>): InsightResult[] {
-		const groupedAverages = groupByApply(Array.from(result), this.applyrules, query.GROUP);
-		return groupedAverages;
+		const grouped = groupByApply(Array.from(result), this.applyrules, query.GROUP);
+		return grouped;
 	}
 	// repretitive iteration through sections... change later
 
@@ -238,6 +242,9 @@ export class QueryEngine {
 	private async getDatasetIdValidateColumns(options: any): Promise<void> {
 		if (!options.COLUMNS) {
 			throw new InsightError("no COLUMNS, is required");
+		}
+		if (Object.keys(options).length > MAX_KEYS) {
+			throw new InsightError("extra key in options")
 		}
 
 		const columns: string[] = options.COLUMNS;
@@ -296,11 +303,14 @@ export class QueryEngine {
 		}
 		// no need to check if a valid key, since all columns will be valid keys. if not in it, its invalid
 	}
+
+	
 	private validateTransformationsOrder(order : any) : void {
 		if (!order.dir || !order.keys) {
 			throw new InsightError("DIR or KEYS missing in ORDER");
 		}
-		if (!Array.isArray(order.keys) || order.keys.length === 0) {
+
+		if (!Array.isArray(order.keys) || order.keys.length === 0 || Object.keys(order).length > MAX_KEYS) {
 			throw new InsightError("KEYS should be non empty array");
 		}
 		for (const key of order.keys) {

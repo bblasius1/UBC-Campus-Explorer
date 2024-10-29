@@ -1,0 +1,253 @@
+{
+	"title": "doublecounts",
+	"input": {
+		"WHERE": {
+			"OR": [
+				{
+					"IS": {
+						"rooms_furniture": "*Tables*"
+					}
+				},
+				{
+					"GT": {
+						"rooms_seats": 300
+					}
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"numberCount",
+				"rooms_shortname",
+				"latCount"
+			],
+			"ORDER": {
+				"dir": "UP",
+				"keys": [
+					"numberCount",
+					"rooms_shortname"
+				]
+			}
+		},
+		"TRANSFORMATIONS": {
+			"GROUP": [
+				"rooms_shortname"
+			],
+			"APPLY": [
+				{
+					"numberCount": {
+						"COUNT": "rooms_number"
+					}
+				},
+				{
+					"latCount": {
+						"COUNT": "rooms_lat"
+					}
+				}
+			]
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"numberCount": 1,
+			"rooms_shortname": "CIRS",
+			"latCount": 1
+		},
+		{
+			"numberCount": 1,
+			"rooms_shortname": "EOSM",
+			"latCount": 1
+		},
+		{
+			"numberCount": 1,
+			"rooms_shortname": "FNH",
+			"latCount": 1
+		},
+		{
+			"numberCount": 1,
+			"rooms_shortname": "FRDM",
+			"latCount": 1
+		},
+		{
+			"numberCount": 1,
+			"rooms_shortname": "WESB",
+			"latCount": 1
+		},
+		{
+			"numberCount": 2,
+			"rooms_shortname": "AUDX",
+			"latCount": 1
+		},
+		{
+			"numberCount": 2,
+			"rooms_shortname": "BRKX",
+			"latCount": 1
+		},
+		{
+			"numberCount": 2,
+			"rooms_shortname": "ESB",
+			"latCount": 1
+		},
+		{
+			"numberCount": 2,
+			"rooms_shortname": "IONA",
+			"latCount": 1
+		},
+		{
+			"numberCount": 2,
+			"rooms_shortname": "OSBO",
+			"latCount": 1
+		},
+		{
+			"numberCount": 3,
+			"rooms_shortname": "ANSO",
+			"latCount": 1
+		},
+		{
+			"numberCount": 3,
+			"rooms_shortname": "BIOL",
+			"latCount": 1
+		},
+		{
+			"numberCount": 3,
+			"rooms_shortname": "CHBE",
+			"latCount": 1
+		},
+		{
+			"numberCount": 3,
+			"rooms_shortname": "FORW",
+			"latCount": 1
+		},
+		{
+			"numberCount": 3,
+			"rooms_shortname": "HENN",
+			"latCount": 1
+		},
+		{
+			"numberCount": 3,
+			"rooms_shortname": "LASR",
+			"latCount": 1
+		},
+		{
+			"numberCount": 3,
+			"rooms_shortname": "LSC",
+			"latCount": 1
+		},
+		{
+			"numberCount": 3,
+			"rooms_shortname": "MATH",
+			"latCount": 1
+		},
+		{
+			"numberCount": 3,
+			"rooms_shortname": "SOWK",
+			"latCount": 1
+		},
+		{
+			"numberCount": 3,
+			"rooms_shortname": "SRC",
+			"latCount": 1
+		},
+		{
+			"numberCount": 3,
+			"rooms_shortname": "UCLL",
+			"latCount": 1
+		},
+		{
+			"numberCount": 4,
+			"rooms_shortname": "HEBB",
+			"latCount": 1
+		},
+		{
+			"numberCount": 4,
+			"rooms_shortname": "LSK",
+			"latCount": 1
+		},
+		{
+			"numberCount": 5,
+			"rooms_shortname": "ALRD",
+			"latCount": 1
+		},
+		{
+			"numberCount": 5,
+			"rooms_shortname": "DMP",
+			"latCount": 1
+		},
+		{
+			"numberCount": 6,
+			"rooms_shortname": "CEME",
+			"latCount": 1
+		},
+		{
+			"numberCount": 6,
+			"rooms_shortname": "MCLD",
+			"latCount": 1
+		},
+		{
+			"numberCount": 6,
+			"rooms_shortname": "SPPH",
+			"latCount": 1
+		},
+		{
+			"numberCount": 7,
+			"rooms_shortname": "GEOG",
+			"latCount": 1
+		},
+		{
+			"numberCount": 7,
+			"rooms_shortname": "PCOH",
+			"latCount": 1
+		},
+		{
+			"numberCount": 8,
+			"rooms_shortname": "FSC",
+			"latCount": 1
+		},
+		{
+			"numberCount": 9,
+			"rooms_shortname": "ORCH",
+			"latCount": 1
+		},
+		{
+			"numberCount": 11,
+			"rooms_shortname": "PHRM",
+			"latCount": 1
+		},
+		{
+			"numberCount": 14,
+			"rooms_shortname": "WOOD",
+			"latCount": 1
+		},
+		{
+			"numberCount": 17,
+			"rooms_shortname": "IBLC",
+			"latCount": 1
+		},
+		{
+			"numberCount": 17,
+			"rooms_shortname": "MCML",
+			"latCount": 1
+		},
+		{
+			"numberCount": 21,
+			"rooms_shortname": "SCRF",
+			"latCount": 1
+		},
+		{
+			"numberCount": 22,
+			"rooms_shortname": "SWNG",
+			"latCount": 1
+		},
+		{
+			"numberCount": 28,
+			"rooms_shortname": "ANGU",
+			"latCount": 1
+		},
+		{
+			"numberCount": 34,
+			"rooms_shortname": "BUCH",
+			"latCount": 1
+		}
+	]
+}
