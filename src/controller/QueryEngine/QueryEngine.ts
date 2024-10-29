@@ -1,32 +1,10 @@
-import { InsightError, InsightResult, ResultTooLargeError } from "./IInsightFacade";
-import { DatasetValue } from "./InsightFacade";
+import { InsightError, InsightResult, ResultTooLargeError } from "../IInsightFacade";
+import { DatasetValue } from "../InsightFacade";
 import { Applier } from "./Applier";
-import { Section } from "./SectionEngine";
-import { Dataset } from "./DatasetEngine";
-import { Room } from "./RoomUtils";
-import { Triplet, groupByApply } from "./Transformer";
-
-const VALID_MFIELDS = ["avg", "pass", "fail", "audit", "year", "lat", "lon", "seats"];
-const VALID_SFIELDS = [
-	"dept",
-	"id",
-	"instructor",
-	"title",
-	"uuid",
-	"fullname",
-	"shortname",
-	"number",
-	"name",
-	"address",
-	"type",
-	"furniture",
-	"href",
-];
-const VALID_APPLY = ["MAX", "MIN", "AVG", "SUM", "COUNT"];
-
-const VALID_SORT = ["DOWN", "UP"];
-const MAX_RESULTS = 5000;
-const SPLIT_LENGTH_KEY = 2;
+import { Dataset } from "../DatasetEngine";
+import { groupByApply } from "./Transformer";
+import {applyOptionsOrder, parseRooms, parseSections} from "./ValidateUtils";
+import { VALID_APPLY, MAX_RESULTS, VALID_SORT, VALID_MFIELDS, VALID_SFIELDS, SPLIT_LENGTH_KEY } from "./Constants";
 
 export class QueryEngine {
 	private dataset_id: string;
@@ -41,7 +19,7 @@ export class QueryEngine {
 	private dir = "";
 	private orderKeys = [];
 
-	private applyrules: Triplet<string, string, string>[] = [];
+	private applyrules: [string, string, string][] = [];
 
 	// use persistent data instead? maybe yes
 	private DatasetInsight: Map<string, DatasetValue>;
@@ -129,7 +107,10 @@ export class QueryEngine {
 		if (!Array.isArray(query)) {
 			throw new InsightError("APPLY must be array");
 		}
-		if (query.length === 0) {return;}
+		if (query.length === 0) {
+			return;
+		}
+
 
 		for (const applyrule of query) {
 			// object is the applyrule, must not have underscore
@@ -168,7 +149,7 @@ export class QueryEngine {
 			this.validateKey(keyString, true, false);
 		}
 
-		this.applyrules.push({ first: applyBodyKey, second: keyString, third:  applykey});
+		this.applyrules.push([applyBodyKey, keyString, applykey]);
 		this.validColumns.push(applykey);
 	}
 
@@ -177,45 +158,11 @@ export class QueryEngine {
 		const selectedDataset: Dataset[] = dataset?.getDataset() as Dataset[];
 		try {
 			selectedDataset[0].getField("uuid");
-			return this.parseSections(selectedDataset);
+			return parseSections(selectedDataset);
 			// horrible
 		} catch (e) {
-			return this.parseRooms(selectedDataset);
+			return parseRooms(selectedDataset);
 		}
-	}
-
-	private parseRooms(rooms: Dataset[]): Dataset[] {
-		return rooms.map((room: any) => {
-			return new Room(
-				room.fullname,
-				room.shortname,
-				room.number,
-				room.name,
-				room.address,
-				room.lat,
-				room.lon,
-				room.seats,
-				room.type,
-				room.furniture,
-				room.href
-			);
-		});
-	}
-	private parseSections(sections: Dataset[]): Dataset[] {
-		return sections.map((section: any) => {
-			return new Section(
-				section.Title,
-				String(section.id),
-				section.Professor,
-				section.Audit,
-				Number(section.Year),
-				section.Course,
-				section.Pass,
-				section.Fail,
-				section.Avg,
-				section.Subject
-			);
-		});
 	}
 
 	public async completeQuery(query: any): Promise<InsightResult[]> {
@@ -254,18 +201,22 @@ export class QueryEngine {
 			}
 		}
 
+		const insightRes = this.completeAdditionalOptions(validQuery, result);
+	
+		return Promise.resolve(insightRes);
+	}
+
+	private completeAdditionalOptions(validQuery : any, result : Set<Dataset>) : InsightResult[] {
 		let insightRes : InsightResult[] = [];
 		if (this.groupIsPresent) {
-			let grouped = this.applyGroupby(validQuery.TRANSFORMATIONS, result); // group by specification, and apply
-			
+			const grouped = this.applyGroupby(validQuery.TRANSFORMATIONS, result); // group by specification, and apply
 			if (this.dir !== "") {
 				insightRes = this.applySortDirectional(grouped)
 			}
 		} else {
-			insightRes = this.applyOptionsOrder(Array.from(result));
+			insightRes = applyOptionsOrder(Array.from(result), this.order, this.columns);
 		}
-
-		return Promise.resolve(insightRes);
+		return insightRes;
 	}
 
 	private applySortDirectional(grouped : InsightResult[]) : InsightResult[] {
@@ -277,41 +228,6 @@ export class QueryEngine {
 		return groupedAverages;
 	}
 	// repretitive iteration through sections... change later
-	private applyOptionsOrder(sections: Dataset[]): InsightResult[] {
-		// InsightResult[] is an list with {skey : string} or {mkey : number}
-		const temp: InsightResult[] = [];
-
-		sections.forEach((section: Dataset) => {
-			const record: Record<string, string | number> = {};
-
-			for (const key of this.columns) {
-				// difference betwen of vs in
-				const stringKey: string = key.valueOf();
-				const field = key.split("_")[1];
-				record[stringKey] = section.getField(field);
-			}
-			temp.push(record);
-		});
-
-		if (this.order !== "") {
-			temp.sort((sect1: InsightResult, sect2: InsightResult) => {
-				const val1 = sect1[this.order];
-				const val2 = sect2[this.order];
-				if (typeof val1 === "number" && typeof val2 === "number") {
-					return Number(val1) - Number(val2);
-				}
-
-				if (typeof val1 === "string" && typeof val2 === "string") {
-					// const removeSpace1 = val1.replace(/ /g,'');
-					// const removeSpace2 = val2.replace(/ /g,'');
-					return val1.localeCompare(val2, undefined, { ignorePunctuation: true });
-				}
-				// no need to handle other case or throw error, because we have validated
-				return 0;
-			});
-		}
-		return temp;
-	}
 
 	// get the valid dataset id needed
 	// sets the dataset id for this query
@@ -381,11 +297,8 @@ export class QueryEngine {
 		// no need to check if a valid key, since all columns will be valid keys. if not in it, its invalid
 	}
 	private validateTransformationsOrder(order : any) : void {
-		if (!order.dir) {
-			throw new InsightError("DIR missing in ORDER");
-		}
-		if (!order.keys) {
-			throw new InsightError("KEYS missing in ORDER");
+		if (!order.dir || !order.keys) {
+			throw new InsightError("DIR or KEYS missing in ORDER");
 		}
 		if (!Array.isArray(order.keys) || order.keys.length === 0) {
 			throw new InsightError("KEYS should be non empty array");
@@ -396,11 +309,7 @@ export class QueryEngine {
 			}
 			if (this.groupIsPresent) {
 				if (!(this.validColumns.includes(key))) {
-					console.log(key)
-					throw new InsightError(
-						"if TRANSFORMATIONS present, all COLUMN keys must be from GROUP or APPLY, hence ORDER may not contain: " +
-							key
-					);
+					throw new InsightError("if TRANSFORMATIONS present, all COLUMN keys must be from GROUP or APPLY " + key);
 				}
 			}
 		}

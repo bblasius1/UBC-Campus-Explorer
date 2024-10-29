@@ -1,6 +1,6 @@
-import { InsightError } from "./IInsightFacade";
+import { InsightError } from "../IInsightFacade";
 import { QueryEngine } from "./QueryEngine";
-import { Dataset } from "./DatasetEngine";
+import { Dataset } from "../DatasetEngine";
 
 export class Applier {
 	public data: Dataset;

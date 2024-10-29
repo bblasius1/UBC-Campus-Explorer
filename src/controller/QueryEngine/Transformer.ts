@@ -1,6 +1,7 @@
-import { Dataset } from "./DatasetEngine";
+import { Dataset } from "../DatasetEngine";
 import Decimal from "decimal.js";
-import { InsightResult } from "./IInsightFacade";
+import { InsightResult } from "../IInsightFacade";
+import { DECIMAL_PLACE } from "./Constants";
 
 export interface Triplet<T, U, K> {
 	first: T;
@@ -11,7 +12,7 @@ export type Aggregator<Dataset> = (values: Dataset[]) => number;
 
 type AggregationFunction = (values: any[]) => number;
 
-const decimalPlace = 2;
+const ruleNameIdx = 2;
 const Aggregations: Record<string, AggregationFunction> = {
 	// Find the maximum value
 	MAX: (values: number[]): number => {
@@ -30,13 +31,13 @@ const Aggregations: Record<string, AggregationFunction> = {
 			const dec = new Decimal(val);
 			sum.add(dec);
 		});
-		return Number((sum.toNumber() / values.length).toFixed(decimalPlace));
+		return Number((sum.toNumber() / values.length).toFixed(DECIMAL_PLACE));
 	},
 
 	// Calculate the sum, rounded to two decimal places
 	SUM: (values: number[]): number => {
 		const sum = values.reduce((acc, val) => acc + val, 0);
-		return Number(sum.toFixed(decimalPlace));
+		return Number(sum.toFixed(DECIMAL_PLACE));
 	},
 
 	// Count the number of unique occurrences
@@ -46,7 +47,7 @@ const Aggregations: Record<string, AggregationFunction> = {
 	},
 };
 
-export function groupByApply(data: Dataset[], applyRules: Triplet<string, string, string>[], groups: string[]) : InsightResult[] {
+export function groupByApply(data: Dataset[], applys: [string, string, string][], groups: string[]) : InsightResult[] {
 	const grouped: Record<string, Dataset[]> = {};
 
 	for (const item of data) {
@@ -73,10 +74,10 @@ export function groupByApply(data: Dataset[], applyRules: Triplet<string, string
 		});
 
 		// iterate through each rule
-		for (const rule of applyRules) {
-			const ruleFunc = rule.first;
-			const field = rule.second;
-			const ruleName = rule.third;
+		for (const rule of applys) {
+			const ruleFunc = rule[0];
+			const field = rule[1];
+			const ruleName = rule[ruleNameIdx];
 			const fieldValues = groupData.map((item) => item.getField(field.split("_")[1]));
 
 			resultItem[ruleName] = Aggregations[ruleFunc](fieldValues);
