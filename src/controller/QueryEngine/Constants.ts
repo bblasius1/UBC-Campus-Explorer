@@ -20,3 +20,5 @@ export const VALID_SORT = ["DOWN", "UP"];
 export const MAX_RESULTS = 5000;
 export const SPLIT_LENGTH_KEY = 2;
 export const DECIMAL_PLACE = 2;
+
+export const MAX_KEYS = 2;

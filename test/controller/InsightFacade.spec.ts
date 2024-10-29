@@ -871,6 +871,12 @@ describe("InsightFacade", function () {
 			if (errorExpected) {
 				expect.fail("performQuery resolved when it should have rejected with ${expected}");
 			}
+			// result.forEach((value:InsightResult) => {
+			// 	console.log(value.avgseats);
+			// })
+			// expected.forEach((value:InsightResult) => {
+			// 	console.log(value.avgseats);
+			// })
 			return expect(result).to.have.deep.members(expected);
 		}
 
@@ -879,7 +885,10 @@ describe("InsightFacade", function () {
 
 			// Add the datasets to InsightFacade once.
 			// Will *fail* if there is a problem reading ANY dataset.
-			const loadDatasetPromises: Promise<string[]>[] = [facade.addDataset("rooms", campus, InsightDatasetKind.Rooms)];
+			const loadDatasetPromises: Promise<string[]>[] = [
+				facade.addDataset("rooms", campus, InsightDatasetKind.Rooms),
+				facade.addDataset("sections", sections, InsightDatasetKind.Sections),
+			];
 
 			try {
 				await Promise.all(loadDatasetPromises);
@@ -893,9 +902,15 @@ describe("InsightFacade", function () {
 		});
 
 		it("[roomsvalid/gTISwildcardwitheverything.json] gt wildcard and apply, group valid", checkQuery);
-		// it("[roomsvalid/emptyapply.json] empty apply ", checkQuery);
+		it("[roomsvalid/emptyapply.json] empty apply ", checkQuery);
 		it("[roomsvalid/notransformationsvalid.json] no transformations should be valid", checkQuery);
-		// it("[roomsvalid/fourapplydoublegroup.json] four apply functions grouped by two", checkQuery);
+		it("[roomsvalid/fourapplydoublegroup.json] four apply functions grouped by two", checkQuery);
+		it("[roomsvalid/sumdoubleorderkey.json] double order keys and sum", checkQuery);
+		it("[roomsvalid/doublecounts.json] double counts with string and numbers", checkQuery);
+		it("[roomsvalid/fourkeysavg.json]using average with four keys", checkQuery);
+		it("[roomsvalid/downmultikey.json] down with multiple keys", checkQuery);
+		it("[roomsvalid/noordering.json] using sections dataset, no order keys", checkQuery);
+		it("[roomsvalid/normalordering.json] single ordering key no direction", checkQuery);
 
 		// INVALID
 		it("[roomsinvalid/ORDERkeysmustbeinCOLUMNS.json]order keys must be in columns", checkQuery);
@@ -912,6 +927,17 @@ describe("InsightFacade", function () {
 		it("[roomsinvalid/orderkeysnotarray.json] order keys not in array", checkQuery);
 		it("[roomsinvalid/TRANSFORMATIONSmissingAPPLY.json] no apply in trnasofmrations", checkQuery);
 		it("[roomsinvalid/TRANSFORMATIONSmissingGROUP.json] no group in transformation", checkQuery);
+		it("[roomsinvalid/invalidkeytypesum.json] invalid key type", checkQuery);
+		it("[roomsinvalid/maxwithstring.json] invalid key type for max", checkQuery);
+		it("[roomsinvalid/minwithstring.json] invalid key type for min", checkQuery);
+		it("[roomsinvalid/sumwithstring.json] invalid key type for sum", checkQuery);
+		it("[roomsinvalid/avgwithstring.json] invalid key type for avg", checkQuery);
+		it("[roomsinvalid/roomsandsections.json] referencing rooms and sections", checkQuery);
+
+		it("[invalid/extraOrderKey.json] too many keys in order", checkQuery);
+		it("[invalid/duplicateApplyKey.json] duplicate keys in apply", checkQuery);
+		it("[invalid/extraTransformationKey.json]order keys must be in columns", checkQuery);
+		it("[invalid/invalidOptionsKey.json]order keys must be in columns", checkQuery);
 	});
 
 	describe("PerformQuery", function () {
