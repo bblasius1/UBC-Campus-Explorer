@@ -3,16 +3,8 @@ import { InsightResult } from "../IInsightFacade";
 import { Room } from "../RoomUtils";
 import { Section } from "../SectionEngine";
 
-export function applySort(grouped : InsightResult[],displayColumns : string[], order : string) : InsightResult[] {
-    const temp: InsightResult[] = [];
-    grouped.forEach((section: InsightResult) => {
-        const record: InsightResult = {};
-        for (const key of displayColumns) {
-            // difference betwen of vs in
-            record[key] = section[key];
-        }
-        temp.push(record);
-    });
+export function applySort(grouped : InsightResult[], order : string) : InsightResult[] {
+    const temp: InsightResult[] = grouped;
     temp.sort((sect1: InsightResult, sect2: InsightResult) => {
         const val1 = sect1[order];
         const val2 = sect2[order];
@@ -34,6 +26,7 @@ export function extractColumns(insighresult : InsightResult[], columns : string[
     });
     return temp;
 }
+
 export function applySortDirectional(temp : InsightResult[], keys : string[], dir : string) : InsightResult[] {
     if (keys.length !== 0) {
         temp.sort((sect1: InsightResult, sect2: InsightResult) => {
@@ -42,7 +35,7 @@ export function applySortDirectional(temp : InsightResult[], keys : string[], di
             let i = 1;
             while (val1 === val2 && i < keys.length) {
                 val1 = sect1[keys[i]];
-                val2 = sect1[keys[i]];
+                val2 = sect2[keys[i]];
                 i++;
             }
     

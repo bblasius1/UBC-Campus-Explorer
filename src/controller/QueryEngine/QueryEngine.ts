@@ -219,10 +219,27 @@ export class QueryEngine {
 		if (validQuery.TRANSFORMATIONS) {
 			const insightRes = this.applyGroupby(validQuery.TRANSFORMATIONS, result); // group by specification, and apply
 			const extractedRes = extractColumns(insightRes,this.columns);
-			finalResult = applySortDirectional(extractedRes, this.orderKeys, this.dir)
+			if (this.order === "" && this.orderKeys.length > 0) {
+				finalResult = applySortDirectional(extractedRes, this.orderKeys, this.dir)
+			} else {
+				if (this.order !== "") {
+					finalResult = applySort(extractedRes, this.order)
+				} else {
+					finalResult = extractedRes;
+				}
+			}
 		} else {
 			const temp:InsightResult[] = parseToInsightRes(Array.from(result), this.columns);
-			finalResult = applySort(temp, this.columns, this.order)
+			const extractedRes = extractColumns(temp,this.columns);
+			if (this.order === "" && this.orderKeys.length > 0) {
+				finalResult = applySortDirectional(extractedRes, this.orderKeys, this.dir)
+			} else {
+				if (this.order !== "") {
+					finalResult = applySort(extractedRes, this.order)
+				} else {
+					finalResult = extractedRes;
+				}			
+			}
 		}
 		return finalResult;
 	}
