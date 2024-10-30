@@ -1,0 +1,1495 @@
+{
+	"title": "lotsofgroup",
+	"input": {
+		"WHERE": {},
+		"OPTIONS": {
+			"COLUMNS": [
+				"rooms_shortname",
+				"maxSeats"
+			],
+			"ORDER": {
+				"dir": "DOWN",
+				"keys": [
+					"maxSeats",
+					"rooms_shortname"
+				]
+			}
+		},
+		"TRANSFORMATIONS": {
+			"GROUP": [
+				"rooms_href",
+				"rooms_shortname",
+				"rooms_fullname",
+				"rooms_furniture",
+				"rooms_type",
+				"rooms_address"
+			],
+			"APPLY": [
+				{
+					"maxSeats": {
+						"AVG": "rooms_lon"
+					}
+				}
+			]
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"rooms_shortname": "LSC",
+			"maxSeats": -123.24
+		},
+		{
+			"rooms_shortname": "LSC",
+			"maxSeats": -123.24
+		},
+		{
+			"rooms_shortname": "LSC",
+			"maxSeats": -123.24
+		},
+		{
+			"rooms_shortname": "PHRM",
+			"maxSeats": -123.24
+		},
+		{
+			"rooms_shortname": "PHRM",
+			"maxSeats": -123.24
+		},
+		{
+			"rooms_shortname": "PHRM",
+			"maxSeats": -123.24
+		},
+		{
+			"rooms_shortname": "PHRM",
+			"maxSeats": -123.24
+		},
+		{
+			"rooms_shortname": "PHRM",
+			"maxSeats": -123.24
+		},
+		{
+			"rooms_shortname": "PHRM",
+			"maxSeats": -123.24
+		},
+		{
+			"rooms_shortname": "PHRM",
+			"maxSeats": -123.24
+		},
+		{
+			"rooms_shortname": "PHRM",
+			"maxSeats": -123.24
+		},
+		{
+			"rooms_shortname": "PHRM",
+			"maxSeats": -123.24
+		},
+		{
+			"rooms_shortname": "PHRM",
+			"maxSeats": -123.24
+		},
+		{
+			"rooms_shortname": "PHRM",
+			"maxSeats": -123.24
+		},
+		{
+			"rooms_shortname": "OSBO",
+			"maxSeats": -123.24
+		},
+		{
+			"rooms_shortname": "OSBO",
+			"maxSeats": -123.24
+		},
+		{
+			"rooms_shortname": "OSBO",
+			"maxSeats": -123.24
+		},
+		{
+			"rooms_shortname": "ALRD",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ALRD",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ALRD",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ALRD",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ALRD",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "AERL",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BIOL",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BIOL",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BIOL",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BIOL",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BRKX",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BRKX",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "CIRS",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "CHBE",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "CHBE",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "CHBE",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "CHEM",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "CHEM",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "CHEM",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "CHEM",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "CHEM",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "CHEM",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "CEME",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "CEME",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "CEME",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "CEME",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "CEME",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "CEME",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "EOSM",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ESB",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ESB",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ESB",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "FNH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "FNH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "FNH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "FNH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "FNH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "FNH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "FSC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "FSC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "FSC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "FSC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "FSC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "FSC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "FSC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "FSC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "FSC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "FSC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "FORW",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "FORW",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "FORW",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "FRDM",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "HEBB",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "HEBB",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "HEBB",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "HEBB",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "HENN",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "HENN",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "HENN",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "HENN",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "HENN",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "HENN",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "DMP",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "DMP",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "DMP",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "DMP",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "DMP",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "IONA",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "IONA",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MCLD",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MCLD",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MCLD",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MCLD",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MCLD",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MCLD",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MATX",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SPPH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SPPH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SPPH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SPPH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SPPH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SPPH",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SRC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SRC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SRC",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MGYM",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "MGYM",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "WESB",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "WESB",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": -123.25
+		},
+		{
+			"rooms_shortname": "ANSO",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "ANSO",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "ANSO",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "ANSO",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "AUDX",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "AUDX",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "LASR",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "LASR",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "LASR",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "LASR",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "LASR",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "LASR",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "GEOG",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "GEOG",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "GEOG",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "GEOG",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "GEOG",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "GEOG",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "GEOG",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "GEOG",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "SOWK",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "SOWK",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "SOWK",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "SOWK",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "SOWK",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "SOWK",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "SOWK",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "LSK",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "LSK",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "LSK",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "LSK",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "MATH",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "MATH",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "MATH",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "MATH",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "MATH",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "MATH",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "MATH",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "MATH",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "PCOH",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "PCOH",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "PCOH",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "PCOH",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "PCOH",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "PCOH",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "PCOH",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "PCOH",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "UCLL",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "UCLL",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "UCLL",
+			"maxSeats": -123.26
+		},
+		{
+			"rooms_shortname": "UCLL",
+			"maxSeats": -123.26
+		}
+	]
+}
