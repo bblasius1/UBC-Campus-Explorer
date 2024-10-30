@@ -1,0 +1,159 @@
+{
+	"title": "maxlowercase",
+	"input": {
+		"WHERE": {
+			"OR": [
+				{
+					"IS": {
+						"rooms_furniture": "*Tables*"
+					}
+				},
+				{
+					"GT": {
+						"rooms_seats": 300
+					}
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"minSeats"
+			]
+		},
+		"TRANSFORMATIONS": {
+			"GROUP": [
+				"rooms_shortname"
+			],
+			"APPLY": [
+				{
+					"minSeats": {
+						"MIN": "rooms_lat"
+					}
+				}
+			]
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"minSeats": 49.2699
+		},
+		{
+			"minSeats": 49.26958
+		},
+		{
+			"minSeats": 49.2666
+		},
+		{
+			"minSeats": 49.26479
+		},
+		{
+			"minSeats": 49.26862
+		},
+		{
+			"minSeats": 49.26826
+		},
+		{
+			"minSeats": 49.26207
+		},
+		{
+			"minSeats": 49.26228
+		},
+		{
+			"minSeats": 49.26273
+		},
+		{
+			"minSeats": 49.26228
+		},
+		{
+			"minSeats": 49.26274
+		},
+		{
+			"minSeats": 49.26414
+		},
+		{
+			"minSeats": 49.26044
+		},
+		{
+			"minSeats": 49.26176
+		},
+		{
+			"minSeats": 49.26767
+		},
+		{
+			"minSeats": 49.26541
+		},
+		{
+			"minSeats": 49.26605
+		},
+		{
+			"minSeats": 49.2661
+		},
+		{
+			"minSeats": 49.26627
+		},
+		{
+			"minSeats": 49.26486
+		},
+		{
+			"minSeats": 49.26125
+		},
+		{
+			"minSeats": 49.27106
+		},
+		{
+			"minSeats": 49.26766
+		},
+		{
+			"minSeats": 49.2643
+		},
+		{
+			"minSeats": 49.26545
+		},
+		{
+			"minSeats": 49.26236
+		},
+		{
+			"minSeats": 49.26176
+		},
+		{
+			"minSeats": 49.26114
+		},
+		{
+			"minSeats": 49.266463
+		},
+		{
+			"minSeats": 49.26398
+		},
+		{
+			"minSeats": 49.26048
+		},
+		{
+			"minSeats": 49.26229
+		},
+		{
+			"minSeats": 49.264
+		},
+		{
+			"minSeats": 49.26047
+		},
+		{
+			"minSeats": 49.2642
+		},
+		{
+			"minSeats": 49.2683
+		},
+		{
+			"minSeats": 49.26867
+		},
+		{
+			"minSeats": 49.26517
+		},
+		{
+			"minSeats": 49.26293
+		},
+		{
+			"minSeats": 49.26478
+		}
+	]
+}

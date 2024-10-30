@@ -871,8 +871,6 @@ describe("InsightFacade", function () {
 			if (errorExpected) {
 				expect.fail("performQuery resolved when it should have rejected with ${expected}");
 			}
-			// console.log(result);
-			// console.log(expected);
 			expect(result).to.deep.equal(expected);
 		}
 		before(async function () {
@@ -904,6 +902,7 @@ describe("InsightFacade", function () {
 		it("[roomsvalid/fourkeysavg.json]using average with four keys", checkQuery);
 		it("[roomsvalid/downmultikey.json] down with multiple keys", checkQuery);
 		it("[roomsvalid/normalordering.json] single ordering key no direction", checkQuery);
+		it("[roomsvalid/lotsofkeys.json] many grouping", checkQuery);
 
 		// INVALID
 		it("[roomsinvalid/ORDERkeysmustbeinCOLUMNS.json]order keys must be in columns", checkQuery);
@@ -934,6 +933,8 @@ describe("InsightFacade", function () {
 		it("[invalid/duplicateApplyKey.json] duplicate keys in apply", checkQuery);
 		it("[invalid/extraTransformationKey.json] order keys must be in columns", checkQuery);
 		it("[invalid/invalidOptionsKey.json] order keys must be xd columns", checkQuery);
+		it("[roomsinvalid/underscorebad.json] nbad underscore", checkQuery);
+		it("[roomsinvalid/badgroup.json] nbad underscore", checkQuery);
 	});
 
 	describe("PerformQuery", function () {
@@ -1018,6 +1019,7 @@ describe("InsightFacade", function () {
 		it("[invalid/mult_db.json] Too much results", checkQuery);
 		it("[roomsvalid/noordering.json] using sections dataset, no order keys", checkQuery);
 		it("[roomsvalid/fourapplydoublegroup.json] four apply functions grouped by two", checkQuery);
+		it("[roomsvalid/minuse.json] minimum", checkQuery);
 
 		it("[invalid/ne_db_name.json] Dataset name does not exist", checkQuery);
 

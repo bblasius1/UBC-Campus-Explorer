@@ -1,0 +1,1861 @@
+{
+	"title": "lotsofkeys",
+	"input": {
+		"WHERE": {},
+		"OPTIONS": {
+			"COLUMNS": [
+				"rooms_shortname",
+				"maxSeats",
+				"rooms_fullname"
+			],
+			"ORDER": {
+				"dir": "DOWN",
+				"keys": [
+					"maxSeats",
+					"rooms_shortname",
+					"rooms_fullname"
+				]
+			}
+		},
+		"TRANSFORMATIONS": {
+			"GROUP": [
+				"rooms_href",
+				"rooms_shortname",
+				"rooms_fullname",
+				"rooms_furniture",
+				"rooms_type",
+				"rooms_address"
+			],
+			"APPLY": [
+				{
+					"maxSeats": {
+						"AVG": "rooms_lat"
+					}
+				}
+			]
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"rooms_shortname": "WESB",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Wesbrook"
+		},
+		{
+			"rooms_shortname": "WESB",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Wesbrook"
+		},
+		{
+			"rooms_shortname": "UCLL",
+			"maxSeats": 49.27,
+			"rooms_fullname": "The Leon and Thea Koerner University Centre"
+		},
+		{
+			"rooms_shortname": "UCLL",
+			"maxSeats": 49.27,
+			"rooms_fullname": "The Leon and Thea Koerner University Centre"
+		},
+		{
+			"rooms_shortname": "UCLL",
+			"maxSeats": 49.27,
+			"rooms_fullname": "The Leon and Thea Koerner University Centre"
+		},
+		{
+			"rooms_shortname": "UCLL",
+			"maxSeats": 49.27,
+			"rooms_fullname": "The Leon and Thea Koerner University Centre"
+		},
+		{
+			"rooms_shortname": "SRC",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Student Recreation Centre"
+		},
+		{
+			"rooms_shortname": "SRC",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Student Recreation Centre"
+		},
+		{
+			"rooms_shortname": "SRC",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Student Recreation Centre"
+		},
+		{
+			"rooms_shortname": "MGYM",
+			"maxSeats": 49.27,
+			"rooms_fullname": "War Memorial Gymnasium"
+		},
+		{
+			"rooms_shortname": "MGYM",
+			"maxSeats": 49.27,
+			"rooms_fullname": "War Memorial Gymnasium"
+		},
+		{
+			"rooms_shortname": "MATX",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Mathematics Annex"
+		},
+		{
+			"rooms_shortname": "MATH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Mathematics"
+		},
+		{
+			"rooms_shortname": "MATH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Mathematics"
+		},
+		{
+			"rooms_shortname": "MATH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Mathematics"
+		},
+		{
+			"rooms_shortname": "MATH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Mathematics"
+		},
+		{
+			"rooms_shortname": "MATH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Mathematics"
+		},
+		{
+			"rooms_shortname": "MATH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Mathematics"
+		},
+		{
+			"rooms_shortname": "MATH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Mathematics"
+		},
+		{
+			"rooms_shortname": "MATH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Mathematics"
+		},
+		{
+			"rooms_shortname": "LSK",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Leonard S. Klinck (also known as CSCI)"
+		},
+		{
+			"rooms_shortname": "LSK",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Leonard S. Klinck (also known as CSCI)"
+		},
+		{
+			"rooms_shortname": "LSK",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Leonard S. Klinck (also known as CSCI)"
+		},
+		{
+			"rooms_shortname": "LSK",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Leonard S. Klinck (also known as CSCI)"
+		},
+		{
+			"rooms_shortname": "LASR",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Frederic Lasserre"
+		},
+		{
+			"rooms_shortname": "LASR",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Frederic Lasserre"
+		},
+		{
+			"rooms_shortname": "LASR",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Frederic Lasserre"
+		},
+		{
+			"rooms_shortname": "LASR",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Frederic Lasserre"
+		},
+		{
+			"rooms_shortname": "LASR",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Frederic Lasserre"
+		},
+		{
+			"rooms_shortname": "LASR",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Frederic Lasserre"
+		},
+		{
+			"rooms_shortname": "IONA",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Iona Building"
+		},
+		{
+			"rooms_shortname": "IONA",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Iona Building"
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Irving K Barber Learning Centre"
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Irving K Barber Learning Centre"
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Irving K Barber Learning Centre"
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Irving K Barber Learning Centre"
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Irving K Barber Learning Centre"
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Irving K Barber Learning Centre"
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Irving K Barber Learning Centre"
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Irving K Barber Learning Centre"
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Irving K Barber Learning Centre"
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Irving K Barber Learning Centre"
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Irving K Barber Learning Centre"
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Irving K Barber Learning Centre"
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Irving K Barber Learning Centre"
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Irving K Barber Learning Centre"
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Irving K Barber Learning Centre"
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Irving K Barber Learning Centre"
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Irving K Barber Learning Centre"
+		},
+		{
+			"rooms_shortname": "IBLC",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Irving K Barber Learning Centre"
+		},
+		{
+			"rooms_shortname": "HENN",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Hennings"
+		},
+		{
+			"rooms_shortname": "HENN",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Hennings"
+		},
+		{
+			"rooms_shortname": "HENN",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Hennings"
+		},
+		{
+			"rooms_shortname": "HENN",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Hennings"
+		},
+		{
+			"rooms_shortname": "HENN",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Hennings"
+		},
+		{
+			"rooms_shortname": "HENN",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Hennings"
+		},
+		{
+			"rooms_shortname": "HEBB",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Hebb"
+		},
+		{
+			"rooms_shortname": "HEBB",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Hebb"
+		},
+		{
+			"rooms_shortname": "HEBB",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Hebb"
+		},
+		{
+			"rooms_shortname": "HEBB",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Hebb"
+		},
+		{
+			"rooms_shortname": "GEOG",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Geography"
+		},
+		{
+			"rooms_shortname": "GEOG",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Geography"
+		},
+		{
+			"rooms_shortname": "GEOG",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Geography"
+		},
+		{
+			"rooms_shortname": "GEOG",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Geography"
+		},
+		{
+			"rooms_shortname": "GEOG",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Geography"
+		},
+		{
+			"rooms_shortname": "GEOG",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Geography"
+		},
+		{
+			"rooms_shortname": "GEOG",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Geography"
+		},
+		{
+			"rooms_shortname": "GEOG",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Geography"
+		},
+		{
+			"rooms_shortname": "FRDM",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Friedman Building"
+		},
+		{
+			"rooms_shortname": "CHEM",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Chemistry"
+		},
+		{
+			"rooms_shortname": "CHEM",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Chemistry"
+		},
+		{
+			"rooms_shortname": "CHEM",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Chemistry"
+		},
+		{
+			"rooms_shortname": "CHEM",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Chemistry"
+		},
+		{
+			"rooms_shortname": "CHEM",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Chemistry"
+		},
+		{
+			"rooms_shortname": "CHEM",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Chemistry"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BUCH",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Buchanan"
+		},
+		{
+			"rooms_shortname": "BRKX",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Brock Hall Annex"
+		},
+		{
+			"rooms_shortname": "BRKX",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Brock Hall Annex"
+		},
+		{
+			"rooms_shortname": "AUDX",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Auditorium Annex"
+		},
+		{
+			"rooms_shortname": "AUDX",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Auditorium Annex"
+		},
+		{
+			"rooms_shortname": "ANSO",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Anthropology and Sociology"
+		},
+		{
+			"rooms_shortname": "ANSO",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Anthropology and Sociology"
+		},
+		{
+			"rooms_shortname": "ANSO",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Anthropology and Sociology"
+		},
+		{
+			"rooms_shortname": "ANSO",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Anthropology and Sociology"
+		},
+		{
+			"rooms_shortname": "ALRD",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Allard Hall (LAW)"
+		},
+		{
+			"rooms_shortname": "ALRD",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Allard Hall (LAW)"
+		},
+		{
+			"rooms_shortname": "ALRD",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Allard Hall (LAW)"
+		},
+		{
+			"rooms_shortname": "ALRD",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Allard Hall (LAW)"
+		},
+		{
+			"rooms_shortname": "ALRD",
+			"maxSeats": 49.27,
+			"rooms_fullname": "Allard Hall (LAW)"
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Woodward (Instructional Resources Centre-IRC)"
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Woodward (Instructional Resources Centre-IRC)"
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Woodward (Instructional Resources Centre-IRC)"
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Woodward (Instructional Resources Centre-IRC)"
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Woodward (Instructional Resources Centre-IRC)"
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Woodward (Instructional Resources Centre-IRC)"
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Woodward (Instructional Resources Centre-IRC)"
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Woodward (Instructional Resources Centre-IRC)"
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Woodward (Instructional Resources Centre-IRC)"
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Woodward (Instructional Resources Centre-IRC)"
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Woodward (Instructional Resources Centre-IRC)"
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Woodward (Instructional Resources Centre-IRC)"
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Woodward (Instructional Resources Centre-IRC)"
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Woodward (Instructional Resources Centre-IRC)"
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Woodward (Instructional Resources Centre-IRC)"
+		},
+		{
+			"rooms_shortname": "WOOD",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Woodward (Instructional Resources Centre-IRC)"
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": 49.26,
+			"rooms_fullname": "West Mall Swing Space"
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": 49.26,
+			"rooms_fullname": "West Mall Swing Space"
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": 49.26,
+			"rooms_fullname": "West Mall Swing Space"
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": 49.26,
+			"rooms_fullname": "West Mall Swing Space"
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": 49.26,
+			"rooms_fullname": "West Mall Swing Space"
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": 49.26,
+			"rooms_fullname": "West Mall Swing Space"
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": 49.26,
+			"rooms_fullname": "West Mall Swing Space"
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": 49.26,
+			"rooms_fullname": "West Mall Swing Space"
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": 49.26,
+			"rooms_fullname": "West Mall Swing Space"
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": 49.26,
+			"rooms_fullname": "West Mall Swing Space"
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": 49.26,
+			"rooms_fullname": "West Mall Swing Space"
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": 49.26,
+			"rooms_fullname": "West Mall Swing Space"
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": 49.26,
+			"rooms_fullname": "West Mall Swing Space"
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": 49.26,
+			"rooms_fullname": "West Mall Swing Space"
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": 49.26,
+			"rooms_fullname": "West Mall Swing Space"
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": 49.26,
+			"rooms_fullname": "West Mall Swing Space"
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": 49.26,
+			"rooms_fullname": "West Mall Swing Space"
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": 49.26,
+			"rooms_fullname": "West Mall Swing Space"
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": 49.26,
+			"rooms_fullname": "West Mall Swing Space"
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": 49.26,
+			"rooms_fullname": "West Mall Swing Space"
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": 49.26,
+			"rooms_fullname": "West Mall Swing Space"
+		},
+		{
+			"rooms_shortname": "SWNG",
+			"maxSeats": 49.26,
+			"rooms_fullname": "West Mall Swing Space"
+		},
+		{
+			"rooms_shortname": "SPPH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "School of Population and Public Health"
+		},
+		{
+			"rooms_shortname": "SPPH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "School of Population and Public Health"
+		},
+		{
+			"rooms_shortname": "SPPH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "School of Population and Public Health"
+		},
+		{
+			"rooms_shortname": "SPPH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "School of Population and Public Health"
+		},
+		{
+			"rooms_shortname": "SPPH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "School of Population and Public Health"
+		},
+		{
+			"rooms_shortname": "SPPH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "School of Population and Public Health"
+		},
+		{
+			"rooms_shortname": "SOWK",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Jack Bell Building for the School of Social Work"
+		},
+		{
+			"rooms_shortname": "SOWK",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Jack Bell Building for the School of Social Work"
+		},
+		{
+			"rooms_shortname": "SOWK",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Jack Bell Building for the School of Social Work"
+		},
+		{
+			"rooms_shortname": "SOWK",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Jack Bell Building for the School of Social Work"
+		},
+		{
+			"rooms_shortname": "SOWK",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Jack Bell Building for the School of Social Work"
+		},
+		{
+			"rooms_shortname": "SOWK",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Jack Bell Building for the School of Social Work"
+		},
+		{
+			"rooms_shortname": "SOWK",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Jack Bell Building for the School of Social Work"
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Neville Scarfe"
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Neville Scarfe"
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Neville Scarfe"
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Neville Scarfe"
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Neville Scarfe"
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Neville Scarfe"
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Neville Scarfe"
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Neville Scarfe"
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Neville Scarfe"
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Neville Scarfe"
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Neville Scarfe"
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Neville Scarfe"
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Neville Scarfe"
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Neville Scarfe"
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Neville Scarfe"
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Neville Scarfe"
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Neville Scarfe"
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Neville Scarfe"
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Neville Scarfe"
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Neville Scarfe"
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Neville Scarfe"
+		},
+		{
+			"rooms_shortname": "SCRF",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Neville Scarfe"
+		},
+		{
+			"rooms_shortname": "PHRM",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Pharmaceutical Sciences Building"
+		},
+		{
+			"rooms_shortname": "PHRM",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Pharmaceutical Sciences Building"
+		},
+		{
+			"rooms_shortname": "PHRM",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Pharmaceutical Sciences Building"
+		},
+		{
+			"rooms_shortname": "PHRM",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Pharmaceutical Sciences Building"
+		},
+		{
+			"rooms_shortname": "PHRM",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Pharmaceutical Sciences Building"
+		},
+		{
+			"rooms_shortname": "PHRM",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Pharmaceutical Sciences Building"
+		},
+		{
+			"rooms_shortname": "PHRM",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Pharmaceutical Sciences Building"
+		},
+		{
+			"rooms_shortname": "PHRM",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Pharmaceutical Sciences Building"
+		},
+		{
+			"rooms_shortname": "PHRM",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Pharmaceutical Sciences Building"
+		},
+		{
+			"rooms_shortname": "PHRM",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Pharmaceutical Sciences Building"
+		},
+		{
+			"rooms_shortname": "PHRM",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Pharmaceutical Sciences Building"
+		},
+		{
+			"rooms_shortname": "PCOH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Ponderosa Commons: Oak House"
+		},
+		{
+			"rooms_shortname": "PCOH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Ponderosa Commons: Oak House"
+		},
+		{
+			"rooms_shortname": "PCOH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Ponderosa Commons: Oak House"
+		},
+		{
+			"rooms_shortname": "PCOH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Ponderosa Commons: Oak House"
+		},
+		{
+			"rooms_shortname": "PCOH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Ponderosa Commons: Oak House"
+		},
+		{
+			"rooms_shortname": "PCOH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Ponderosa Commons: Oak House"
+		},
+		{
+			"rooms_shortname": "PCOH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Ponderosa Commons: Oak House"
+		},
+		{
+			"rooms_shortname": "PCOH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Ponderosa Commons: Oak House"
+		},
+		{
+			"rooms_shortname": "OSBO",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Robert F. Osborne Centre"
+		},
+		{
+			"rooms_shortname": "OSBO",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Robert F. Osborne Centre"
+		},
+		{
+			"rooms_shortname": "OSBO",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Robert F. Osborne Centre"
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Orchard Commons"
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Orchard Commons"
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Orchard Commons"
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Orchard Commons"
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Orchard Commons"
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Orchard Commons"
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Orchard Commons"
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Orchard Commons"
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Orchard Commons"
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Orchard Commons"
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Orchard Commons"
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Orchard Commons"
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Orchard Commons"
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Orchard Commons"
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Orchard Commons"
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Orchard Commons"
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Orchard Commons"
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Orchard Commons"
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Orchard Commons"
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Orchard Commons"
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Orchard Commons"
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": 49.26,
+			"rooms_fullname": "MacMillan"
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": 49.26,
+			"rooms_fullname": "MacMillan"
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": 49.26,
+			"rooms_fullname": "MacMillan"
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": 49.26,
+			"rooms_fullname": "MacMillan"
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": 49.26,
+			"rooms_fullname": "MacMillan"
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": 49.26,
+			"rooms_fullname": "MacMillan"
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": 49.26,
+			"rooms_fullname": "MacMillan"
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": 49.26,
+			"rooms_fullname": "MacMillan"
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": 49.26,
+			"rooms_fullname": "MacMillan"
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": 49.26,
+			"rooms_fullname": "MacMillan"
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": 49.26,
+			"rooms_fullname": "MacMillan"
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": 49.26,
+			"rooms_fullname": "MacMillan"
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": 49.26,
+			"rooms_fullname": "MacMillan"
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": 49.26,
+			"rooms_fullname": "MacMillan"
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": 49.26,
+			"rooms_fullname": "MacMillan"
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": 49.26,
+			"rooms_fullname": "MacMillan"
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": 49.26,
+			"rooms_fullname": "MacMillan"
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": 49.26,
+			"rooms_fullname": "MacMillan"
+		},
+		{
+			"rooms_shortname": "MCML",
+			"maxSeats": 49.26,
+			"rooms_fullname": "MacMillan"
+		},
+		{
+			"rooms_shortname": "MCLD",
+			"maxSeats": 49.26,
+			"rooms_fullname": "MacLeod"
+		},
+		{
+			"rooms_shortname": "MCLD",
+			"maxSeats": 49.26,
+			"rooms_fullname": "MacLeod"
+		},
+		{
+			"rooms_shortname": "MCLD",
+			"maxSeats": 49.26,
+			"rooms_fullname": "MacLeod"
+		},
+		{
+			"rooms_shortname": "MCLD",
+			"maxSeats": 49.26,
+			"rooms_fullname": "MacLeod"
+		},
+		{
+			"rooms_shortname": "MCLD",
+			"maxSeats": 49.26,
+			"rooms_fullname": "MacLeod"
+		},
+		{
+			"rooms_shortname": "MCLD",
+			"maxSeats": 49.26,
+			"rooms_fullname": "MacLeod"
+		},
+		{
+			"rooms_shortname": "LSC",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Life Sciences Centre"
+		},
+		{
+			"rooms_shortname": "LSC",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Life Sciences Centre"
+		},
+		{
+			"rooms_shortname": "LSC",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Life Sciences Centre"
+		},
+		{
+			"rooms_shortname": "FSC",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Forest Sciences Centre"
+		},
+		{
+			"rooms_shortname": "FSC",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Forest Sciences Centre"
+		},
+		{
+			"rooms_shortname": "FSC",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Forest Sciences Centre"
+		},
+		{
+			"rooms_shortname": "FSC",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Forest Sciences Centre"
+		},
+		{
+			"rooms_shortname": "FSC",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Forest Sciences Centre"
+		},
+		{
+			"rooms_shortname": "FSC",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Forest Sciences Centre"
+		},
+		{
+			"rooms_shortname": "FSC",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Forest Sciences Centre"
+		},
+		{
+			"rooms_shortname": "FSC",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Forest Sciences Centre"
+		},
+		{
+			"rooms_shortname": "FSC",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Forest Sciences Centre"
+		},
+		{
+			"rooms_shortname": "FSC",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Forest Sciences Centre"
+		},
+		{
+			"rooms_shortname": "FORW",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Frank Forward"
+		},
+		{
+			"rooms_shortname": "FORW",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Frank Forward"
+		},
+		{
+			"rooms_shortname": "FORW",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Frank Forward"
+		},
+		{
+			"rooms_shortname": "FNH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Food, Nutrition and Health"
+		},
+		{
+			"rooms_shortname": "FNH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Food, Nutrition and Health"
+		},
+		{
+			"rooms_shortname": "FNH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Food, Nutrition and Health"
+		},
+		{
+			"rooms_shortname": "FNH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Food, Nutrition and Health"
+		},
+		{
+			"rooms_shortname": "FNH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Food, Nutrition and Health"
+		},
+		{
+			"rooms_shortname": "FNH",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Food, Nutrition and Health"
+		},
+		{
+			"rooms_shortname": "ESB",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Earth Sciences Building"
+		},
+		{
+			"rooms_shortname": "ESB",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Earth Sciences Building"
+		},
+		{
+			"rooms_shortname": "ESB",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Earth Sciences Building"
+		},
+		{
+			"rooms_shortname": "EOSM",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Earth and Ocean Sciences - Main"
+		},
+		{
+			"rooms_shortname": "DMP",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Hugh Dempster Pavilion"
+		},
+		{
+			"rooms_shortname": "DMP",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Hugh Dempster Pavilion"
+		},
+		{
+			"rooms_shortname": "DMP",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Hugh Dempster Pavilion"
+		},
+		{
+			"rooms_shortname": "DMP",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Hugh Dempster Pavilion"
+		},
+		{
+			"rooms_shortname": "DMP",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Hugh Dempster Pavilion"
+		},
+		{
+			"rooms_shortname": "CIRS",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Centre for Interactive  Research on Sustainability"
+		},
+		{
+			"rooms_shortname": "CHBE",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Chemical and Biological Engineering Building"
+		},
+		{
+			"rooms_shortname": "CHBE",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Chemical and Biological Engineering Building"
+		},
+		{
+			"rooms_shortname": "CHBE",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Chemical and Biological Engineering Building"
+		},
+		{
+			"rooms_shortname": "CEME",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Civil and Mechanical Engineering"
+		},
+		{
+			"rooms_shortname": "CEME",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Civil and Mechanical Engineering"
+		},
+		{
+			"rooms_shortname": "CEME",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Civil and Mechanical Engineering"
+		},
+		{
+			"rooms_shortname": "CEME",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Civil and Mechanical Engineering"
+		},
+		{
+			"rooms_shortname": "CEME",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Civil and Mechanical Engineering"
+		},
+		{
+			"rooms_shortname": "CEME",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Civil and Mechanical Engineering"
+		},
+		{
+			"rooms_shortname": "BIOL",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Biological Sciences"
+		},
+		{
+			"rooms_shortname": "BIOL",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Biological Sciences"
+		},
+		{
+			"rooms_shortname": "BIOL",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Biological Sciences"
+		},
+		{
+			"rooms_shortname": "BIOL",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Biological Sciences"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Henry Angus"
+		},
+		{
+			"rooms_shortname": "AERL",
+			"maxSeats": 49.26,
+			"rooms_fullname": "Aquatic Ecosystems Research Laboratory"
+		}
+	]
+}
