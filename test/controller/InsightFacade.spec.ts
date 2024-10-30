@@ -835,7 +835,7 @@ describe("InsightFacade", function () {
 		});
 	});
 
-	describe.only("PerformQueryRooms", function () {
+	describe("PerformQueryRooms", function () {
 		/**
 		 * Loads the TestQuery specified in the test name and asserts the behaviour of performQuery.
 		 *
