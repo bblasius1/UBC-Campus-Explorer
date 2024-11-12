@@ -3,8 +3,14 @@ import request, { Response } from "supertest";
 import { StatusCodes } from "http-status-codes";
 import Log from "@ubccpsc310/folder-test/build/Log";
 import Server from "../../src/rest/Server";
-import { clearDisk, getContentFromArchivesBuffer } from "../TestUtil";
+import { clearDisk } from "../TestUtil";
 import * as fs from "fs-extra";
+
+// buffer none 64
+async function getContentFromArchivesBuffer(name: string): Promise<Buffer> {
+	const toReturn = await fs.readFile("test/resources/archives/" + name);
+	return toReturn;
+}
 
 const testPort = 8080;
 describe("Facade C3", function () {
@@ -27,7 +33,6 @@ describe("Facade C3", function () {
 	beforeEach(async function () {
 		// might want to add some process logging here to keep track of what is going on
 		await clearDisk();
-		server.clearInsight();
 	});
 
 	afterEach(async function () {

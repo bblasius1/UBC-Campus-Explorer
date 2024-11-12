@@ -79,10 +79,6 @@ export default class Server {
 		});
 	}
 
-	public clearInsight(): void {
-		this.insightFacade = new InsightFacade();
-	}
-
 	// Registers middleware to parse request before passing them to request handlers
 	private registerMiddleware(): void {
 		// JSON parser must be place before raw parser because of wildcard matching done by raw parser below
@@ -108,6 +104,7 @@ export default class Server {
 
 	private async addDatasetServer(req: express.Request, res: express.Response): Promise<void> {
 		try {
+			this.insightFacade = new InsightFacade();
 			const { id, kind } = req.params;
 			const base64Dataset = req.body.toString("base64");
 			const resultPut = await this.insightFacade.addDataset(id, base64Dataset, kind as InsightDatasetKind);
@@ -119,6 +116,7 @@ export default class Server {
 
 	private async removeDatasetServer(req: express.Request, res: express.Response): Promise<void> {
 		try {
+			this.insightFacade = new InsightFacade();
 			const id = req.params.id;
 			const resultDelete = await this.insightFacade.removeDataset(id);
 			res.status(successNumber).send({ result: resultDelete });
@@ -133,6 +131,7 @@ export default class Server {
 
 	private async performQueryServer(req: express.Request, res: express.Response): Promise<void> {
 		try {
+			this.insightFacade = new InsightFacade();
 			const query = req.body;
 			const resultPost = await this.insightFacade.performQuery(query);
 			res.status(successNumber).send({ result: resultPost });
@@ -144,6 +143,7 @@ export default class Server {
 	}
 
 	private async listDatasetServer(_: express.Request, res: express.Response): Promise<void> {
+		this.insightFacade = new InsightFacade();
 		const resultGet = await this.insightFacade.listDatasets();
 		res.status(successNumber).send({ result: resultGet });
 	}

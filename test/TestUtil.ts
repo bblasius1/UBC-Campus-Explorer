@@ -20,12 +20,6 @@ export async function getContentFromArchives(name: string): Promise<string> {
 	return buffer.toString("base64");
 }
 
-// buffer none 64
-export async function getContentFromArchivesBuffer(name: string): Promise<Buffer> {
-	const toReturn = await fs.readFile("test/resources/archives/" + name);
-	return toReturn;
-}
-
 /**
  * Removes all files within the persistDir.
  */
