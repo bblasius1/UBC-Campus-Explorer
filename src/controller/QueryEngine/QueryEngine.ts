@@ -3,9 +3,11 @@ import { DatasetValue } from "../InsightFacade";
 import { Applier } from "./Applier";
 import { Dataset } from "../DatasetEngine";
 import { groupByApply } from "./Transformer";
-import {applySort, applySortDirectional, extractColumns, parseRooms, parseSections, parseToInsightRes} from "./ValidateUtils";
-import { VALID_APPLY, MAX_RESULTS, VALID_SORT, VALID_MFIELDS, VALID_SFIELDS, SPLIT_LENGTH_KEY ,MAX_KEYS} from "./Constants";
-
+import { applySort, applySortDirectional, extractColumns } from "./ValidateUtils";
+import { parseRooms, parseSections, parseToInsightRes } from "./ValidateUtils";
+import { VALID_APPLY, MAX_RESULTS, VALID_SORT } from "./Constants";
+import { VALID_MFIELDS, VALID_SFIELDS, SPLIT_LENGTH_KEY, MAX_KEYS } from "./Constants";
+// just refacor little bit to reduce number of lines
 export class QueryEngine {
 	private dataset_id: string;
 	public query: Record<string, any>;
@@ -17,7 +19,7 @@ export class QueryEngine {
 	private order = "";
 
 	private dir = "";
-	private orderKeys : string[] = [];
+	private orderKeys: string[] = [];
 
 	private applyrules: [string, string, string][] = [];
 
@@ -74,7 +76,7 @@ export class QueryEngine {
 	// cannot be empty string
 	// refernece UI fails on key with _, but dont see hwo this cant be allowed
 	//
-	private validateTransformations(query: any) : void {
+	private validateTransformations(query: any): void {
 		if (!query.GROUP || !query.APPLY) {
 			throw new InsightError("Transformations missing GROUP or APPLY");
 		}
@@ -88,7 +90,7 @@ export class QueryEngine {
 
 	// groups should have valid keys, if rooms: the rooms related, sections the others
 	// can be multiple
-	private validateGroup(query: any) : void{
+	private validateGroup(query: any): void {
 		if (!Array.isArray(query)) {
 			throw new InsightError("GROUP must be array");
 		}
@@ -103,7 +105,7 @@ export class QueryEngine {
 		}
 	}
 	// set this.columns to be the keys found in APPLY list, must not contain duplicates
-	private validateAndfetchApplyKeys(query: any) :void{
+	private validateAndfetchApplyKeys(query: any): void {
 		if (!Array.isArray(query)) {
 			throw new InsightError("APPLY must be array");
 		}
@@ -111,14 +113,13 @@ export class QueryEngine {
 			return;
 		}
 
-
 		for (const applyrule of query) {
 			// object is the applyrule, must not have underscore
 			this.validateApplyRule(applyrule);
 		}
 	}
 
-	private validateApplyRule(applyRule: any) :void{
+	private validateApplyRule(applyRule: any): void {
 		if (typeof applyRule !== "object" || applyRule === null) {
 			throw new InsightError("applyRule must be a valid  object");
 		}
@@ -151,7 +152,7 @@ export class QueryEngine {
 
 		this.applyrules.push([applyBodyKey, keyString, applykey]);
 		if (this.validColumns.includes(applykey)) {
-			throw new InsightError("Duplicate apply keys not allowed")
+			throw new InsightError("Duplicate apply keys not allowed");
 		}
 		this.validColumns.push(applykey);
 	}
@@ -184,8 +185,6 @@ export class QueryEngine {
 
 		let result = new Set<Dataset>();
 
-
-
 		if (Object.keys(validQuery.WHERE).length === 0) {
 			result = new Set(parsedQuery);
 			const insightRes = this.completeAdditionalOptions(validQuery, result);
@@ -207,46 +206,44 @@ export class QueryEngine {
 			}
 		}
 
-
 		const insightRes = this.completeAdditionalOptions(validQuery, result);
-	
 
 		return Promise.resolve(insightRes);
 	}
 
-	private completeAdditionalOptions(validQuery : any, result : Set<Dataset>) : InsightResult[] {
-		let finalResult : InsightResult[] = [];
+	private completeAdditionalOptions(validQuery: any, result: Set<Dataset>): InsightResult[] {
+		let finalResult: InsightResult[] = [];
 		if (validQuery.TRANSFORMATIONS) {
 			const insightRes = this.applyGroupby(validQuery.TRANSFORMATIONS, result); // group by specification, and apply
-			const extractedRes = extractColumns(insightRes,this.columns);
+			const extractedRes = extractColumns(insightRes, this.columns);
 			if (this.order === "" && this.orderKeys.length > 0) {
-				finalResult = applySortDirectional(extractedRes, this.orderKeys, this.dir)
+				finalResult = applySortDirectional(extractedRes, this.orderKeys, this.dir);
 			} else {
 				if (this.order !== "") {
-					finalResult = applySort(extractedRes, this.order)
+					finalResult = applySort(extractedRes, this.order);
 				} else {
 					finalResult = extractedRes;
 				}
 			}
 		} else {
-			const temp:InsightResult[] = parseToInsightRes(Array.from(result), this.columns);
-			const extractedRes = extractColumns(temp,this.columns);
+			const temp: InsightResult[] = parseToInsightRes(Array.from(result), this.columns);
+			const extractedRes = extractColumns(temp, this.columns);
 			if (this.order === "" && this.orderKeys.length > 0) {
-				finalResult = applySortDirectional(extractedRes, this.orderKeys, this.dir)
+				finalResult = applySortDirectional(extractedRes, this.orderKeys, this.dir);
 			} else {
 				if (this.order !== "") {
-					finalResult = applySort(extractedRes, this.order)
+					finalResult = applySort(extractedRes, this.order);
 				} else {
 					finalResult = extractedRes;
-				}			
+				}
 			}
 		}
 		return finalResult;
 	}
 
 	private applyGroupby(query: any, result: Set<Dataset>): InsightResult[] {
-		const grouped = groupByApply(Array.from(result), this.applyrules, query.GROUP);
-		return grouped;
+		// reduce line, max 300
+		return groupByApply(Array.from(result), this.applyrules, query.GROUP);
 	}
 	// repretitive iteration through sections... change later
 
@@ -261,7 +258,7 @@ export class QueryEngine {
 			throw new InsightError("no COLUMNS, is required");
 		}
 		if (Object.keys(options).length > MAX_KEYS) {
-			throw new InsightError("extra key in options")
+			throw new InsightError("extra key in options");
 		}
 
 		const columns: string[] = options.COLUMNS;
@@ -273,17 +270,17 @@ export class QueryEngine {
 			this.validateOrder(options.ORDER);
 			if (this.dir !== "") {
 				for (const key of this.orderKeys) {
-					if (!(columns.includes(key))) {
+					if (!columns.includes(key)) {
 						throw new InsightError("COLUMNS must include all keys of ORDER");
 					}
 				}
 			}
 		}
-		this.pushColumns(columns)
+		this.pushColumns(columns);
 		await Promise.resolve();
 	}
 
-	private pushColumns(columns : string[]): void {
+	private pushColumns(columns: string[]): void {
 		for (const column of columns) {
 			if (typeof column !== "string") {
 				throw new InsightError("invalid non string entry in COLUMNS");
@@ -321,8 +318,7 @@ export class QueryEngine {
 		// no need to check if a valid key, since all columns will be valid keys. if not in it, its invalid
 	}
 
-	
-	private validateTransformationsOrder(order : any) : void {
+	private validateTransformationsOrder(order: any): void {
 		if (!order.dir || !order.keys) {
 			throw new InsightError("DIR or KEYS missing in ORDER");
 		}
@@ -335,12 +331,12 @@ export class QueryEngine {
 				throw new InsightError("ORDER keys must be string");
 			}
 			if (this.groupIsPresent) {
-				if (!(this.validColumns.includes(key))) {
+				if (!this.validColumns.includes(key)) {
 					throw new InsightError("if TRANSFORMATIONS present, all COLUMN keys must be from GROUP or APPLY " + key);
 				}
 			}
 		}
-		if (!(VALID_SORT.includes(order.dir))) {
+		if (!VALID_SORT.includes(order.dir)) {
 			throw new InsightError("dir must be down or up");
 		}
 		this.orderKeys = order.keys;

@@ -3,11 +3,18 @@ import { StatusCodes } from "http-status-codes";
 import Log from "@ubccpsc310/folder-test/build/Log";
 import * as http from "http";
 import cors from "cors";
+import InsightFacade from "../controller/InsightFacade";
+import { IInsightFacade, InsightDatasetKind, InsightError, NotFoundError } from "../controller/IInsightFacade";
+
+const successNumber = 200;
+const insightErrorNumber = 400;
+const notFoundErrorNumber = 404;
 
 export default class Server {
 	private readonly port: number;
 	private express: Application;
 	private server: http.Server | undefined;
+	private insightFacade: IInsightFacade = new InsightFacade();
 
 	constructor(port: number) {
 		Log.info(`Server::<init>( ${port} )`);
@@ -88,9 +95,58 @@ export default class Server {
 		// http://localhost:4321/echo/hello
 		this.express.get("/echo/:msg", Server.echo);
 
-		// TODO: your other endpoints should go here
+		// refactor
+		this.express.put("/dataset/:id/:kind", this.addDatasetServer.bind(this));
+		this.express.delete("/dataset/:id", this.removeDatasetServer.bind(this));
+		this.express.post("/query", this.performQueryServer.bind(this));
+		this.express.get("/datasets", this.listDatasetServer.bind(this));
 	}
 
+	private async addDatasetServer(req: express.Request, res: express.Response): Promise<void> {
+		try {
+			this.insightFacade = new InsightFacade();
+			const { id, kind } = req.params;
+			const base64Dataset = req.body.toString("base64");
+			const resultPut = await this.insightFacade.addDataset(id, base64Dataset, kind as InsightDatasetKind);
+			res.status(successNumber).send({ result: resultPut });
+		} catch (err: any) {
+			res.status(insightErrorNumber).send({ error: err.message });
+		}
+	}
+
+	private async removeDatasetServer(req: express.Request, res: express.Response): Promise<void> {
+		try {
+			this.insightFacade = new InsightFacade();
+			const id = req.params.id;
+			const resultDelete = await this.insightFacade.removeDataset(id);
+			res.status(successNumber).send({ result: resultDelete });
+		} catch (err: any) {
+			if (err instanceof InsightError) {
+				res.status(insightErrorNumber).send({ error: err.message });
+			} else if (err instanceof NotFoundError) {
+				res.status(notFoundErrorNumber).send({ error: err.message });
+			}
+		}
+	}
+
+	private async performQueryServer(req: express.Request, res: express.Response): Promise<void> {
+		try {
+			this.insightFacade = new InsightFacade();
+			const query = req.body;
+			const resultPost = await this.insightFacade.performQuery(query);
+			res.status(successNumber).send({ result: resultPost });
+		} catch (err: any) {
+			if (err instanceof InsightError) {
+				res.status(insightErrorNumber).send({ error: err.message });
+			}
+		}
+	}
+
+	private async listDatasetServer(_: express.Request, res: express.Response): Promise<void> {
+		this.insightFacade = new InsightFacade();
+		const resultGet = await this.insightFacade.listDatasets();
+		res.status(successNumber).send({ result: resultGet });
+	}
 	// The next two methods handle the echo service.
 	// These are almost certainly not the best place to put these, but are here for your reference.
 	// By updating the Server.echo function pointer above, these methods can be easily moved.
