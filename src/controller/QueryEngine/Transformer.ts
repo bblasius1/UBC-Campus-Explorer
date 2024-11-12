@@ -6,7 +6,7 @@ import { DECIMAL_PLACE, VALID_MFIELDS } from "./Constants";
 export interface Triplet<T, U, K> {
 	first: T;
 	second: U;
-	third: K
+	third: K;
 }
 export type Aggregator<Dataset> = (values: Dataset[]) => number;
 
@@ -14,7 +14,6 @@ type AggregationFunction = (values: any[]) => number;
 
 const ruleNameIdx = 2;
 const Aggregations: Record<string, AggregationFunction> = {
-
 	MAX: (values: number[]): number => {
 		return Math.max(...values);
 	},
@@ -25,7 +24,7 @@ const Aggregations: Record<string, AggregationFunction> = {
 
 	AVG: (values: number[]): number => {
 		let sum = new Decimal(0);
-		values.forEach((val : number) => {
+		values.forEach((val: number) => {
 			const dec = new Decimal(val);
 			sum = Decimal.add(sum, dec.toFixed(DECIMAL_PLACE));
 		});
@@ -43,11 +42,10 @@ const Aggregations: Record<string, AggregationFunction> = {
 	},
 };
 
-function extractKeys(data : Dataset[], groups : string[]) : Record<string, Dataset[]> {
+function extractKeys(data: Dataset[], groups: string[]): Record<string, Dataset[]> {
 	const grouped: Record<string, Dataset[]> = {};
 	for (const item of data) {
-		const combinedKey = groups.map((key) => 
-			item.getField(key.split("_")[1])).join("*_*");
+		const combinedKey = groups.map((key) => item.getField(key.split("_")[1])).join("*_*");
 		if (!grouped[combinedKey]) {
 			grouped[combinedKey] = [];
 		}
@@ -56,7 +54,7 @@ function extractKeys(data : Dataset[], groups : string[]) : Record<string, Datas
 	return grouped;
 }
 
-export function groupByApply(data: Dataset[], applys: [string, string, string][], groups: string[]) : InsightResult[] {
+export function groupByApply(data: Dataset[], applys: [string, string, string][], groups: string[]): InsightResult[] {
 	const grouped: Record<string, Dataset[]> = extractKeys(data, groups);
 	const result: InsightResult[] = [];
 	// iterate through each group

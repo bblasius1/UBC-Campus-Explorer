@@ -123,7 +123,7 @@ export default class InsightFacade implements IInsightFacade {
 		}
 
 		if (result.length === 0) {
-			throw new InsightError();
+			throw new InsightError("Content is empty");
 		}
 
 		const toPush = new DatasetValue(id, kind, result, result.length);
@@ -150,14 +150,14 @@ export default class InsightFacade implements IInsightFacade {
 		this.namingVerification(id);
 		const arrayofId: string[] = Array.from(this.dataSets.keys());
 		if (arrayofId.includes(id)) {
-			throw new InsightError();
+			throw new InsightError("No duplicate ID allowed");
 		}
 	}
 
 	private namingVerification(id: string): any {
 		const regex = /^\s+$/; // this is regex for only space ( ) character, can be more than 1
 		if (id === "" || regex.test(id) || id.includes("_")) {
-			throw new InsightError();
+			throw new InsightError("ID not valid");
 		}
 	}
 
