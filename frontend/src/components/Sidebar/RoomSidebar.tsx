@@ -1,27 +1,63 @@
-import React, { useState, useEffect } from 'react';
+import { Box, TextField, Typography } from "@mui/material";
+import { useState } from "react";
+import { IBuilding } from "../../utils/typesConstants";
 
-// Define any necessary props for the component
-interface IComponentNameProps {
-  title: string;
-  description?: string;
-}
 
-const RoomSidebar: React.FC<IComponentNameProps> = ({ title, description }) => {
-  const [data, setData] = useState<string | null>(null);
-
-  // Effect to simulate fetching data when component mounts
-  useEffect(() => {
-    // Fetch or compute some data here
-    setData('Fetched data from some API');
-  }, []);
+const BuildingList = ({ buildings, onMapClick }: { buildings: IBuilding, onMapClick: Function }) => {
+  const [searchText, setSearchText] = useState('');
+  const filteredBuildings = Object.keys(buildings).filter((buildingName) =>
+    buildingName.toLowerCase().includes(searchText.toLowerCase())
+  );
 
   return (
-    <div className="component-container">
-      <h1>{title}</h1>
-      {description && <p>{description}</p>}
-      {data ? <div>{data}</div> : <div>Loading...</div>}
-    </div>
+    <Box sx={{ padding: '10px' }}>
+      <TextField
+        label="Search Buildings"
+        variant="outlined"
+        fullWidth
+        sx={{ marginBottom: '10px' }}
+        value={searchText}
+        onChange={(e) => setSearchText(e.target.value)} 
+      />
+      
+      <Typography variant="h5" sx={{ marginBottom: '10px' }}>
+        Buildings
+      </Typography>
+
+      <Box
+        sx={{
+          maxHeight: '300px',
+          overflowY: 'auto',  
+          border: '1px solid #ddd',
+        }}
+      >
+        {filteredBuildings.length === 0 ? (
+          <Typography variant="body1" sx={{ padding: '10px', textAlign: 'center' }}>
+            No buildings found
+          </Typography>
+        ) : (
+          filteredBuildings.map((buildingName, index) => (
+            <Typography
+              key={index}
+              variant="h6"
+              sx={{
+                cursor: 'pointer',
+                padding: '5px',    
+                '&:hover': {
+                  backgroundColor: '#f0f0f0', 
+                },
+              }}
+              onClick={() => onMapClick(buildingName, buildings[buildingName])} 
+            >
+              {buildingName}
+            </Typography>
+          ))
+        )}
+      </Box>
+    </Box>
   );
 };
 
-export default RoomSidebar;
+export default BuildingList;
+
+
