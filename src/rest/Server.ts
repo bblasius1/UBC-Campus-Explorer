@@ -5,10 +5,11 @@ import * as http from "http";
 import cors from "cors";
 import InsightFacade from "../controller/InsightFacade";
 import { IInsightFacade, InsightDatasetKind, InsightError, NotFoundError } from "../controller/IInsightFacade";
-
+import * as fs from "fs-extra";
 const successNumber = 200;
 const insightErrorNumber = 400;
 const notFoundErrorNumber = 404;
+const roomPath = "data/rooms/";
 
 export default class Server {
 	private readonly port: number;
@@ -27,7 +28,7 @@ export default class Server {
 		// NOTE: you can serve static frontend files in from your express server
 		// by uncommenting the line below. This makes files in ./frontend/public
 		// accessible at http://localhost:<port>/
-		// this.express.use(express.static("./frontend/public"))
+		this.express.use(express.static("./frontend/build"));
 	}
 
 	/**
@@ -38,6 +39,22 @@ export default class Server {
 	 * @returns {Promise<void>}
 	 */
 	public async start(): Promise<void> {
+		const fileExists = await fs.pathExists(roomPath);
+		if (!fileExists) {
+			await fs
+				.ensureDir("data")
+				.then(async () => {
+					await this.insightFacade.addDataset(
+						"rooms",
+						await this.getContentFromArchives("campus.zip"),
+						InsightDatasetKind.Rooms
+					);
+				})
+				.catch(() => {
+					throw new InsightError("Dataset cannot be instantiated");
+				});
+		}
+
 		return new Promise((resolve, reject) => {
 			Log.info("Server::start() - start");
 			if (this.server !== undefined) {
@@ -45,7 +62,8 @@ export default class Server {
 				reject();
 			} else {
 				this.server = this.express
-					.listen(this.port, () => {
+					.listen(this.port, async () => {
+						// this.insightFacade.addDataset("rooms", await this.getContentFromArchives("campus.zip"), InsightDatasetKind.Rooms);
 						Log.info(`Server::start() - server listening on port: ${this.port}`);
 						resolve();
 					})
@@ -57,6 +75,10 @@ export default class Server {
 			}
 		});
 	}
+	private async getContentFromArchives(name: string): Promise<string> {
+		const buffer = await fs.readFile("test/resources/archives/" + name);
+		return buffer.toString("base64");
+	}
 
 	/**
 	 * Stops the server. Again returns a promise so we know when the connections have
@@ -65,6 +87,7 @@ export default class Server {
 	 * @returns {Promise<void>}
 	 */
 	public async stop(): Promise<void> {
+		await this.insightFacade.removeDataset("rooms");
 		Log.info("Server::stop()");
 		return new Promise((resolve, reject) => {
 			if (this.server === undefined) {
