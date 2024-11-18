@@ -1,42 +1,50 @@
 import { Box, TextField, Typography } from "@mui/material";
-import { useState } from "react";
-import { IBuilding } from "../../utils/typesConstants";
+import { useEffect, useState } from "react";
+import { IBuilding, IRoom } from "../../utils/typesConstants";
+import { fetchRoomWithName } from "../../services/buildingService";
 
 
-const BuildingList = ({ buildings, onMapClick }: { buildings: IBuilding, onMapClick: Function }) => {
+// Chatgpt generated code has been used partially for UI buttons and styling of UI components
+
+const BuildingList = ({ buildings, onMapClick, handleToggle}: { buildings: IBuilding, onMapClick: Function , handleToggle : Function}) => {
   const [searchText, setSearchText] = useState('');
-  const filteredBuildings = Object.keys(buildings).filter((buildingName) =>
-    buildingName.toLowerCase().includes(searchText.toLowerCase())
-  );
+  const [filteredRooms, setFilteredRooms] = useState<IRoom[]>([]);
+
+  useEffect(() => {
+    const fetchRoomwithId = async (roomName : string) => {
+      const response = await fetchRoomWithName(roomName + "*");
+      setFilteredRooms(response.result);
+    }
+    fetchRoomwithId(searchText);
+  }, [searchText]);
 
   return (
-    <Box sx={{ padding: '10px' }}>
+    <Box sx={{ padding: '20px' }}>
+      <Typography variant="h5" sx={{ marginBottom: '10px' }} align='left'>
+        Search Room
+      </Typography>
       <TextField
-        label="Search Buildings"
+        label="Search by Room Number"
         variant="outlined"
         fullWidth
         sx={{ marginBottom: '10px' }}
         value={searchText}
         onChange={(e) => setSearchText(e.target.value)} 
       />
-      
-      <Typography variant="h5" sx={{ marginBottom: '10px' }}>
-        Buildings
-      </Typography>
-
-      <Box
-        sx={{
-          maxHeight: '300px',
-          overflowY: 'auto',  
-          border: '1px solid #ddd',
-        }}
-      >
-        {filteredBuildings.length === 0 ? (
+      <Box sx={{
+            minHeight: '300px',
+            maxHeight: '300px',
+            overflowY: 'auto',  
+            border: '1px solid #ddd', 
+            padding: '10px'
+          }}>
+        
+        {filteredRooms.length === 0 ? (
           <Typography variant="body1" sx={{ padding: '10px', textAlign: 'center' }}>
-            No buildings found
+            No Rooms Found
           </Typography>
         ) : (
-          filteredBuildings.map((buildingName, index) => (
+          filteredRooms.map((room, index) => (
             <Typography
               key={index}
               variant="h6"
@@ -47,12 +55,12 @@ const BuildingList = ({ buildings, onMapClick }: { buildings: IBuilding, onMapCl
                   backgroundColor: '#f0f0f0', 
                 },
               }}
-              onClick={() => onMapClick(buildingName, buildings[buildingName])} 
+              onClick={() => handleToggle(room)} 
             >
-              {buildingName}
+              {room.rooms_name}
             </Typography>
           ))
-        )}
+          )}
       </Box>
     </Box>
   );

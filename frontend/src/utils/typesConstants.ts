@@ -1,15 +1,28 @@
+
 export const UBC_LAT_LON = {
-    lat: 49.2606,
-    lng: -123.2460,
-  };
+    lat: 49.2640, 
+    lng: -123.2500,
+};
+
+export interface IBuilding {
+  [name: string]: { lat: number, lng: number };
+}
+
+
+export interface DistanceInfo {
+  id: string; // formatted `startRoom-endRoom`
+  startRoom: IRoom;
+  endRoom: IRoom;
+  distanceText: string;
+  durationText: string;
+  distanceNumber: number;
+  durationNumber: number;
+  response: google.maps.DirectionsResult,
+}
+
+export type IRoom = Record<string, string | number>;
   
-  export interface IBuilding {
-    [name: string]: { lat: number, lng: number };
-  }
-  
-  export type IRoom = Record<string, string | number>;
-  
-  export const buildings: IBuilding = {
+export const buildings: IBuilding = {
     ALRD: { lat: 49.2699, lng: -123.25318 },
     ANSO: { lat: 49.26958, lng: -123.25741 },
     AERL: { lat: 49.26372, lng: -123.25099 },
@@ -54,4 +67,4 @@ export const UBC_LAT_LON = {
     WESB: { lat: 49.26517, lng: -123.24937 },
     SWNG: { lat: 49.26293, lng: -123.25431 },
     WOOD: { lat: 49.26478, lng: -123.24673 },
-  };
+};
