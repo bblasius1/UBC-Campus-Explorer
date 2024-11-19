@@ -27,7 +27,7 @@ export default class Server {
 
 		// NOTE: you can serve static frontend files in from your express server
 		// by uncommenting the line below. This makes files in ./frontend/public
-		// accessible at http://localhost:<port>/
+		// accessible at http://localhost:<port>/s
 		this.express.use(express.static("./frontend/build"));
 	}
 
@@ -50,7 +50,8 @@ export default class Server {
 						InsightDatasetKind.Rooms
 					);
 				})
-				.catch(() => {
+				.catch((error) => {
+					console.log(error);
 					throw new InsightError("Dataset cannot be instantiated");
 				});
 		}
