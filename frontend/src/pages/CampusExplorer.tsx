@@ -207,13 +207,7 @@ const CampusExplorer: React.FC = () => {
                   onMouseEnter={()=> setShowHover(buildingName)}
                   onMouseLeave={()=> setShowHover('')}
                 >
-                  <SelectedPin
-                  sx={{
-                    color: '#0f9d58',
-                    fill:  isSelected? '#0f9d58' : 'grey', 
-                  }}
-                  /> 
-                    {(showHover === buildingName || isSelected) ?
+                  {(showHover === buildingName || isSelected) ?
                     <Box
                       sx={{
                         backgroundColor: 'white',
@@ -227,6 +221,12 @@ const CampusExplorer: React.FC = () => {
                     <Typography variant="body2">{buildingName}</Typography>
                     </Box>
                     : <></>}
+                  <SelectedPin
+                  sx={{
+                    color: '#0f9d58',
+                    fill:  isSelected? '#0f9d58' : 'grey', 
+                  }}
+                  /> 
                 </AdvancedMarker>
               );
             })}
