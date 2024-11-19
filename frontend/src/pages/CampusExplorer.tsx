@@ -35,6 +35,8 @@ const CampusExplorer: React.FC = () => {
   const [minDistance, setMinDistance] = useState<number | null>(null);
   const [minTravelTime, setMinTravelTime] = useState<number | null>(null);
 
+  const [showHover, setShowHover] = useState<string>('');
+
   useEffect(() => {
     if (!routesLibrary || !map) return;
     setDirectionsService(new routesLibrary.DirectionsService());
@@ -202,26 +204,29 @@ const CampusExplorer: React.FC = () => {
                   position={buildings[buildingName]}
                   title={buildingName}
                   onClick={() => onMapClick(buildingName, buildings[buildingName])}
+                  onMouseEnter={()=> setShowHover(buildingName)}
+                  onMouseLeave={()=> setShowHover('')}
                 >
+                  {(showHover === buildingName || isSelected) ?
+                    <Box
+                      sx={{
+                        backgroundColor: 'white',
+                        padding: '2px 5px',
+                        borderRadius: '4px',
+                        boxShadow: 1,
+                        fontWeight: 'bold',
+                        color: 'black',
+                      }}
+                    > 
+                    <Typography variant="body2">{buildingName}</Typography>
+                    </Box>
+                    : <></>}
                   <SelectedPin
                   sx={{
                     color: '#0f9d58',
                     fill:  isSelected? '#0f9d58' : 'grey', 
                   }}
                   /> 
-    
-                  <Box
-                    sx={{
-                      backgroundColor: 'white',
-                      padding: '2px 5px',
-                      borderRadius: '4px',
-                      boxShadow: 1,
-                      fontWeight: 'bold',
-                      color: 'black',
-                    }}
-                  >
-                    <Typography variant="body2">{buildingName}</Typography>
-                  </Box>
                 </AdvancedMarker>
               );
             })}

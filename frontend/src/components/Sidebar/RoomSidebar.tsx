@@ -24,7 +24,7 @@ const BuildingList = ({ buildings, onMapClick, handleToggle}: { buildings: IBuil
         Search Room
       </Typography>
       <TextField
-        label="Search by Room Number"
+        label="Search by Room Name"
         variant="outlined"
         fullWidth
         sx={{ marginBottom: '10px' }}

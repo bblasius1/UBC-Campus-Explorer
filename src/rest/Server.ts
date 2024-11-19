@@ -51,8 +51,7 @@ export default class Server {
 					);
 				})
 				.catch((error) => {
-					console.log(error);
-					throw new InsightError("Dataset cannot be instantiated");
+					throw new InsightError("Dataset cannot be instantiated " + error.message);
 				});
 		}
 
