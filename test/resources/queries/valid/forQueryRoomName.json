@@ -1,0 +1,240 @@
+{
+	"title": "For query Room name",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"rooms_name": "O*"
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"rooms_shortname",
+				"rooms_name",
+				"rooms_seats",
+				"rooms_number",
+				"rooms_address",
+				"rooms_lat",
+				"rooms_lon"
+			]
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"rooms_shortname": "ORCH",
+			"rooms_name": "ORCH_1001",
+			"rooms_seats": 72,
+			"rooms_number": "1001",
+			"rooms_address": "6363 Agronomy Road",
+			"rooms_lat": 49.26048,
+			"rooms_lon": -123.24944
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"rooms_name": "ORCH_3002",
+			"rooms_seats": 25,
+			"rooms_number": "3002",
+			"rooms_address": "6363 Agronomy Road",
+			"rooms_lat": 49.26048,
+			"rooms_lon": -123.24944
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"rooms_name": "ORCH_3004",
+			"rooms_seats": 25,
+			"rooms_number": "3004",
+			"rooms_address": "6363 Agronomy Road",
+			"rooms_lat": 49.26048,
+			"rooms_lon": -123.24944
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"rooms_name": "ORCH_3016",
+			"rooms_seats": 25,
+			"rooms_number": "3016",
+			"rooms_address": "6363 Agronomy Road",
+			"rooms_lat": 49.26048,
+			"rooms_lon": -123.24944
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"rooms_name": "ORCH_3018",
+			"rooms_seats": 48,
+			"rooms_number": "3018",
+			"rooms_address": "6363 Agronomy Road",
+			"rooms_lat": 49.26048,
+			"rooms_lon": -123.24944
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"rooms_name": "ORCH_3052",
+			"rooms_seats": 25,
+			"rooms_number": "3052",
+			"rooms_address": "6363 Agronomy Road",
+			"rooms_lat": 49.26048,
+			"rooms_lon": -123.24944
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"rooms_name": "ORCH_3058",
+			"rooms_seats": 25,
+			"rooms_number": "3058",
+			"rooms_address": "6363 Agronomy Road",
+			"rooms_lat": 49.26048,
+			"rooms_lon": -123.24944
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"rooms_name": "ORCH_3062",
+			"rooms_seats": 16,
+			"rooms_number": "3062",
+			"rooms_address": "6363 Agronomy Road",
+			"rooms_lat": 49.26048,
+			"rooms_lon": -123.24944
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"rooms_name": "ORCH_3068",
+			"rooms_seats": 16,
+			"rooms_number": "3068",
+			"rooms_address": "6363 Agronomy Road",
+			"rooms_lat": 49.26048,
+			"rooms_lon": -123.24944
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"rooms_name": "ORCH_3072",
+			"rooms_seats": 16,
+			"rooms_number": "3072",
+			"rooms_address": "6363 Agronomy Road",
+			"rooms_lat": 49.26048,
+			"rooms_lon": -123.24944
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"rooms_name": "ORCH_3074",
+			"rooms_seats": 72,
+			"rooms_number": "3074",
+			"rooms_address": "6363 Agronomy Road",
+			"rooms_lat": 49.26048,
+			"rooms_lon": -123.24944
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"rooms_name": "ORCH_4002",
+			"rooms_seats": 25,
+			"rooms_number": "4002",
+			"rooms_address": "6363 Agronomy Road",
+			"rooms_lat": 49.26048,
+			"rooms_lon": -123.24944
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"rooms_name": "ORCH_4004",
+			"rooms_seats": 25,
+			"rooms_number": "4004",
+			"rooms_address": "6363 Agronomy Road",
+			"rooms_lat": 49.26048,
+			"rooms_lon": -123.24944
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"rooms_name": "ORCH_4016",
+			"rooms_seats": 25,
+			"rooms_number": "4016",
+			"rooms_address": "6363 Agronomy Road",
+			"rooms_lat": 49.26048,
+			"rooms_lon": -123.24944
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"rooms_name": "ORCH_4018",
+			"rooms_seats": 48,
+			"rooms_number": "4018",
+			"rooms_address": "6363 Agronomy Road",
+			"rooms_lat": 49.26048,
+			"rooms_lon": -123.24944
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"rooms_name": "ORCH_4052",
+			"rooms_seats": 25,
+			"rooms_number": "4052",
+			"rooms_address": "6363 Agronomy Road",
+			"rooms_lat": 49.26048,
+			"rooms_lon": -123.24944
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"rooms_name": "ORCH_4058",
+			"rooms_seats": 25,
+			"rooms_number": "4058",
+			"rooms_address": "6363 Agronomy Road",
+			"rooms_lat": 49.26048,
+			"rooms_lon": -123.24944
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"rooms_name": "ORCH_4062",
+			"rooms_seats": 16,
+			"rooms_number": "4062",
+			"rooms_address": "6363 Agronomy Road",
+			"rooms_lat": 49.26048,
+			"rooms_lon": -123.24944
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"rooms_name": "ORCH_4068",
+			"rooms_seats": 16,
+			"rooms_number": "4068",
+			"rooms_address": "6363 Agronomy Road",
+			"rooms_lat": 49.26048,
+			"rooms_lon": -123.24944
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"rooms_name": "ORCH_4072",
+			"rooms_seats": 20,
+			"rooms_number": "4072",
+			"rooms_address": "6363 Agronomy Road",
+			"rooms_lat": 49.26048,
+			"rooms_lon": -123.24944
+		},
+		{
+			"rooms_shortname": "ORCH",
+			"rooms_name": "ORCH_4074",
+			"rooms_seats": 72,
+			"rooms_number": "4074",
+			"rooms_address": "6363 Agronomy Road",
+			"rooms_lat": 49.26048,
+			"rooms_lon": -123.24944
+		},
+		{
+			"rooms_shortname": "OSBO",
+			"rooms_name": "OSBO_203A",
+			"rooms_seats": 40,
+			"rooms_number": "203A",
+			"rooms_address": "6108 Thunderbird Boulevard",
+			"rooms_lat": 49.26047,
+			"rooms_lon": -123.24467
+		},
+		{
+			"rooms_shortname": "OSBO",
+			"rooms_name": "OSBO_203B",
+			"rooms_seats": 39,
+			"rooms_number": "203B",
+			"rooms_address": "6108 Thunderbird Boulevard",
+			"rooms_lat": 49.26047,
+			"rooms_lon": -123.24467
+		},
+		{
+			"rooms_shortname": "OSBO",
+			"rooms_name": "OSBO_A",
+			"rooms_seats": 442,
+			"rooms_number": "A",
+			"rooms_address": "6108 Thunderbird Boulevard",
+			"rooms_lat": 49.26047,
+			"rooms_lon": -123.24467
+		}
+	]
+}

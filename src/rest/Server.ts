@@ -87,7 +87,6 @@ export default class Server {
 	 * @returns {Promise<void>}
 	 */
 	public async stop(): Promise<void> {
-		await this.insightFacade.removeDataset("rooms");
 		Log.info("Server::stop()");
 		return new Promise((resolve, reject) => {
 			if (this.server === undefined) {

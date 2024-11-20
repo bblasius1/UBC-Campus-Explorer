@@ -18,10 +18,12 @@ describe("Facade C3", function () {
 	let CPSC110Valid: Buffer;
 	let CPSCSValid: Buffer;
 	let SECTION: Buffer;
+	let ROOM: Buffer;
 	before(async function () {
 		CPSC110Valid = await getContentFromArchivesBuffer("CPSC110Valid.zip");
 		CPSCSValid = await getContentFromArchivesBuffer("CPSCSvalid.zip");
 		SECTION = await getContentFromArchivesBuffer("pair.zip");
+		ROOM = await getContentFromArchivesBuffer("campus.zip");
 		await server.start();
 	});
 
@@ -211,6 +213,46 @@ describe("Facade C3", function () {
 			// and some more logging here!
 		}
 	});
+
+	it("Test Querry for search feature", async function () {
+		const DATA_QUERY = await fs.readJSON("./test/resources/queries/valid/forQueryRoomName.json");
+		const SERVER_URL = "http://localhost:" + testPort;
+		const POSTQUERY_URL = "/query";
+		const SEND_DATA = DATA_QUERY.input;
+
+		const EXPECTED = DATA_QUERY.expected;
+		const PUTENDPOINT_URL = "/dataset/rooms/rooms";
+		const ZIP_FILE_DATA = ROOM;
+		try {
+			await request(SERVER_URL)
+				.put(PUTENDPOINT_URL)
+				.send(ZIP_FILE_DATA)
+				.set("Content-Type", "application/x-zip-compressed")
+				.then(function (res: Response) {
+					// some logging here please!
+					expect(res.status).to.be.equal(StatusCodes.OK);
+					expect(res.body).to.deep.equal({ result: ["rooms"] });
+				});
+			await request(SERVER_URL)
+				.post(POSTQUERY_URL)
+				.send(SEND_DATA)
+				.set("Content-Type", "application/json")
+				.then(function (res: Response) {
+					expect(res.status).to.be.equal(StatusCodes.OK);
+					expect(res.body.result).to.have.deep.members(EXPECTED);
+				})
+				.catch(function () {
+					// some logging here please!
+					// Log.error(err);
+					expect.fail();
+				});
+		} catch (err) {
+			Log.error(err);
+			expect.fail();
+			// and some more logging here!
+		}
+	});
+
 	it("Fail Query", async function () {
 		const DATA_QUERY = await fs.readJSON("./test/resources/queries/invalid/is2key.json");
 		const SERVER_URL = "http://localhost:" + testPort;
