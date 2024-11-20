@@ -11,7 +11,9 @@ import { Map, AdvancedMarker, useMap, useMapsLibrary } from '@vis.gl/react-googl
 import { fetchRooms } from '../services/buildingService';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { DistanceInfo, IRoom, UBC_LAT_LON, buildings } from '../utils/typesConstants';
-import BuildingList from '../components/Sidebar/RoomSidebar';
+import SearchBar from '../components/Sidebar/Searchbar';
+import BuildingList from '../components/BuildingList/BuildingList';
+
 import { calculateTravelDistanceTime, tspBruteForce } from '../utils/tspSort';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import SelectedPin from '@mui/icons-material/FmdGood';
@@ -143,6 +145,7 @@ const CampusExplorer: React.FC = () => {
 
   useEffect(() => {
     if (!routesLibrary || !map || !directionsService || !directionsRenderer) return;
+
     const fetchRoomDistances = async () => {
       const distances  = roomDistances;
       for (let i = 0; i < selectedRooms.length; i++) {
@@ -158,7 +161,7 @@ const CampusExplorer: React.FC = () => {
 
             // just get first route purposed by maps api
             if (response.routes[0] && response.routes[0].legs[0]) {
-              const leg = response.routes[0].legs[0];
+              const leg : google.maps.DirectionsLeg = response.routes[0].legs[0];
               const id = origin.rooms_shortname + "-" + destination.rooms_shortname;
               const distanceInfo: DistanceInfo = {
                 id: id,
@@ -166,8 +169,8 @@ const CampusExplorer: React.FC = () => {
                 endRoom: destination,
                 distanceText: leg.distance?.text || '',
                 durationText: leg.duration?.text || '',
-                distanceNumber: Number(leg.distance?.text.split(' ')[0] || '0'),
-                durationNumber: Number(leg.duration?.text.split(' ')[0] || '0'),
+                distanceNumber: Number(leg.distance?.value),
+                durationNumber: Number(leg.duration?.value),
                 response : response,
               };
 
@@ -191,6 +194,10 @@ const CampusExplorer: React.FC = () => {
     <Container maxWidth={false} sx={{ display: 'flex', lheight: '100vh'}}>
       <Container maxWidth="xl" sx={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
       <Typography variant="h3" sx={{ margin: '10px' }} align='left'>Campus Explorer</Typography>
+        <Box sx={{ position: 'relative', height: '100vh' }}>
+          <Box sx={{ position: 'absolute', top: 0, left: 0, right: 0, zIndex: 2, padding: '5px', backgroundColor: 'white' }}>
+            <SearchBar handleToggle={handleToggle} />
+          </Box>
             <Map  mapId={'bf51a910020fa25a'}
                   defaultCenter={UBC_LAT_LON}
                   defaultZoom={15.5}
@@ -231,9 +238,12 @@ const CampusExplorer: React.FC = () => {
               );
             })}
             </Map>
+        </Box>
       </Container>
         <Box sx={{ display: 'flex', flexDirection: 'column', padding: '5px', width: '100%' }}>
-          <BuildingList buildings={buildings} onMapClick={onMapClick} handleToggle = {handleToggle} />
+        
+          
+          <BuildingList buildings={buildings} onMapClick={onMapClick}/>
           <Box sx={{ display: 'flex', flexDirection: 'row', 
             alignItems: 'center', padding: '10px', width: '100%', 
             justifyContent: 'space-between', 
