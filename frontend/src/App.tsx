@@ -3,8 +3,6 @@ import logo from './logo.svg';
 import './App.css';
 import CampusExplorer from './pages/CampusExplorer';
 import { APIProvider } from '@vis.gl/react-google-maps';
-import { addDataset } from './services/buildingService';
-
 /**
  * App Setup:
  * based on design, we want:
@@ -43,21 +41,7 @@ import { addDataset } from './services/buildingService';
  * 
  */
 const API_KEY = process.env.REACT_APP_GOOGLE_MAPS_API || '';
-const filePathRooms = '../assets/campus.zip';
-
-
 function App() {
-  useEffect(() => {
-    const addRoomsDataset = async () => {
-      console.log("adding rooms");
-      try {
-        const response = await addDataset('rooms', 'rooms', filePathRooms);
-      } catch {
-        console.log("Failed to add rooms dataset");
-      }
-    }
-    addRoomsDataset();
-  },[]);
 
   return (
     <div className="App">
