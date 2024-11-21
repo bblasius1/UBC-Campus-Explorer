@@ -90,21 +90,9 @@ const CampusExplorer: React.FC = () => {
   const sortSelectedRooms = () => {
       let shortestPathInfo = tspBruteForce(selectedRooms, roomDistances);
       setSelectedRooms(shortestPathInfo.path);
-      setMinTravelTime(shortestPathInfo.travelTime);
-      setMinDistance(shortestPathInfo.distance);
+      setMinTravelTime(Number((shortestPathInfo.travelTime / 60).toFixed(2))); 
+      setMinDistance(Number((shortestPathInfo.distance / 1000).toFixed(2))); 
   }
-  useEffect(() => {
-    if (Object.keys(roomDistances).length === 0) {
-      return;
-    }
-    const shortestPathInfo = calculateTravelDistanceTime(selectedRooms, roomDistances);
-    setMinTravelTime(shortestPathInfo.travelTime);
-    setMinDistance(shortestPathInfo.distance);
-  }, [roomDistances, selectedRooms]);
-
-  useEffect(() => {
-    renderPath(selectedRooms);
-  }, [roomDistances, selectedRooms]);
 
   const renderPath = async (selectedRooms: IRoom[]) => {
     if (!directionsRenderer || !directionsService) {
@@ -134,9 +122,6 @@ const CampusExplorer: React.FC = () => {
       });
       if (response.routes[0]) {
         directionsRenderer.setDirections(response); 
-        const leg = response.routes[0].legs[0];
-        setMinDistance(Number(leg.distance?.text.split(' ')[0] || '0'))
-        setMinTravelTime(Number(leg.duration?.text.split(' ')[0] || '0'));
       }
     } catch (error) {
       console.error("Error fetching directions:", error);
@@ -147,11 +132,12 @@ const CampusExplorer: React.FC = () => {
     if (!routesLibrary || !map || !directionsService || !directionsRenderer) return;
 
     const fetchRoomDistances = async () => {
-      const distances  = roomDistances;
+      const distances : {[id: string]:DistanceInfo}  = {};
       for (let i = 0; i < selectedRooms.length; i++) {
-        for (let j = i + 1; j < selectedRooms.length; j++) {
+        for (let j = 0; j < selectedRooms.length; j++) {
           const origin = selectedRooms[i];
           const destination = selectedRooms[j];
+          if (j == i) continue;
           try {
             const response = await directionsService.route({
               origin: { lat: Number(origin.rooms_lat), lng: Number(origin.rooms_lon) },
@@ -173,7 +159,6 @@ const CampusExplorer: React.FC = () => {
                 durationNumber: Number(leg.duration?.value),
                 response : response,
               };
-
               distances[id] = distanceInfo;
             }
 
@@ -184,9 +169,14 @@ const CampusExplorer: React.FC = () => {
       }
       console.log("Updated distance matrix: ", distances);
       setRoomDistances(distances);
+      const travelTime = calculateTravelDistanceTime(selectedRooms, distances);
+      setMinTravelTime(Number((travelTime.travelTime / 60).toFixed(2)));
+      setMinDistance(Number((travelTime.distance / 1000).toFixed(2)));
     };
+
     if (selectedRooms.length > 1) {
       fetchRoomDistances();
+      renderPath(selectedRooms);
     }
   }, [selectedRooms, routesLibrary, map]);
 
@@ -290,9 +280,14 @@ const CampusExplorer: React.FC = () => {
                           Fullname: {room.rooms_name}
                         </Typography>
                       </Grid>
-                      <Grid item xs={6}>
+                      <Grid item xs={4}>
                         <Typography variant="body1" noWrap>
                           Number: {room.rooms_number}
+                        </Typography>
+                      </Grid>
+                      <Grid item xs={6}>
+                        <Typography variant="body1" noWrap>
+                          Address: {room.rooms_address}
                         </Typography>
                       </Grid>
                       <Grid item xs={2}>
@@ -315,7 +310,7 @@ const CampusExplorer: React.FC = () => {
                         </AccordionSummary>
                         <AccordionDetails>
                           {Object.values(roomDistances)
-                            .filter((d) => d.startRoom === room || d.endRoom === room)
+                            .filter((d) => d.startRoom === room)
                             .map((distanceInfo, i) => (
                               <Typography key={i} variant="body2" color="textSecondary">
                                 Distance to{' '}
